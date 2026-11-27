@@ -11,7 +11,6 @@
   <img src="https://img.shields.io/badge/python-3.10%2B-blue.svg" alt="Python 3.10+">
   <img src="https://img.shields.io/badge/Agent-Claude%20Code%20%7C%20Antigravity%20%7C%20Cursor-purple.svg" alt="Agents">
   <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-green.svg" alt="Platform">
-  <img src="https://img.shields.io/badge/Version-6.8.0-orange.svg" alt="Version">
 </p>
 
 <p align="center">
