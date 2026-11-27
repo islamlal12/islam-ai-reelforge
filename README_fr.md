@@ -78,21 +78,6 @@ Le schéma ci-dessous met en évidence la différence majeure entre un montage v
 | **Zone de sécurité** | Textes mal placés recouverts par l'interface TikTok / Instagram. | **Respect absolu du carré sécurisé (1080×1080)** avec sous-titres centrés (Y: 1320-1420px). |
 | **Écran de fin &amp; CTA** | Fin abrupte sans appel à l'action clair, perdant 80% des conversions. | **Cartes de fin interactives dédiées à chaque plateforme** et identité de marque persistante. |
 
-<table width="100%">
-  <tr>
-    <td width="50%" align="center">
-      <img src="assets/demo_preview.jpg" alt="Sous-titres dynamiques et canevas cinétique" width="100%"/>
-      <br>
-      <em>Mise en surbrillance dynamique du mot prononcé, respect absolu de la zone de sécurité (Y: 1320-1420px) et fond cinétique.</em>
-    </td>
-    <td width="50%" align="center">
-      <img src="assets/demo_cta.jpg" alt="Carte d'appel à l'action personnalisée" width="100%"/>
-      <br>
-      <em>Cartes de fin personnalisées selon la plateforme cible (Instagram, TikTok, YouTube), sans émojis distrayants et aux couleurs de votre marque.</em>
-    </td>
-  </tr>
-</table>
-
 ---
 
 ## ⚡ Démarrage rapide: Prompt unique pour votre Agent IA

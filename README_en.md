@@ -78,21 +78,6 @@ The visual below illustrates the stark contrast between standard manual footage 
 | **Safe Zone Layout** | Misaligned text hidden behind TikTok &amp; IG Reels UI buttons. | **Strict 1080×1080 safe-zone compliance** with anchored vertical bands (Y: 1320-1420px). |
 | **End Screen &amp; CTA** | Abrupt endings without clear next steps; losing 80% of leads. | **Dynamic branded CTA cards**, DM keyword automation, and persistent account tokens. |
 
-<table width="100%">
-  <tr>
-    <td width="50%" align="center">
-      <img src="assets/demo_preview.jpg" alt="Captions and Kinetic Layout" width="100%"/>
-      <br>
-      <em>Dynamic word-level highlight, safe-zone positioning (Y: 1320-1420px), and background motion canvas.</em>
-    </td>
-    <td width="50%" align="center">
-      <img src="assets/demo_cta.jpg" alt="Custom Branded Call-To-Action Card" width="100%"/>
-      <br>
-      <em>Platform-specific branded CTA cards with zero emoji clutter and persistent brand palettes.</em>
-    </td>
-  </tr>
-</table>
-
 ---
 
 ## ⚡ Quick Start: One-Prompt Setup for AI Agents
