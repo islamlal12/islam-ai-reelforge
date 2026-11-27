@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="compBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080B11"/>
+      <stop offset="50%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#090D16"/>
+    </linearGradient>
+
+    <!-- Bad Card Gradient (Red-tinted Dark) -->
+    <linearGradient id="badCardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E161B"/>
+      <stop offset="100%" stop-color="#140D12"/>
+    </linearGradient>
+
+    <!-- Good Card Gradient (Blue/Cyan/Dark) -->
+    <linearGradient id="goodCardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E223D"/>
+      <stop offset="100%" stop-color="#0B1528"/>
+    </linearGradient>
+
+    <!-- Line patterns -->
+    <pattern id="compGrid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#1E293B" stroke-width="0.6" stroke-opacity="0.4"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="560" fill="url(#compBg)"/>
+  <rect width="1200" height="560" fill="url(#compGrid)"/>
+
+  <!-- Top Title -->
+  <text x="600" y="45" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Readex Pro', sans-serif" font-size="24" font-weight="800" fill="#F8FAFC" text-anchor="middle" letter-spacing="-0.5">
+    المقارنة الهندسية: الأثر الحقيقي لمحرك الذكاء الاصطناعي
+  </text>
+  <text x="600" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500" fill="#64748B" text-anchor="middle">
+    Engineering Comparison: Without AI Video Forge vs. With AI Video Forge Pipeline
+  </text>
+
+  <!-- LEFT COLUMN: Without (Bad) -->
+  <g transform="translate(60, 95)">
+    <!-- Container Card -->
+    <rect width="520" height="430" rx="16" fill="url(#badCardGrad)" stroke="#E11D48" stroke-width="1.2" stroke-opacity="0.5"/>
+    <rect x="0" y="0" width="520" height="4" rx="2" fill="#E11D48"/>
+
+    <!-- Header Badge -->
+    <rect x="25" y="24" width="230" height="30" rx="8" fill="#4C0519" stroke="#E11D48" stroke-width="1"/>
+    <text x="140" y="44" font-family="sans-serif" font-size="14" font-weight="700" fill="#FDA4AF" text-anchor="middle">❌ بدون الأداة (تصوير خام يدوي)</text>
+
+    <!-- Point 1 -->
+    <g transform="translate(25, 75)">
+      <circle cx="14" cy="14" r="14" fill="#3B0717"/>
+      <text x="14" y="19" font-family="sans-serif" font-size="13" fill="#F43F5E" text-anchor="middle">🔇</text>
+      <text x="40" y="15" font-family="sans-serif" font-size="15" font-weight="700" fill="#FEE2E2">سكتات ميتة وتلعثم متكرر</text>
+      <text x="40" y="32" font-family="sans-serif" font-size="12" fill="#9CA3AF">وقفات صامتة مملة وبدايات متعثرة تقتل الاحتفاظ بالمشاهد (Dead Air).</text>
+    </g>
+
+    <!-- Point 2 -->
+    <g transform="translate(25, 130)">
+      <circle cx="14" cy="14" r="14" fill="#3B0717"/>
+      <text x="14" y="19" font-family="sans-serif" font-size="13" fill="#F43F5E" text-anchor="middle">📉</text>
+      <text x="40" y="15" font-family="sans-serif" font-size="15" font-weight="700" fill="#FEE2E2">صوت مشوش ومكتوم في الهواتف</text>
+      <text x="40" y="32" font-family="sans-serif" font-size="12" fill="#9CA3AF">صدى الغرفة، صوت المكيف، ومستوى صوت متذبذب (-24 LUFS غير معياري).</text>
+    </g>
+
+    <!-- Point 3 -->
+    <g transform="translate(25, 185)">
+      <circle cx="14" cy="14" r="14" fill="#3B0717"/>
+      <text x="14" y="19" font-family="sans-serif" font-size="13" fill="#F43F5E" text-anchor="middle">😵</text>
+      <text x="40" y="15" font-family="sans-serif" font-size="15" font-weight="700" fill="#FEE2E2">كابشن أبيض تقليدي يغطي الوجه</text>
+      <text x="40" y="32" font-family="sans-serif" font-size="12" fill="#9CA3AF">نصوص جمل كاملة تحجب ملامح المتحدث وتهتز رأسياً بدون تزامن لحظي.</text>
+    </g>
+
+    <!-- Point 4 -->
+    <g transform="translate(25, 240)">
+      <circle cx="14" cy="14" r="14" fill="#3B0717"/>
+      <text x="14" y="19" font-family="sans-serif" font-size="13" fill="#F43F5E" text-anchor="middle">🚫</text>
+      <text x="40" y="15" font-family="sans-serif" font-size="15" font-weight="700" fill="#FEE2E2">شاشة فارغة بدون موشن داعم</text>
+      <text x="40" y="32" font-family="sans-serif" font-size="12" fill="#9CA3AF">غياب الرسوم التوضيحية ومجسمات الأجهزة والـ B-Roll؛ ملل بصري سريع.</text>
+    </g>
+
+    <!-- Point 5 -->
+    <g transform="translate(25, 295)">
+      <circle cx="14" cy="14" r="14" fill="#3B0717"/>
+      <text x="14" y="19" font-family="sans-serif" font-size="13" fill="#F43F5E" text-anchor="middle">📵</text>
+      <text x="40" y="15" font-family="sans-serif" font-size="15" font-weight="700" fill="#FEE2E2">اختفاء النصوص خلف أزرار التطبيقات</text>
+      <text x="40" y="32" font-family="sans-serif" font-size="12" fill="#9CA3AF">إهمال المنطقة الآمنة (1080×1080) فيختفي الكابشن تحت وصف تيك توك.</text>
+    </g>
+
+    <!-- Point 6 -->
+    <g transform="translate(25, 350)">
+      <circle cx="14" cy="14" r="14" fill="#3B0717"/>
+      <text x="14" y="19" font-family="sans-serif" font-size="13" fill="#F43F5E" text-anchor="middle">🛑</text>
+      <text x="40" y="15" font-family="sans-serif" font-size="15" font-weight="700" fill="#FEE2E2">نهاية مفاجئة بلا هوية أو دعوة تفاعل</text>
+      <text x="40" y="32" font-family="sans-serif" font-size="12" fill="#9CA3AF">ينتهي المقطع فجأة دون كرت نهاية، ما يهدر 80% من فرص تحويل المشاهدين.</text>
+    </g>
+  </g>
+
+  <!-- RIGHT COLUMN: With (Good) -->
+  <g transform="translate(620, 95)">
+    <!-- Container Card -->
+    <rect width="520" height="430" rx="16" fill="url(#goodCardGrad)" stroke="#0C68E9" stroke-width="1.2" stroke-opacity="0.8"/>
+    <rect x="0" y="0" width="520" height="4" rx="2" fill="#38BDF8"/>
+
+    <!-- Header Badge -->
+    <rect x="25" y="24" width="245" height="30" rx="8" fill="#0C4A6E" stroke="#38BDF8" stroke-width="1"/>
+    <text x="147" y="44" font-family="sans-serif" font-size="14" font-weight="700" fill="#BAE6FD" text-anchor="middle">⚡ مع AI Video Forge (محرك الوكيل)</text>
+
+    <!-- Point 1 -->
+    <g transform="translate(25, 75)">
+      <circle cx="14" cy="14" r="14" fill="#0C4A6E"/>
+      <text x="14" y="19" font-family="sans-serif" font-size="13" fill="#38BDF8" text-anchor="middle">✂️</text>
+      <text x="40" y="15" font-family="sans-serif" font-size="15" font-weight="700" fill="#F0F9FF">قص جراحي للسكتات وكروس فيد ناعم</text>
+      <text x="40" y="32" font-family="sans-serif" font-size="12" fill="#93C5FD">انتقالات صوتية متصلة (8ms crossfade) وكلام رشيق مشدود بدون ملل.</text>
+    </g>
+
+    <!-- Point 2 -->
+    <g transform="translate(25, 130)">
+      <circle cx="14" cy="14" r="14" fill="#0C4A6E"/>
+      <text x="14" y="19" font-family="sans-serif" font-size="13" fill="#38BDF8" text-anchor="middle">🎙️</text>
+      <text x="40" y="15" font-family="sans-serif" font-size="15" font-weight="700" fill="#F0F9FF">صوت إذاعي نقي بمعيار البث (-14 LUFS)</text>
+      <text x="40" y="32" font-family="sans-serif" font-size="12" fill="#93C5FD">عزل الضوضاء والصدى بنموذج DeepFilterNet3 ومعايرة صوتية قياسية عالمية.</text>
+    </g>
+
+    <!-- Point 3 -->
+    <g transform="translate(25, 185)">
+      <circle cx="14" cy="14" r="14" fill="#0C4A6E"/>
+      <text x="14" y="19" font-family="sans-serif" font-size="13" fill="#38BDF8" text-anchor="middle">🎯</text>
+      <text x="40" y="15" font-family="sans-serif" font-size="15" font-weight="700" fill="#F0F9FF">كابشن ذكي بتوقيت الكلمة بالملي ثانية</text>
+      <text x="40" y="32" font-family="sans-serif" font-size="12" fill="#93C5FD">تظليل ديناميكي للكلمة المنطوقة، صفر فرفشة، ومحاذاة BiDi عربية صحيحة 100%.</text>
+    </g>
+
+    <!-- Point 4 -->
+    <g transform="translate(25, 240)">
+      <circle cx="14" cy="14" r="14" fill="#0C4A6E"/>
+      <text x="14" y="19" font-family="sans-serif" font-size="13" fill="#38BDF8" text-anchor="middle">🎨</text>
+      <text x="40" y="15" font-family="sans-serif" font-size="15" font-weight="700" fill="#F0F9FF">موشن 3D وكانفاس خلف المتحدث</text>
+      <text x="40" y="32" font-family="sans-serif" font-size="12" fill="#93C5FD">تطبيق بروتوكول R_DOWN لمنع حجب الوجه ومجسمات أجهزة 60fps ورسوم تفاعلية.</text>
+    </g>
+
+    <!-- Point 5 -->
+    <g transform="translate(25, 295)">
+      <circle cx="14" cy="14" r="14" fill="#0C4A6E"/>
+      <text x="14" y="19" font-family="sans-serif" font-size="13" fill="#38BDF8" text-anchor="middle">📱</text>
+      <text x="40" y="15" font-family="sans-serif" font-size="15" font-weight="700" fill="#F0F9FF">احترام صارم للمنطقة الآمنة (1080×1080)</text>
+      <text x="40" y="32" font-family="sans-serif" font-size="12" fill="#93C5FD">جميع النصوص والعناصر التفاعلية تقع في النطاق الآمن (Y: 1320-1420px).</text>
+    </g>
+
+    <!-- Point 6 -->
+    <g transform="translate(25, 350)">
+      <circle cx="14" cy="14" r="14" fill="#0C4A6E"/>
+      <text x="14" y="19" font-family="sans-serif" font-size="13" fill="#38BDF8" text-anchor="middle">🚀</text>
+      <text x="40" y="15" font-family="sans-serif" font-size="15" font-weight="700" fill="#F0F9FF">بطاقة CTA مخصصة بهويتك وألوانك</text>
+      <text x="40" y="32" font-family="sans-serif" font-size="12" fill="#93C5FD">شاشات نهاية تفاعلية مخصصة للمنصة ومشاريع مفتوحة في DaVinci و CapCut.</text>
+    </g>
+  </g>
+</svg>

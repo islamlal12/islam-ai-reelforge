@@ -15,13 +15,14 @@
 </p>
 
 <p align="center">
-  <a href="README.md"><b>🇬🇧 English</b></a> •
-  <a href="README_ar.md"><b>🇸🇦 العربية</b></a> •
+  <a href="README.md"><b>🇸🇦 العربية (الرئيسية)</b></a> •
+  <a href="README_en.md"><b>🇬🇧 English</b></a> •
   <a href="README_fr.md"><b>🇫🇷 Français</b></a>
 </p>
 
 <p align="center">
   <a href="#-démarrage-rapide-prompt-unique-pour-votre-agent-ia">⚡ Démarrage Rapide</a> •
+  <a href="#-comparaison-technique-avant--après">📸 Comparaison Visuelle</a> •
   <a href="#-la-suite-des-5-compétences-clés">📦 5 Compétences</a> •
   <a href="#-personnalisation-guidée-par-lagent-onboarding">🎨 Personnalisation</a> •
   <a href="#-exports-professionnels-davinci-resolve--capcut">🎬 DaVinci &amp; CapCut</a> •
@@ -33,7 +34,7 @@
 ## 📖 Table des matières
 
 - [🌟 Présentation](#-présentation)
-- [📸 Galerie et aperçu des résultats](#-galerie-et-aperçu-des-résultats)
+- [📸 Comparaison technique et visuelle (Avant &amp; Après)](#-comparaison-technique-avant--après)
 - [⚡ Démarrage rapide: Prompt unique pour votre Agent IA](#-démarrage-rapide-prompt-unique-pour-votre-agent-ia)
 - [🎨 Personnalisation guidée par l'agent (Onboarding)](#-personnalisation-guidée-par-lagent-onboarding)
 - [📦 La suite des 5 compétences clés](#-la-suite-des-5-compétences-clés)
@@ -58,7 +59,24 @@ Contrairement aux solutions d'IA vidéo lourdes et figées dans une interface we
 
 ---
 
-## 📸 Galerie et aperçu des résultats
+## 📸 Comparaison technique (Avant &amp; Après)
+
+Le schéma ci-dessous met en évidence la différence majeure entre un montage vidéo brut classique et le traitement automatisé par **AI Video Forge** :
+
+<p align="center">
+  <img src="assets/before_after_comparison.svg" alt="Comparaison technique : Sans AI Video Forge vs Avec AI Video Forge" width="100%"/>
+</p>
+
+### ⚖️ Tableau comparatif des critères techniques
+
+| Critère technique | ❌ Sans AI Video Forge (Vidéo brute manuelle) | ⚡ Avec AI Video Forge (Pipeline de l'Agent) |
+| :--- | :--- | :--- |
+| **Rythme &amp; Silences** | Silences gênants, hésitations et faux départs détruisant la rétention. | **Découpage chirurgical des blancs** et transitions audio douces (8ms) pour un débit vif. |
+| **Qualité vocale** | Bruits de climatisation, réverbération et volume instable (-24 LUFS). | **Isolation vocale studio par DeepFilterNet3** et normalisation broadcast (-14.0 LUFS). |
+| **Sous-titres &amp; Texte** | Sous-titres blancs figés masquant le visage et tressautant sans synchronisation. | **Sous-titres dynamiques calés au mot près**, zéro tremblement et support BiDi parfait. |
+| **Éléments graphiques** | Écran statique sans illustrations ni maquettes pour soutenir le propos. | **Motion design 3D et canvas cinétique** avec respect strict du protocole `R_DOWN`. |
+| **Zone de sécurité** | Textes mal placés recouverts par l'interface TikTok / Instagram. | **Respect absolu du carré sécurisé (1080×1080)** avec sous-titres centrés (Y: 1320-1420px). |
+| **Écran de fin &amp; CTA** | Fin abrupte sans appel à l'action clair, perdant 80% des conversions. | **Cartes de fin interactives dédiées à chaque plateforme** et identité de marque persistante. |
 
 <table width="100%">
   <tr>

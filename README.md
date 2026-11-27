@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <strong>The First Agent-Native Video Production &amp; Motion Suite — Code-Driven, Multi-Style &amp; Auto-Personalized.</strong>
+  <strong>محرك المونتاج والموشن جرافيكس الأول المخصص للوكلاء البرمجيين الذكية — مونتاج بالكود، متعدد الأنماط، ومخصص بالكامل لهويتك.</strong>
 </p>
 
 <p align="center">
@@ -15,247 +15,265 @@
 </p>
 
 <p align="center">
-  <a href="README.md"><b>🇬🇧 English</b></a> •
-  <a href="README_ar.md"><b>🇸🇦 العربية</b></a> •
+  <a href="README.md"><b>🇸🇦 العربية (الرئيسية)</b></a> •
+  <a href="README_en.md"><b>🇬🇧 English</b></a> •
   <a href="README_fr.md"><b>🇫🇷 Français</b></a>
 </p>
 
 <p align="center">
-  <a href="#-quick-start-one-prompt-setup">⚡ Quick Start</a> •
-  <a href="#-5-core-skills-suite">📦 5 Core Skills</a> •
-  <a href="#-agent-led-onboarding--personalization">🎨 Personalization</a> •
-  <a href="#-pro-timeline-exports-davinci--capcut">🎬 DaVinci &amp; CapCut</a> •
-  <a href="#-table-of-contents">📖 Table of Contents</a>
+  <a href="#-البداية-السريعة-برومبت-شامل-للوكيل-البرمجي">⚡ البداية السريعة</a> •
+  <a href="#-معرض-النتائج-والمقارنة-الهندسية">📸 مقارنة النتائج</a> •
+  <a href="#-حزمة-المهارات-الخمس-الأساسية">📦 المهارات الخمس</a> •
+  <a href="#-تخصيص-الهوية-والذوق-الشخصي-onboarding">🎨 تخصيص الهوية</a> •
+  <a href="#-تصدير-المشاريع-المفتوحة-davinci--capcut">🎬 دافنشي وكاب كت</a> •
+  <a href="#-فهرس-المحتويات">📖 فهرس المحتويات</a>
 </p>
 
 ---
 
-## 📖 Table of Contents
+## 📖 فهرس المحتويات
 
-- [🌟 Overview](#-overview)
-- [📸 Results &amp; Visual Showcase](#-results--visual-showcase)
-- [⚡ Quick Start: One-Prompt Setup for AI Agents](#-quick-start-one-prompt-setup-for-ai-agents)
-- [🎨 Agent-Led Onboarding &amp; Personalization](#-agent-led-onboarding--personalization)
-- [📦 The 5 Core Skills Suite](#-the-5-core-skills-suite)
-- [🎬 Pro Timeline Exports: DaVinci Resolve &amp; CapCut](#-pro-timeline-exports-davinci-resolve--capcut)
-- [🛡️ Production Standards &amp; Safety Guardrails](#-production-standards--safety-guardrails)
-- [💻 Daily Workflow: How to Command Your Agent](#-daily-workflow-how-to-command-your-agent)
-- [⚙️ Manual Installation &amp; Requirements](#-manual-installation--requirements)
-- [📄 License &amp; Credits](#-license--credits)
-
----
-
-## 🌟 Overview
-
-**AI Video Forge** transforms any AI Coding Agent (**Claude Code**, **Antigravity**, **Cursor**, **Codex**, or **Hermes**) into an autonomous, top-tier video editor and motion designer.
-
-Unlike bloated GUI video generators, **AI Video Forge is 100% code-driven**:
-- **FFmpeg** executes surgical silence removals, crossfades, and framing cuts.
-- **Whisper** (`large-v3-turbo`) transcribes word-by-word with microsecond precision.
-- **DeepFilterNet3** cleans voice audio to broadcast standards (-14.0 LUFS) prior to transcription.
-- **HTML/Playwright &amp; Chromium** renders 60fps kinetic captions, 3D device mockups, and motion graphics.
-- **DaVinci Resolve &amp; CapCut Exporters** deliver open, editable multi-track project timelines.
+- [🌟 نظرة عامة](#-نظرة-عامة)
+- [📸 معرض النتائج والمقارنة الهندسية (قبل وبعد)](#-معرض-النتائج-والمقارنة-الهندسية)
+- [⚡ البداية السريعة: برومبت شامل للوكيل البرمجي](#-البداية-السريعة-برومبت-شامل-للوكيل-البرمجي)
+- [🎨 تخصيص الهوية والذوق الشخصي (Onboarding)](#-تخصيص-الهوية-والذوق-الشخصي-onboarding)
+- [📦 حزمة المهارات الخمس الأساسية](#-حزمة-المهارات-الخمس-الأساسية)
+- [🎬 تصدير المشاريع المفتوحة: DaVinci Resolve و CapCut](#-تصدير-المشاريع-المفتوحة-davinci-resolve-و-capcut)
+- [🛡️ معايير الإنتاج الاحترافي وضوابط الجودة](#-معايير-الإنتاج-الاحترافي-وضوابط-الجودة)
+- [💻 الاستخدام اليومي: كيف تأمر وكيلك البرمجي؟](#-الاستخدام-اليومي-كيف-تأمر-وكيلك-البرمجي)
+- [⚙️ التثبيت اليدوي ومتطلبات التشغيل](#-التثبيت-اليدوي-ومتطلبات-التشغيل)
+- [📄 الترخيص والمطورين](#-الترخيص-والمطورين)
 
 ---
 
-## 📸 Results &amp; Visual Showcase
+## 🌟 نظرة عامة
+
+يحوّل **AI Video Forge** أي وكيل برمجي ذكي (**Claude Code**, **Antigravity**, **Cursor**, **Codex**, أو **Hermes**) إلى مونتير محترف ومصمم موشن جرافيكس مستقل يعمل مباشرة داخل بيئة التطوير والطرفية.
+
+خلافاً لأدوات الذكاء الاصطناعي السطحية ذات الواجهات المحدودة، يعتمد هذا النظام **كلياً على الكود البرمجي الدقيق**:
+- **FFmpeg:** يتولى قص السكتات بالملي ثانية، دمج اللقطات، والتحكم بالفريمات.
+- **Whisper (`large-v3-turbo`):** تفريغ صوتي فائق الدقة لكل كلمة عربية مع توقيتها الزمني بدقة متناهية.
+- **DeepFilterNet3:** فلترة وتنقية صوت المتحدث مسبقاً قبل التغذية لوِسبر ومعايرته لمعيار البث الصوتي العالمي (-14.0 LUFS).
+- **محرك الرسم (HTML/Playwright &amp; Chromium):** رسم الكابشن المتحرك، مجسمات الأجهزة 3D، والموشن جرافيكس بسرعة 60 إطاراً بالثانية.
+- **مصدّرات المشاريع:** توليد تايملاين كامل لـ DaVinci Resolve ومشاريع CapCut مفتوحة للتحكم اليدوي الكامل.
+
+---
+
+## 📸 معرض النتائج والمقارنة الهندسية
+
+يوضح المخطط التالي الفارق الجوهري بين إخراج الفيديو اليدوي التقليدي وبين المعالجة الآلية الذكية عبر محرك **AI Video Forge**:
+
+<p align="center">
+  <img src="assets/before_after_comparison.svg" alt="المقارنة الهندسية: بدون الأداة مقابل مع محرك AI Video Forge" width="100%"/>
+</p>
+
+### ⚖️ جدول الفروق التقنية المباشرة
+
+| المعيار الهندسي | ❌ بدون الأداة (تصوير خام يدوي) | ⚡ مع AI Video Forge (محرك الوكيل) |
+| :--- | :--- | :--- |
+| **إيقاع الكلام والوقفات** | سكتات طويلة وتلعثمات متكررة تقتل نسبة الإكمال (Dead Air). | **قص جراحي للسكتات** ودمج بكروس فيد ناعم (8ms) لإيقاع رشيق وسريع. |
+| **جودة ونقاء الصوت** | ضجيج مكيف الهواء، صدى الغرفة، ومستوى غير معياري (-24 LUFS). | **عزل تام للضوضاء بـ DeepFilterNet3** ومعايرة دقيقة لمعيار البث (-14.0 LUFS). |
+| **الكابشن والتفريغ** | كابشن أبيض تقليدي يغطي الوجه ويهتز عشوائياً بدون تزامن لحظي. | **كابشن ذكي بتوقيت الكلمة**، تظليل ناعم للفظ، صفر فرفشة، ودعم BiDi عربي سليم. |
+| **العناصر البصرية والموشن** | شاشة ثابتة مملة بلا رسومات توضيحية أو إثباتات مرئية. | **موشن جرافيكس 3D وكانفاس خلف المتحدث** مع بروتوكول `R_DOWN` لحماية الوجه. |
+| **مراعاة المنطقة الآمنة** | نصوص مشتتة تختفي خلف أزرار تيك توك وإنستغرام والوصف. | **حماية كاملة للمنطقة الآمنة (1080×1080)** وتمركز الكابشن في (Y: 1320-1420px). |
+| **شاشة النهاية والتحويل** | ينتهي المقطع فجأة دون توجيه واضح، ما يهدر 80% من فرص التفاعل. | **بطاقات CTA ديناميكية مخصصة لكل منصة** (+ أتمتة ردود الكومنتات بالهوية الخاصة). |
 
 <table width="100%">
   <tr>
     <td width="50%" align="center">
-      <img src="assets/demo_preview.jpg" alt="Captions and Kinetic Layout" width="100%"/>
+      <img src="assets/demo_preview.jpg" alt="تنسيق الكابشن والموشن جرافيكس" width="100%"/>
       <br>
-      <em>Dynamic word-level highlight, safe-zone positioning (Y: 1320-1420px), and background motion canvas.</em>
+      <em>تظليل ديناميكي للكلمة المنطوقة، ارتكاز دقيق بالمنطقة الآمنة، وخلفية موشن تفاعلية.</em>
     </td>
     <td width="50%" align="center">
-      <img src="assets/demo_cta.jpg" alt="Custom Branded Call-To-Action Card" width="100%"/>
+      <img src="assets/demo_cta.jpg" alt="بطاقة نهاية تفاعلية بالهوية الخاصة" width="100%"/>
       <br>
-      <em>Platform-specific branded CTA cards with zero emoji clutter and persistent brand palettes.</em>
+      <em>كروت نهاية مخصصة حسب المنصة (إنستغرام، تيك توك، يوتيوب) مع التزام تام بالهوية البصرية وبدون إيموجيز مشتتة.</em>
     </td>
   </tr>
 </table>
 
 ---
 
-## ⚡ Quick Start: One-Prompt Setup for AI Agents
+## ⚡ البداية السريعة: برومبت شامل للوكيل البرمجي
 
-You don't need to manually run dozens of terminal commands. Simply copy the prompt below and paste it directly into your AI Agent (**Claude Code**, **Antigravity**, **Cursor**, etc.):
+لا تحتاج لقراءة صفحات طويلة من الأوامر. انسخ هذا البرومبت الموحّد وألصقه مباشرة لوكيلك البرمجي (**Claude Code**, **Antigravity**, **Cursor**...):
 
-### 📋 The Copy-Paste Setup &amp; Onboarding Prompt
+### 📋 برومبت التثبيت والتخصيص الفوري (Copy &amp; Paste)
 
 ```markdown
-I want to install, configure, and customize the AI Video Forge suite from this repository:
+أريد تثبيت وتجهيز وتخصيص أداة AI Video Forge من هذا المستودع:
 https://github.com/islamlal12/islam-ai-reelforge.git
 
-Please execute the following three stages systematically, pausing at interactive steps for my input:
+نفّذ معي المراحل الثلاث التالية بالترتيب، وتوقف عند كل خطوة تفاعلية لسؤالي:
 
-### Stage 1: Installation & Automated Environment Verification
-1. Clone or register the tool into my current workspace/plugin directory.
-2. Execute the environment check silently via `bash scripts/00_setup.sh` (or the Windows equivalent `python`).
-3. If any core requirement is missing (FFmpeg, Node.js packages) or an optional enhancement is available (e.g., DeepFilterNet3 for studio-grade voice cleanup), ask for my quick confirmation before installing it.
+### المرحلة 1: التثبيت والفحص الآلي للبيئة
+1. استنسخ أو سجّل الأداة داخل مساحة عملي/إضافاتي الحالية.
+2. افحص بيئة التشغيل بصمت عبر `bash scripts/00_setup.sh` (أو سكربت بايثون المقابل على ويندوز).
+3. إذا كانت هناك متطلبات ناقصة (مثل FFmpeg أو حزم Node) أو إضافات نوعية (مثل نموذج تنقية الصوت DeepFilterNet3)، أبلغني باختصار واطلب موافقتي قبل التثبيت.
 
-### Stage 2: Architecture & Capabilities Briefing
-Once installed, explain to me clearly and concisely:
-1. How the tool operates end-to-end (from raw footage to final output, including the mandatory Storyboard Approval Gate before rendering).
-2. The 5 core specialized skills available:
-   - Talking-head Reels & Ads (`ai-video-forge`)
-   - 3D Kinetic Motion & App Demos (`motion-video`)
-   - Multicam Podcasts & Interview Cuts (`podcast-video`)
-   - Beat-Synced B-Roll Montage (`montage-video`)
-   - Profile Covers & YouTube Thumbnails (`thumbnail-video`)
-3. The export options available (Final 9:16 MP4, DaVinci Resolve FCPXML multi-track timeline, or CapCut project).
-4. Three short, practical prompt examples for my daily video editing requests.
+### المرحلة 2: شرح الأداة والقدرات المتاحة
+بعد اكتمال التثبيت، اشرح لي باختصار واحترافية:
+1. كيف تعمل الأداة من لحظة تسليم الفيديو الخام حتى التصدير النهائي (بما في ذلك شرط موافقتي المسبقة على تقرير الستوري بورد قبل تنفيذ القص والريندر).
+2. المهارات الخمس الأساسية المتوفرة:
+   - ريلز وإعلانات كلام للكاميرا (`ai-video-forge`)
+   - موشن جرافيكس ثلاثي الأبعاد وشرح التطبيقات (`motion-video`)
+   - بودكاست ومقابلات متعددة الكاميرات (`podcast-video`)
+   - مونتاج على إيقاع الموسيقى والـ B-Roll (`montage-video`)
+   - أغلفة الريلز المصغرة وصور يوتيوب (`thumbnail-video`)
+3. خيارات التصدير المتوفرة (فيديو MP4 نهائي، تايملاين DaVinci Resolve كامل، أو مشروع CapCut).
+4. 3 أمثلة سريعة وعملية لأوامر أرسلها لك مستقبلاً لمونتاج فيديوهاتي.
 
-### Stage 3: Deep Personalization & Brand Identity Interview
-To ensure my videos have a distinctive, non-generic style, conduct an onboarding interview with me (or launch the interactive onboarding GUI via `python scripts/00_onboard.py --work <dir>` if browser mode is available):
-- Brand Colors: Background (`bg`), readable text (`ink`), and accent highlight (`acc`). Alternatively, I can provide my website URL, Instagram handle, or reference screenshots for you to extract a high-contrast palette.
-- Typography & Captions: Arabic/Latin font preference and caption layout (`card`, `shadow`, `big`, `underline`, `bar`, or `chunk`).
-- Pace & Dynamics: Calm pacing, standard rapid cuts, or hyper-kinetic motion (`slam`, `drop`, `behind-text`).
-- Social Handles & CTA Policy: My handles across Instagram, TikTok, and YouTube, plus my default Call-To-Action style (Comment-to-DM keyword automation vs. direct bio link).
-- Audio & Output Defaults: My voice preference (original speaker vs. clean edge-tts neural voice), background sound design, and default export format (MP4 vs. DaVinci Resolve timeline).
+### المرحلة 3: المقابلة التفاعلية لتخصيص الهوية والذوق (Onboarding)
+لكي تخرج فيديوهاتي بأسلوب فريد يعبر عني بدلاً من القوالب المكررة، أجرِ معي مقابلة تخصيص (أو افتح صفحة التعارف عبر `python scripts/00_onboard.py --work <dir>` إذا كان المتصفح متاحاً) واسألني عن:
+- الألوان المعتمدة: لون الخلفية (`bg`)، لون النص (`ink`)، ولون التمييز (`acc`). أو اطلب مني رابط موقعي/حسابي أو صوراً مرجعية لاستخراج الألوان ذات التباين المعتمد.
+- الخط ونمط الكابشن: نوع الخط العربي المفضل، وشكل إبراز الكلمات (`card`, `shadow`, `big`, `underline`, `bar`, أو `chunk`).
+- الإيقاع وحركة الكاميرا: إيقاع هادئ، إيقاع سريع متوازن، أو نمط حركي مكثف (Hyper) مع حركات الموشن المطلوبة.
+- المنصات والنداء لاتخاذ إجراء (CTA): معرفاتي على إنستغرام وتيك توك ويوتيوب، ونوع الـ CTA الافتراضي (تفاعل تعليقات بأتمتة الكلمة المفتاحية أم رابط البايو المباشر).
+- خيارات الصوت والمخرجات: نوع الصوت (صوتي الطبيعي أم صوت مولد فصيح)، والمؤثرات الصوتية، وصيغة التصدير الافتراضية المفضلة (MP4 أو تايملاين دافنشي).
 
-Save all my preferences permanently into `~/.video-ad-editor/profile.json` and `taste.md` so that every subsequent video automatically follows my brand identity.
+احفظ جميع إجاباتي في ملفي `~/.video-ad-editor/profile.json` و `taste.md` ليتم تطبيقها تلقائياً على كل فيديوهاتي القادمة بدون تكرار السؤال.
 ```
 
 ---
 
-## 🎨 Agent-Led Onboarding &amp; Personalization
+## 🎨 تخصيص الهوية والذوق الشخصي (Onboarding)
 
-Generic AI videos look identical. **AI Video Forge** enforces **persistent brand identity** from day one:
+الفيديوهات المولدة بالذكاء الاصطناعي تبدو متطابقة عندما تعتمد على قوالب جاهزة. يضمن **AI Video Forge** بصمة خاصة لكل صانع محتوى:
 
 ```
 ~/.video-ad-editor/
-├── profile.json       # Permanent brand tokens (colors, font, handles, caption style)
-├── logo.png           # Auto-composited brand logo
-└── taste.md           # Continuous learning ledger for your personal editing rules
+├── profile.json       # إعدادات هويتك الدائمة (الألوان، الخطوط، الحسابات، ونمط الكابشن)
+├── logo.png           # شعار علامتك التجارية للتركيب الآلي
+└── taste.md           # سجل القواعد التراكمي الذي يتعلم من ملاحظاتك السابقة
 ```
 
-### The 5 Dimensions Your Agent Customizes:
+### أبعاد التخصيص الخمسة:
 
-| Dimension | Options / Values | How It Impacts Your Videos |
+| البعد | الخيارات | الأثر العملي على الفيديو |
 |:---|:---|:---|
-| **Palette** | `{bg, ink, acc, clay, mut}` | Auto-computed WCAG contrast ratios. No hardcoded default templates. |
-| **Typography** | Readex Pro, Cairo, Tajawal, IBM Plex, etc. | Loaded directly via Chromium font engine with strict RTL BiDi shaping. |
-| **Caption Styles** | `card` • `shadow` • `big` • `underline` • `bar` | Word-by-word synced highlights, 0-jitter, fixed Y-axis placement. |
-| **Motion &amp; Pacing** | `calm` • `fast` • `hyper` | Dynamic zoom intervals (1.5s–3s), kinetic 3D device rotations. |
-| **Export Engines** | `mp4` • `davinci` • `capcut` | Ready-to-publish MP4 or non-destructive timeline projects for manual touch-ups. |
+| **لوحة الألوان** | `{bg, ink, acc, clay, mut}` | احتساب تلقائي لنسب التباين وفق معايير WCAG المقروءة. لا ألوان عشوائية. |
+| **الخط العربي** | Readex Pro, Cairo, Tajawal, IBM Plex... | تحميل مباشر عبر محرك المتصفح مع دعم كامل للتشكيل والربط السليم دون أي رموز تالفة (`⧄`). |
+| **أنماط الكابشن** | `card` • `shadow` • `big` • `underline` • `bar` | تظليل الكلمة في لحظة نطقها بالضبط، صفر اهتزاز رأسي، وتموضع ثابت في المنطقة الآمنة. |
+| **الإيقاع والحركة** | `calm` (هادئ) • `fast` (سريع) • `hyper` (مكثف) | فترات الزوم الذكي (1.5-3 ثوانٍ)، وتناوب المشاهد التوضيحية وتدوير الأجهزة ثلاثية الأبعاد. |
+| **صيغ التصدير** | `mp4` • `davinci` • `capcut` | مقطع نهائي جاهز للنشر أو مشاريع مفتوحة ومقسمة لطبقات تتيح اللمسات اليدوية. |
 
 ---
 
-## 📦 The 5 Core Skills Suite
+## 📦 حزمة المهارات الخمس الأساسية
 
-| Skill Name | Purpose | Key Capabilities |
+| المهارة | الاستخدام | أبرز المزايا |
 |:---|:---|:---|
-| **`ai-video-forge`** | Talking-Head Reels &amp; Ads | Silence removal, Whisper word-sync subtitles, face tracking, B-Roll insertion, mandatory storyboard approval gate. |
-| **`motion-video`** | 3D Kinetic Motion &amp; App Demos | 60fps browser rendering, iPhone 16 Pro &amp; MacBook 3D mockups, interactive UI walkthroughs from raw scripts. |
-| **`podcast-video`** | Podcasts &amp; Long-Form Interviews | Multi-cam angle switching, 16:9 full episode mastering, 9:16 short extractions with AI-generated hook titles. |
-| **`montage-video`** | Beat-Synced B-Roll Montage | Automatic audio beat detection, cutting B-roll footage on transients, aspect ratios: `9:16`, `1:1`, `16:9`, `4:5`. |
-| **`thumbnail-video`** | Covers &amp; YouTube Thumbnails | 1:1 Instagram profile grid-safe reel covers, 16:9 YouTube thumbnails with brand-aligned typography. |
+| **`ai-video-forge`** | ريلز وإعلانات كلام للكاميرا | محو الصمت والبدايات المتعثرة، تفريغ دقيق بوِسبر، تتبع الوجه، إدراج الـ B-Roll، وشرط اعتماد الستوري بورد مسبقاً. |
+| **`motion-video`** | موشن جرافيكس 3D وشروحات التطبيقات | ريندر متصفح 60fps، مجسمات ثلاثية الأبعاد لأجهزة iPhone 16 Pro و MacBook، وشرح الأنظمة المعقدة من مجرد سكريبت. |
+| **`podcast-video`** | البودكاست والمقابلات الطويلة | تبديل زوايا الكاميرات المتعددة، إخراج الحلقة كاملة 16:9، واستخراج ريلات عمودية 9:16 مع هوك مكتوب ذكي. |
+| **`montage-video`** | مونتاج لقطات الـ B-Roll على الإيقاع | كشف نبضات الموسيقى آلياً والتقطيع على ضربات الصوت، دعم أبعاد متعددة: `9:16`, `1:1`, `16:9`, `4:5`. |
+| **`thumbnail-video`** | أغلفة الريلز وصور يوتيوب المصغرة | غلاف 1:1 مخصص لشبكة بروفايل إنستغرام، وصور مصغرة 16:9 ليوتيوب بنفس هوية خطوطك وألوانك. |
 
 ---
 
-## 🎬 Pro Timeline Exports: DaVinci Resolve &amp; CapCut
+## 🎬 تصدير المشاريع المفتوحة: DaVinci Resolve و CapCut
 
-You are never locked into an automated black box. When you want hands-on control, the agent produces professional timeline project files:
+لا يفرض عليك النظام نتيجة نهائية مغلقة؛ بل يمنحك كامل الحرية لإتمام اللمسات النهائية داخل برامج المونتاج الاحترافية:
 
 ```mermaid
 flowchart LR
-    A["Raw Video / Audio"] --> B["AI Video Forge Engine"]
-    B --> C["Rendered MP4 (Ready to Publish)"]
-    B --> D["DaVinci Resolve FCPXML (Universal Timeline)"]
-    B --> E["CapCut Project (Draft Folder)"]
+    A["الفيديو والصوت الخام"] --> B["محرك AI Video Forge"]
+    B --> C["فيديو MP4 نهائي (جاهز للنشر)"]
+    B --> D["تايملاين DaVinci Resolve (FCPXML)"]
+    B --> E["مشروع CapCut (مجلد مسودة جاهز)"]
     
-    D --> D1["V1: Video Cuts & Zoom"]
-    D --> D2["A1: Broadcast Clean Audio (-14 LUFS)"]
-    D --> D3["A2: Frame-Accurate SFX"]
-    D --> D4["Markers: Kinetic Captions & Color Tags"]
+    D --> D1["V1: تقطيعات الفيديو والزوم"]
+    D --> D2["A1: صوت إذاعي منقى ومضبوط (-14 LUFS)"]
+    D --> D3["A2: مؤثرات صوتية بدقة الفريم (SFX)"]
+    D --> D4["Markers: نصوص الكابشن والعلامات الملونة"]
 ```
 
-### 1. DaVinci Resolve Universal Timeline (`timeline.fcpxml`)
-Command your agent: *"Export this to DaVinci Resolve"*.
-- Generates **FCPXML v1.8/v1.9** for instant import.
-- V1 track: Millisecond-accurate video cuts with zoom anchors.
-- A1 track: Master voice denoised and normalized to **-14.0 LUFS / -1.5 dBTP**.
-- A2 track: Frame-accurate whooshes, risers, and impact SFX.
-- Color markers: Highlight keywords and visual cues.
+### 1. تايملاين دافنشي ريزولف العالمي (`timeline.fcpxml`)
+اطلب من وكيلك: *"صدّر هذا الفيديو لدافنشي"*.
+- يُنتج ملف **FCPXML v1.8/v1.9** للاستيراد بضغطة زر داخل DaVinci Resolve Studio أو المجاني.
+- مسار V1: كليبات الفيديو مقصوصة بالملي مع نقاط ارتكاز الزوم.
+- مسار A1: فويس نقي تماماً من الضوضاء ومعاير لمعيار **-14.0 LUFS / -1.5 dBTP**.
+- مسار A2: مؤثرات صوتية (SFX) متزامنة مع حركات وظهور العناصر بالملي ثانية.
+- مسار العلامات والكابشن: علامات ملونة على أهم الكلمات المفتاحية وترجمة SRT مدمجة.
 
-### 2. CapCut Open Project
-Command your agent: *"Export this as a CapCut project"*.
-- Creates an editable CapCut project folder with pre-cut clips, zoom keyframes, sound layers, and text overlays ready for quick mobile/desktop tweaks.
-
----
-
-## 🛡️ Production Standards &amp; Safety Guardrails
-
-AI Video Forge incorporates strict production principles built into the core engine:
-
-1. **Pre-Editing Storyboard Approval Gate:**
-   The agent MUST generate and present a comprehensive Storyboard table (scene timing, framing, graphics, captions, SFX) and obtain your explicit confirmation before executing cuts or rendering frames.
-2. **Audio Purity &amp; Loudness Compliance:**
-   Mandatory noise suppression via DeepFilterNet3 and EBU R128 loudness normalization (-14.0 LUFS) prevents noisy hallucinations in Whisper.
-3. **Anti-Face Covering &amp; R_DOWN Protocol:**
-   Graphic cards, B-Roll, and mockups never obscure the speaker's face. The engine automatically switches to `R_DOWN` mode, lowering the speaker to the bottom half ($Y \ge 960\text{px}$) while displaying graphics in the top clear zone ($Y = 160-850\text{px}$).
-4. **Safe-Zone Preservation (1080×1080):**
-   All critical visual components and subtitles reside within the safe zone, avoiding UI obstruction from TikTok/Instagram buttons and overlays.
-5. **Zero-Slop Clean Typography:**
-   Strict BiDi RTL Arabic rendering, no tofu boxes (`⧄`), and zero emojis in captions for a clean, premium, and authoritative aesthetic.
+### 2. مشروع كاب كت مفتوح (`CapCut`)
+اطلب من وكيلك: *"سوّه بكاب كت"*.
+- يولّد مجلد مشروع كامل لـ CapCut يتضمن الكليبات والقصات وطبقات النصوص والمؤثرات الصوتية جاهزاً للتعديل من الجوال أو الكمبيوتر.
 
 ---
 
-## 💻 Daily Workflow: How to Command Your Agent
+## 🛡️ معايير الإنتاج الاحترافي وضوابط الجودة
 
-Once onboarding is complete, command your agent naturally in your coding agent chat:
+يتضمن المحرك معايير إنتاج صارمة ومحكمة تلقائياً:
+
+1. **بوابة اعتماد الستوري بورد المسبقة (Storyboard Gate):**
+   يُحظر على الوكيل بدء قص الفيديو أو الرندر قبل استخراج جدول ستوري بورد مفصل (المشاهد، التوقيت، الحركة، الكابشن، والمؤثرات) ونيل موافقتك الصريحة عليه أولاً.
+2. **نقاء الصوت ومعيار البث العالمي:**
+   تنقية إجبارية بموديل DeepFilterNet3 قبل التغذية لوِسبر، مع ضبط الصوت لمعيار -14.0 LUFS لمنع كتم الصوت من الخوارزميات.
+3. **حظر حجب وجه المتحدث وبروتوكول R_DOWN:**
+   لا تظهر البطاقات أو لقطات الـ B-Roll فوق وجه المتحدث إطلاقاً؛ ينزل المتحدث تلقائياً للنصف السفلي ($Y \ge 960\text{px}$) وتخصص المساحة العلوية ($Y = 160-850\text{px}$) للرسومات والشروحات.
+4. **احترام المنطقة الآمنة (1080×1080):**
+   توضع النصوص والأشكال دائماً داخل المربع الآمن بعيداً عن أزرار التفاعل وأوصاف المنصات.
+5. **سلامة الخط العربي ومنع الإيموجيز:**
+   محاذاة كاملة من اليمين لليسار (BiDi RTL) دون أي تكسير، وتفادي الإيموجيز والرموز المشتتة في نصوص الكابشن للحفاظ على وقار المحتوى واحترافيته.
+
+---
+
+## 💻 الاستخدام اليومي: كيف تأمر وكيلك البرمجي؟
+
+بعد إتمام التخصيص لمرة واحدة، خاطب وكيلك البرمجي باللغة الطبيعية:
 
 ```text
-# Talking-Head Reel
-"Edit this clip into an Instagram reel: ./raw/interview_take1.mov"
+# مونتاج ريل كلام
+"منتج هذا الفيديو إلى ريل إنستغرام مع كابشن دقيق: ./raw/interview_take1.mov"
 
-# 3D Motion Explainer
-"Create a 30-second 3D motion video explaining our app's payment flow based on docs/payment.md"
+# فيديو موشن 3D
+"اصنع فيديو موشن مدته 30 ثانية يشرح تدفق الدفع في تطبيقنا اعتماداً على docs/payment.md"
 
-# Podcast Repurposing
-"Extract 3 viral reels with catchy hooks from this 16:9 episode: ./episodes/podcast_04.mp4"
+# استخراج مقاطع من بودكاست
+"استخرج 3 مقاطع ريلز قوية مع هوك مكتوب من حلقة البودكاست هذه: ./episodes/podcast_04.mp4"
 
-# Beat Montage
-"Edit these cafe B-roll clips to match the beat of audio/chill_beat.mp3"
+# مونتاج على الإيقاع
+"ركّب لقطات الكافيهات هذه على نبضات الموسيقى في audio/chill_beat.mp3"
 
-# Reel Cover
-"Design a 1:1 Instagram grid-safe cover for my latest reel with the title 'Scale with AI'"
+# تصميم غلاف ريل
+"صمم غلاف ريل 1:1 مناسب لشبكة الإنستغرام بعنوان 'مضاعفة الإنتاجية بالذكاء الاصطناعي'"
 
-# Adjust Your Personal Style
-"Update my taste: make caption highlights yellow (#FCD34D) and use a slightly slower zoom pace"
+# تعديل التفضيلات
+"حدّث تفضيلاتي: اجعل تمييز الكابشن باللون الأصفر (#FCD34D) وخفف سرعة الزوم قليلاً"
 ```
 
 ---
 
-## ⚙️ Manual Installation &amp; Requirements
+## ⚙️ التثبيت اليدوي ومتطلبات التشغيل
 
-For power users running the scripts directly via CLI:
+للمطورين الراغبين بتشغيل الأداة مباشرة من سطر الأوامر (CLI):
 
-### Prerequisites
+### المتطلبات
 - **Python 3.10+**
-- **FFmpeg 6.0+** (added to system `PATH`)
-- **Node.js 18+** (for Chromium-based rendering)
+- **FFmpeg 6.0+** (مضاف إلى متغيرات النظام `PATH`)
+- **Node.js 18+** (لتشغيل محرك ريندر الكانفاس والموشن)
 
-### Local Setup
+### خطوات التثبيت المحلي
 ```bash
-# Clone the repository
+# استنساخ المستودع
 git clone https://github.com/islamlal12/islam-ai-reelforge.git
 cd islam-ai-reelforge
 
-# Install Python dependencies
+# تثبيت مكتبات بايثون
 pip install -r requirements.txt
 
-# Install Node dependencies
+# تثبيت حزم Node
 npm install
 
-# Run automated setup and verification
+# فحص وتجهيز البيئة تلقائياً
 bash scripts/00_setup.sh
 ```
 
 ---
 
-## 📄 License &amp; Credits
+## 📄 الترخيص والمطورين
 
-- **License:** Distributed under the [MIT License](LICENSE).
-- **Core Engine:** Built with precision by [Islam Laloui](https://github.com/islamlal12) &amp; inspired by modern agentic video production workflows.
+- **الترخيص:** مرخص بموجب رخصة [MIT License](LICENSE).
+- **المحرك والتطوير:** تم تطويره وتوجيهه بواسطة [إسلام علوي](https://github.com/islamlal12) كبيئة مفتوحة المصدر لمستقبل المونتاج البرمجي عبر وكلاء الذكاء الاصطناعي.
