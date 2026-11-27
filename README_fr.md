@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <strong>La première suite de production vidéo et de motion design native pour agents IA — pilotée par le code, multi-styles et hautement personnalisée.</strong>
+  <strong>Suite de production vidéo et de motion design native pour agents IA — pilotée par le code, multi-styles et hautement personnalisée.</strong>
 </p>
 
 <p align="center">

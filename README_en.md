@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <strong>The First Agent-Native Video Production &amp; Motion Suite — Code-Driven, Multi-Style &amp; Auto-Personalized.</strong>
+  <strong>Autonomous Agent-Native Video Production &amp; Motion Suite — Code-Driven, Multi-Style &amp; Auto-Personalized.</strong>
 </p>
 
 <p align="center">
