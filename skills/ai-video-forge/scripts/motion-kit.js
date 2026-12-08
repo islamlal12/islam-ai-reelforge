@@ -856,6 +856,148 @@
     }
   };
 
+  /* شارة تصحيح بصري عائمة عالية التباين (بوابة التحقق من المعلومات — بدون إيموجي، آمنة للعربية RTL، بعيدة عن الوجه والكابشن)
+     o: {s, e, dur, text, correction_text, label:'تصحيح'|'تحديث', box, cx, cy, y, maxW, bg, ink, acc} */
+  MK.correctionBadge = function (t, o) {
+    if (!o) return;
+    const endT = o.e != null ? o.e : (o.s + (o.dur || 3.5));
+    const opts = Object.assign({}, o, { e: endT });
+    if (!live(t, opts)) return;
+    const X = C();
+    if (!X) return;
+    const rawText = String(o.text != null ? o.text : (o.correction_text != null ? o.correction_text : '')).replace(/[\r\n]+/g, ' ').trim();
+    if (!rawText) return;
+    const label = String(o.label || 'تصحيح').replace(/[\r\n]+/g, ' ').trim() || 'تصحيح';
+
+    const kIn = pr(t, opts.s, opts.s + 0.48);
+    if (kIn <= 0) return;
+    const kOut = out(t, opts);
+    const alpha = cl(kIn * 3, 0, 1) * kOut;
+    if (alpha <= 0.01) return;
+
+    const sp = spring(kIn);
+    const sc = lerp(0.86, 1, sp);
+    const slideY = lerp(-24, 0, sp) - (1 - kOut) * 16;
+
+    const isUpdate = label === 'تحديث' || /update/i.test(label);
+    const bg = o.bg || col('BG') || '#FFFFFF';
+    const ink = o.ink || col('INK') || '#0F172A';
+    const acc = o.acc || (isUpdate ? col('ACC') : col('CLAY')) || '#F97316';
+    const b = o.box;
+
+    const maxW = b ? b.w : (o.maxW || 920);
+    const fontSize = o.fontSize || 30;
+    const labelFontSize = o.labelFontSize || 24;
+    const padX = 28;
+    const padY = 18;
+    const gap = 18;
+    const accentBarW = 8;
+
+    X.save();
+    X.font = font(800, labelFontSize);
+    const pillTextW = X.measureText(label).width;
+    const pillW = Math.max(96, Math.ceil(pillTextW + 34));
+    const pillH = Math.ceil(labelFontSize * 1.65);
+
+    // Wrap correction text cleanly to at most 2 lines inside maxW
+    X.font = font(700, fontSize);
+    const maxTextW = Math.max(200, maxW - padX * 2 - accentBarW - pillW - gap * 2);
+    const words = rawText.split(/\s+/);
+    const lines = [];
+    let cur = '';
+    for (let i = 0; i < words.length; i++) {
+      const next = cur ? cur + ' ' + words[i] : words[i];
+      if (X.measureText(next).width <= maxTextW || !cur) {
+        cur = next;
+      } else {
+        lines.push(cur);
+        cur = words[i];
+        if (lines.length === 1) break;
+      }
+    }
+    if (cur) {
+      if (lines.length === 1 && words.length > 1) {
+        const used = lines[0].split(/\s+/).length;
+        let rest = words.slice(used).join(' ');
+        while (rest.length > 1 && X.measureText(rest + '…').width > maxTextW) {
+          rest = rest.slice(0, -1).trimEnd();
+        }
+        if (X.measureText(words.slice(used).join(' ')).width > maxTextW) rest += '…';
+        lines.push(rest);
+      } else {
+        let single = cur;
+        while (single.length > 1 && X.measureText(single + '…').width > maxTextW) {
+          single = single.slice(0, -1).trimEnd();
+        }
+        if (X.measureText(cur).width > maxTextW) single += '…';
+        lines.push(single);
+      }
+    }
+
+    const widestLine = Math.max(...lines.map(ln => X.measureText(ln).width));
+    const lineH = Math.ceil(fontSize * 1.38);
+    const contentH = Math.max(pillH, lines.length * lineH);
+    const cardW = Math.min(maxW, Math.ceil(padX * 2 + accentBarW + pillW + gap * 2 + widestLine));
+    const cardH = Math.ceil(contentH + padY * 2);
+
+    // Safe default position: top safe zone above speaker face & far above bottom captions
+    const cx = o.cx !== undefined ? o.cx : (b ? b.x + b.w / 2 : 540);
+    const defaultCy = b ? b.y + Math.min(b.h / 2, cardH / 2 + 12) : (o.y !== undefined ? o.y + cardH / 2 : 210 + cardH / 2);
+    const cy = o.cy !== undefined ? o.cy : defaultCy;
+    const radius = lines.length > 1 ? 24 : Math.min(28, cardH / 2);
+
+    X.globalAlpha *= alpha;
+    X.translate(cx, cy + slideY);
+    X.scale(sc, sc);
+
+    // Card surface + subtle shadow + crisp border
+    shadow(30, 10, 0.14);
+    X.fillStyle = bg;
+    rrp(-cardW / 2, -cardH / 2, cardW, cardH, radius);
+    X.fill();
+    noShadow();
+
+    X.strokeStyle = acc;
+    X.lineWidth = 2.5;
+    rrp(-cardW / 2, -cardH / 2, cardW, cardH, radius);
+    X.stroke();
+
+    // Right accent rail (RTL anchor)
+    const railX = cardW / 2 - padX * 0.5 - accentBarW;
+    const railH = cardH - padY * 1.4;
+    X.fillStyle = acc;
+    rrp(railX, -railH / 2, accentBarW, railH, accentBarW / 2);
+    X.fill();
+
+    // High-contrast label pill on the right (RTL reading start)
+    const pillX = railX - gap * 0.75 - pillW;
+    const pillY = -pillH / 2;
+    X.fillStyle = acc;
+    rrp(pillX, pillY, pillW, pillH, pillH / 2);
+    X.fill();
+
+    X.fillStyle = '#FFFFFF';
+    X.font = font(800, labelFontSize);
+    X.direction = 'rtl';
+    X.textAlign = 'center';
+    X.textBaseline = 'middle';
+    X.fillText(label, pillX + pillW / 2, 1);
+
+    // Correction text (RTL, right-aligned next to pill)
+    const textRightX = pillX - gap;
+    X.fillStyle = ink;
+    X.font = font(700, fontSize);
+    X.direction = 'rtl';
+    X.textAlign = 'right';
+    X.textBaseline = 'middle';
+    const startY = -((lines.length - 1) * lineH) / 2 + 1;
+    for (let i = 0; i < lines.length; i++) {
+      X.fillText(lines[i], textRightX, startY + i * lineH);
+    }
+
+    X.restore();
+  };
+
   MK.islambot = MK.mascot;
 
   G.MK = MK;

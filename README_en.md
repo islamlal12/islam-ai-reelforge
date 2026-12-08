@@ -149,7 +149,7 @@ Generic AI videos look identical. **AI Video Forge** enforces **persistent brand
 
 | Skill Name | Purpose | Key Capabilities |
 |:---|:---|:---|
-| **`ai-video-forge`** | Talking-Head Reels &amp; Ads | Silence removal, Whisper word-sync subtitles, face tracking, B-Roll insertion, mandatory storyboard approval gate. |
+| **`ai-video-forge`** | Talking-Head Reels &amp; Ads | Silence removal, Whisper word-sync subtitles, face tracking, B-Roll insertion, fact-check &amp; smart remediation, mandatory storyboard approval gate. |
 | **`motion-video`** | 3D Kinetic Motion &amp; App Demos | 60fps browser rendering, iPhone 16 Pro &amp; MacBook 3D mockups, interactive UI walkthroughs from raw scripts. |
 | **`podcast-video`** | Podcasts &amp; Long-Form Interviews | Multi-cam angle switching, 16:9 full episode mastering, 9:16 short extractions with AI-generated hook titles. |
 | **`montage-video`** | Beat-Synced B-Roll Montage | Automatic audio beat detection, cutting B-roll footage on transients, aspect ratios: `9:16`, `1:1`, `16:9`, `4:5`. |
@@ -194,13 +194,15 @@ AI Video Forge incorporates strict production principles built into the core eng
 
 1. **Pre-Editing Storyboard Approval Gate:**
    The agent MUST generate and present a comprehensive Storyboard table (scene timing, framing, graphics, captions, SFX) and obtain your explicit confirmation before executing cuts or rendering frames.
-2. **Audio Purity &amp; Loudness Compliance:**
+2. **Fact-Check &amp; Smart Remediation Gate:**
+   Integrated into the Pre-Editing Storyboard Gate (after transcription, before cutting or rendering), the agent verifies factual claims (numbers, dates, pricing, tool and model versions) via web search, using Smart Skip for opinion-only videos. For any flagged claim, it proposes 4-tier remediation directly in the Storyboard: Clean Drop (automatic sentence removal with flow check), On-Screen Correction Badge (`MK.correctionBadge`), Micro Re-record Patch for core errors, or a Caption Note—plus cross-video consistency checks for multi-video batches.
+3. **Audio Purity &amp; Loudness Compliance:**
    Mandatory noise suppression via DeepFilterNet3 and EBU R128 loudness normalization (-14.0 LUFS) prevents noisy hallucinations in Whisper.
-3. **Anti-Face Covering &amp; R_DOWN Protocol:**
+4. **Anti-Face Covering &amp; R_DOWN Protocol:**
    Graphic cards, B-Roll, and mockups never obscure the speaker's face. The engine automatically switches to `R_DOWN` mode, lowering the speaker to the bottom half ($Y \ge 960\text{px}$) while displaying graphics in the top clear zone ($Y = 160-850\text{px}$).
-4. **Safe-Zone Preservation (1080×1080):**
+5. **Safe-Zone Preservation (1080×1080):**
    All critical visual components and subtitles reside within the safe zone, avoiding UI obstruction from TikTok/Instagram buttons and overlays.
-5. **Zero-Slop Clean Typography:**
+6. **Zero-Slop Clean Typography:**
    Strict BiDi RTL Arabic rendering, no tofu boxes (`⧄`), and zero emojis in captions for a clean, premium, and authoritative aesthetic.
 
 ---

@@ -149,7 +149,7 @@ Les vidéos générées par des IA standardisées se ressemblent toutes. **AI Vi
 
 | Compétence | Cas d'usage | Fonctionnalités clés |
 |:---|:---|:---|
-| **`ai-video-forge`** | Reels &amp; Publicités face caméra | Suppression automatique des silences, sous-titres Whisper synchronisés, suivi du visage, B-Roll, validation obligatoire du storyboard. |
+| **`ai-video-forge`** | Reels &amp; Publicités face caméra | Suppression automatique des silences, sous-titres Whisper synchronisés, suivi du visage, B-Roll, vérification des faits et remédiation intelligente, validation obligatoire du storyboard. |
 | **`motion-video`** | Motion design 3D &amp; Démos produit | Rendu 60 fps, maquettes 3D d'iPhone 16 Pro et MacBook, démonstration d'applications à partir d'un simple script. |
 | **`podcast-video`** | Podcasts &amp; Interviews longues | Changement d'angle de caméra, format horizontal 16:9 complet, ou découpe de shorts 9:16 avec titres accrocheurs automatiques. |
 | **`montage-video`** | Montage B-Roll sur le rythme | Détection automatique des transitoires musicaux, découpage dynamique des plans, ratios : `9:16`, `1:1`, `16:9`, `4:5`. |
@@ -194,13 +194,15 @@ Le moteur intègre des garde-fous stricts appliqués automatiquement :
 
 1. **Validation préalable du Storyboard (Approval Gate) :**
    L'agent a l'interdiction de découper ou de rendre la vidéo avant de vous avoir présenté un tableau de Storyboard détaillé et d'avoir obtenu votre validation explicite.
-2. **Pureté audio &amp; Norme de diffusion :**
+2. **Vérification des faits et remédiation intelligente (Fact-Check &amp; Smart Remediation Gate) :**
+   Intégrée à la validation préalable du Storyboard (après la transcription et avant le découpage ou le rendu), cette étape vérifie les affirmations factuelles (chiffres, dates, tarifs, versions d'outils et de modèles) via recherche web, avec contournement intelligent (Smart Skip) pour les vidéos purement d'opinion. Pour toute erreur détectée, l'agent propose dans le Storyboard une remédiation à 4 niveaux : suppression propre (retrait automatique de la phrase avec vérification de fluidité), badge de correction à l'écran (`MK.correctionBadge`), court réenregistrement ciblé pour les erreurs majeures, ou note en légende — avec contrôle de cohérence inter-vidéos pour les lots multiples.
+3. **Pureté audio &amp; Norme de diffusion :**
    Filtrage systématique par DeepFilterNet3 pour éviter les hallucinations de Whisper causées par le bruit, avec normalisation à -14.0 LUFS.
-3. **Protection du visage &amp; Protocole R_DOWN :**
+4. **Protection du visage &amp; Protocole R_DOWN :**
    Les éléments graphiques et B-Roll ne masquent jamais le visage du locuteur. En mode `R_DOWN`, l'orateur est repositionné sur la moitié inférieure ($Y \ge 960\text{px}$) et le haut est réservé aux illustrations.
-4. **Zone de sécurité (1080×1080) :**
+5. **Zone de sécurité (1080×1080) :**
    Les textes et éléments vitaux restent strictement à l'intérieur de la zone sécurisée pour ne pas être masqués par les boutons de TikTok ou Instagram.
-5. **Typographie épurée &amp; Zéro émoji :**
+6. **Typographie épurée &amp; Zéro émoji :**
    Sous-titres professionnels, lisibles et sans émojis pour garantir une autorité maximale et un rendu haut de gamme.
 
 ---
