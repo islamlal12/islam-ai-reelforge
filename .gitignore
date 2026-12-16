@@ -1,3 +1,9 @@
 # Personal user data (profile, taste, icons, history, backlog)
 skills/ai-video-forge/user_data/
 user_data/
+
+# Dependencies & caches
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
