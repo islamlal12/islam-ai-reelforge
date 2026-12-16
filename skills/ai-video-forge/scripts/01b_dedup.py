@@ -249,6 +249,81 @@ def detect_all_speech_repetitions(
                     score_diff=f"سكور: {keep_score:.1f} للمعتمدة مقابل {drop_score:.1f} للمحذوفة"
                 ))
 
+    # ── 1b) كشف إعادة البداية المشتركة بين الكروت (Shared-Opener Retake) ────
+    for i in range(len(cards_data) - 1):
+        if not cards_words[i] or any(t.idx in dropped_token_indices for t in cards_words[i]):
+            continue
+        non_stop_i = [t.stem for t in cards_words[i] if t.stem and t.stem not in STOP_WORDS]
+        for j in range(i + 1, min(i + 6, len(cards_data))):
+            if not cards_words[j] or any(t.idx in dropped_token_indices for t in cards_words[j]):
+                continue
+            lead_norm = 0
+            while (lead_norm < len(cards_words[i]) and lead_norm < len(cards_words[j]) and
+                   cards_words[i][lead_norm].norm and
+                   cards_words[i][lead_norm].norm == cards_words[j][lead_norm].norm):
+                lead_norm += 1
+            non_stop_j = [t.stem for t in cards_words[j] if t.stem and t.stem not in STOP_WORDS]
+            lead_stem = 0
+            while (lead_stem < len(non_stop_i) and lead_stem < len(non_stop_j) and
+                   non_stop_i[lead_stem] == non_stop_j[lead_stem]):
+                lead_stem += 1
+            if lead_norm >= 3 or lead_stem >= 2:
+                s1, _ = score_candidate_take(cards_words[i], is_later=False)
+                s2, _ = score_candidate_take(cards_words[j], is_later=True)
+                if s2 >= s1:
+                    drop_c_idx, keep_c_idx = i, j
+                    drop_score, keep_score = s1, s2
+                else:
+                    drop_c_idx, keep_c_idx = j, i
+                    drop_score, keep_score = s2, s1
+                drop_toks = cards_words[drop_c_idx]
+                keep_toks = cards_words[keep_c_idx]
+                for dt in drop_toks:
+                    dropped_token_indices.add(dt.idx)
+                t_start = max(0.0, drop_toks[0].start - PAD_RELEASE)
+                t_end = drop_toks[-1].end + PAD_RELEASE
+                drop_intervals.append(DropInterval(
+                    start=round(t_start, 3),
+                    end=round(t_end, 3),
+                    token_indices=[t.idx for t in drop_toks],
+                    card_indices=[drop_c_idx],
+                    category="opener_retake",
+                    reason=f"إعادة بنفس بداية الجملة ({lead_norm} كلمات / {lead_stem} جذور)",
+                    discard_text=" ".join(t.text for t in drop_toks),
+                    keep_text=" ".join(t.text for t in keep_toks),
+                    score_diff=f"سكور: {keep_score:.1f} للمعتمدة مقابل {drop_score:.1f} للمحذوفة"
+                ))
+                if drop_c_idx == i:
+                    break
+
+    # ── 1c) كشف الصدى وإعادة الصياغة القصيرة المتجاورة (Echo Redundancy) ──────
+    for i in range(len(cards_data) - 1):
+        j = i + 1
+        if (not cards_words[i] or not cards_words[j] or
+                any(t.idx in dropped_token_indices for t in cards_words[i]) or
+                any(t.idx in dropped_token_indices for t in cards_words[j])):
+            continue
+        if len(cards_words[j]) <= 5 and len(cards_words[j]) < len(cards_words[i]):
+            stems_i = {t.stem for t in cards_words[i] if t.stem and t.stem not in STOP_WORDS}
+            stems_j = [t.stem for t in cards_words[j] if t.stem and t.stem not in STOP_WORDS]
+            if stems_j and (sum(1 for s in stems_j if s in stems_i) / len(stems_j)) >= 0.60:
+                drop_toks = cards_words[j]
+                for dt in drop_toks:
+                    dropped_token_indices.add(dt.idx)
+                t_start = max(0.0, drop_toks[0].start - PAD_RELEASE)
+                t_end = drop_toks[-1].end + PAD_RELEASE
+                drop_intervals.append(DropInterval(
+                    start=round(t_start, 3),
+                    end=round(t_end, 3),
+                    token_indices=[t.idx for t in drop_toks],
+                    card_indices=[j],
+                    category="echo_redundancy",
+                    reason="صدى وتكرار مختصر للجملة السابقة",
+                    discard_text=" ".join(t.text for t in drop_toks),
+                    keep_text=" ".join(t.text for t in cards_words[i]),
+                    score_diff="حذف الصدى القصير المكرر"
+                ))
+
     # ── 2) فحص التأتأة والتكرار المباشر (N-gram Stutters) ─────────────────────
     i = 0
     while i < len(tokens):
@@ -440,6 +515,7 @@ def apply_deduplication(
 
     # 2. تحديث cut.json (نقل فترات الحذف لأزمنة الفيديو الأصلي src.mov)
     new_cut_total = 0.0
+    orphan_ivs: List[Tuple[float, float]] = []
     if cut:
         keep = [list(x) for x in cut.get("keep", [])]
         off, acc = [], 0.0
@@ -471,11 +547,34 @@ def apply_deduplication(
                 parts = out
             new_keep += [p for p in parts if (p[1] - p[0]) >= MIN_SEG_SRC]
 
+        # حذف المقاطع اليتيمة من new_keep (بلا كلمات محفوظة) وإزاحة الكروت
+        if new_keep and new_cards:
+            all_kept_words = [w for c in new_cards for w in c.get("w", [])]
+            pruned_keep = []
+            acc_k = 0.0
+            for a, b in new_keep:
+                seg_s, seg_e = acc_k, acc_k + (b - a)
+                acc_k = seg_e
+                has_word = any(w["e"] >= seg_s - 0.15 and w["s"] <= seg_e + 0.15 for w in all_kept_words)
+                if has_word:
+                    pruned_keep.append([a, b])
+                else:
+                    orphan_ivs.append((seg_s, seg_e))
+            if orphan_ivs and pruned_keep:
+                new_keep = pruned_keep
+                for c in new_cards:
+                    c["s"] = round(max(0.0, shift_timeline_time(c["s"], orphan_ivs)), 3)
+                    c["e"] = round(max(c["s"] + 0.05, shift_timeline_time(c["e"], orphan_ivs)), 3)
+                    for w in c["w"]:
+                        w["s"] = round(max(0.0, shift_timeline_time(w["s"], orphan_ivs)), 3)
+                        w["e"] = round(max(w["s"] + 0.05, shift_timeline_time(w["e"], orphan_ivs)), 3)
+
         new_cut_total = round(sum(b - a for a, b in new_keep), 3)
         cut["keep"] = new_keep
         cut["total"] = new_cut_total
 
-    new_caps_total = round(max(0.0, caps["total"] - gone), 3)
+    orphan_gone = sum(oe - os for os, oe in orphan_ivs) if (cut and orphan_ivs and len(cut.get("keep", [])) > 0) else 0.0
+    new_caps_total = round(max(0.0, caps["total"] - gone - orphan_gone), 3)
     if cut:
         tail = float(cut.get("tail", 0) or 0)
         new_caps_total = round(min(new_caps_total, new_cut_total + tail), 3)
@@ -496,8 +595,14 @@ def apply_deduplication(
                 if any(a - 1e-5 <= t <= b + 1e-5 for a, b in merged):
                     sfx_res["killed"] += 1
                 else:
-                    out_times.append(round(shift_timeline_time(t, merged), 3))
-                    sfx_res["moved"] += 1
+                    nt = round(shift_timeline_time(t, merged), 3)
+                    if orphan_ivs and any(os_ - 1e-5 <= nt <= oe_ + 1e-5 for os_, oe_ in orphan_ivs):
+                        sfx_res["killed"] += 1
+                    else:
+                        if orphan_ivs:
+                            nt = round(shift_timeline_time(nt, orphan_ivs), 3)
+                        out_times.append(nt)
+                        sfx_res["moved"] += 1
             sfx[k] = out_times
         new_sfx = sfx
 

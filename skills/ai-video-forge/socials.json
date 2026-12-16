@@ -5,24 +5,24 @@
     "instagram": {
       "platform": "Instagram",
       "name": "Islam | Ai Educator",
-      "username": "@islam.aisystem",
-      "url": "https://www.instagram.com/islam.aisystem/",
+      "username": "@your.account",
+      "url": "https://www.instagram.com/your.account/",
       "cta": "اكتب 'تطبيق' بالتعليقات وأرسل لك الرابط (Keyword Automation)",
       "badge_label": "Islam | Ai Educator"
     },
     "tiktok": {
       "platform": "TikTok",
       "name": "Islam | AI Systems Strategist",
-      "username": "@islam.ecomsystem",
-      "url": "https://www.tiktok.com/@islam.ecomsystem",
+      "username": "@your.account",
+      "url": "https://www.tiktok.com/@your.account",
       "cta": "الرابط في البايو أو توجه لحساب إنستغرام",
       "badge_label": "Islam | AI Systems Strategist"
     },
     "youtube": {
       "platform": "YouTube",
       "name": "العلوي إسلام | Laloui Islam",
-      "username": "islam-lal-ai",
-      "url": "https://www.youtube.com/@islam-lal-ai",
+      "username": "your-channel",
+      "url": "https://www.youtube.com/@your-channel",
       "cta": "اشترك بالقناة وفعّل جرس التنبيهات لرؤية باقي الدروس",
       "badge_label": "العلوي إسلام | Laloui Islam"
     }

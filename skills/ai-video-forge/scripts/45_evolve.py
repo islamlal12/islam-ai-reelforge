@@ -25,7 +25,8 @@ import sys
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
-BASE_DIR = os.environ.get("VIDEO_FORGE_HOME") or os.path.join(os.path.expanduser("~"), ".video-ad-editor")
+_SKILL_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE_DIR = os.environ.get("VIDEO_FORGE_HOME") or os.environ.get("VAE_HOME") or os.path.join(_SKILL_DIR, "user_data")
 TASTE_PATH = os.environ.get("TASTE_FILE") or os.path.join(BASE_DIR, "taste.md")
 PREFS_PATH = os.path.join(BASE_DIR, "preferences.json")
 BACKLOG_PATH = os.path.join(BASE_DIR, "global_backlog.json")
@@ -41,7 +42,7 @@ PII_PATTERNS = [
     (re.compile(r"[A-Za-z]:\\Users\\[^\s\"']+", re.I), "مسار ويندوز محلي خاص"),
     (re.compile(r"/Users/[^\s\"']+"), "مسار ماك محلي خاص"),
     (re.compile(r"@islam\.(?:aisystem|ecomsystem)", re.I), "حساب شخصي (@islam.*)"),
-    (re.compile(r"islam-lal-ai", re.I), "معرف يوتيوب شخصي"),
+    (re.compile(r"your-channel", re.I), "معرف يوتيوب شخصي"),
 ]
 
 

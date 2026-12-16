@@ -9,12 +9,11 @@
            --fps N (تجاوز) · --crf 16 · --no-encode · --q 0.95 · --fresh (يمسح الفريمات القديمة — لازم بعد أي تعديل بالمشاهد)
            --no-blur (يطفي الموشن بلير — مسودة أسرع)
    ⚠ الاستئناف يتخطّى أي فريم موجود: عدّلت مشهد؟ استخدم --fresh أو range على المقطع المعدّل بعد حذف فريماته. */
-const fs = require('fs'), path = require('path'), os = require('os'), http = require('http'), { spawnSync } = require('child_process');
+const fs = require('fs'), path = require('path'), http = require('http'), { spawnSync } = require('child_process');
 const { VF_ENCODE } = require('../scripts/_chrome_flags.js');   // 🎨 ألوان مطابقة للأصل (_compat.sh)
 require('./vendor.js')();
 const ROOT = path.resolve(__dirname, '..');                        // video-ad-editor (serves /motion, /scripts)
 const LOGOS = path.resolve(__dirname, '../../hook-assets/logos');
-const ICON_CACHE = path.join(process.env.VIDEO_FORGE_HOME || process.env.VAE_HOME || path.join(os.homedir(), '.video-ad-editor'), 'icons');
 const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 let puppeteer; try { puppeteer = require('puppeteer-core'); } catch (e) { puppeteer = require(path.resolve(__dirname, '../../node_modules/puppeteer-core')); }
 
@@ -31,34 +30,17 @@ const proj = JSON.parse(fs.readFileSync(path.join(PROJ, 'project.json'), 'utf8')
 
 /* ── static server: /proj/* → project, /@logos/* → hook-assets/logos, else → video-ad-editor ── */
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript', '.json': 'application/json', '.ttf': 'font/ttf', '.otf': 'font/otf', '.woff2': 'font/woff2', '.woff': 'font/woff', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.mp4': 'video/mp4', '.css': 'text/css' };
-function safeJoin(base, rel) {
-  const resolvedBase = path.resolve(base);
-  const cleanRel = String(rel || '').replace(/^[/\\]+/, '');
-  const resolved = path.resolve(resolvedBase, cleanRel);
-  if (resolved !== resolvedBase && !resolved.startsWith(resolvedBase + path.sep)) return null;
-  return resolved;
-}
 function serve() {
   return new Promise(res => {
     const srv = http.createServer((req, rsp) => {
-      let u;
-      try { u = decodeURIComponent((req.url || '/').split('?')[0]); }
-      catch (e) { rsp.writeHead(400); return rsp.end('400 Bad Request'); }
+      let u = decodeURIComponent(req.url.split('?')[0]), file;
+      if (u.startsWith('/proj/')) file = path.join(PROJ, u.slice(6));
+      else if (u.startsWith('/@logos/')) file = path.join(LOGOS, u.slice(8));
+      else file = path.join(ROOT, u);
       if (u === '/' || u === '') { rsp.writeHead(302, { Location: '/motion/engine.html?proj=/proj/' }); return rsp.end(); }
-      let file = null;
-      if (u.startsWith('/proj/')) file = safeJoin(PROJ, u.slice(6));
-      else if (u.startsWith('/@icons/')) {
-        const rel = u.slice(8);
-        const projIcon = safeJoin(path.join(PROJ, 'icons'), rel);
-        const cacheIcon = safeJoin(ICON_CACHE, rel);
-        if (projIcon && cacheIcon) file = fs.existsSync(projIcon) ? projIcon : cacheIcon;
-      } else if (u.startsWith('/@logos/')) {
-        const rel = u.slice(8);
-        const logoFile = safeJoin(LOGOS, rel);
-        const cacheIcon = safeJoin(ICON_CACHE, rel);
-        if (logoFile && cacheIcon) file = fs.existsSync(logoFile) ? logoFile : cacheIcon;
-      } else file = safeJoin(ROOT, u);
-      if (!file) { rsp.writeHead(403); return rsp.end('403 Forbidden'); }
+      if (u === '/motion/styles.js') {   // 🎨 ستايلات المستخدم المسروقة (35_moves.py steal) تنحط قبل البنك
+        try { const src = require('./styles.js').bundle(); rsp.writeHead(200, { 'Content-Type': TYPES['.js'], 'Cache-Control': 'no-store' }); return rsp.end(src); } catch (e) { console.log('  ⚠ styles bundle: ' + e.message); }
+      }
       fs.readFile(file, (err, data) => {
         if (err) { rsp.writeHead(404); return rsp.end('404 ' + u); }
         rsp.writeHead(200, { 'Content-Type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store' }); rsp.end(data);
@@ -114,6 +96,8 @@ function encode(frameDir, fps, out, startNumber = 0, count = null) {
         const f = path.join(dir, `t${t.toFixed(3).padStart(8, '0')}.png`); fs.writeFileSync(f, b64(d)); console.log(`  ✓ ${path.relative(PROJ, f)}  (${Date.now() - t0} ms)`);
       }
       const gpu = await page.evaluate('MOTION.gpu'); if (gpu) console.log('  GPU: ' + gpu);
+      const cues = await page.evaluate('MOTION.cues || []');   // 🔊 ضربات الفيزياء (FX.physics) ← عناصر جاهزة تنضاف لـsfx.json
+      if (cues.length) { fs.writeFileSync(path.join(R, 'physics-sfx.json'), JSON.stringify(cues.sort((a, b) => a.at - b.at), null, 1)); console.log(`  🔊 renders/physics-sfx.json (${cues.length} ضربة — انسخ اللي تبيه لـsfx.json)`); }
       const sheet = await page.evaluate((ts) => MOTION.contactSheet(ts, Math.min(ts.length, 5)), times);
       fs.writeFileSync(path.join(dir, 'contact.png'), b64(sheet)); console.log('  ✓ renders/preview/contact.png');
       return;

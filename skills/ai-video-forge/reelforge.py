@@ -52,17 +52,17 @@ DEFAULT_THEME = {
 DEFAULT_SOCIALS = {
     "instagram": {
         "name": "Islam | Ai Educator",
-        "handle": "@islam.aisystem",
+        "handle": "@your.account",
         "cta": "اكتب 'تطبيق' بالتعليقات وأرسل لك الرابط"
     },
     "tiktok": {
         "name": "Islam | AI Systems Strategist",
-        "handle": "@islam.ecomsystem",
+        "handle": "@your.account",
         "cta": "الرابط في البايو أو تفضل على إنستغرام"
     },
     "youtube": {
         "name": "العلوي إسلام | Laloui Islam",
-        "handle": "islam-lal-ai",
+        "handle": "your-channel",
         "cta": "اشترك بالقناة وفعّل جرس التنبيهات"
     }
 }
@@ -102,7 +102,9 @@ def setup_workdir(video_path, work_dir, theme_override=None, platform_choice="al
     work.mkdir(parents=True, exist_ok=True)
     
     # Check if a user profile exists from onboarding
-    home_profile = Path.home() / ".video-ad-editor" / "profile.json"
+    env_home = os.environ.get("VIDEO_FORGE_HOME") or os.environ.get("VAE_HOME")
+    user_data_dir = Path(env_home) if env_home else (ROOT_DIR / "user_data")
+    home_profile = user_data_dir / "profile.json"
     theme_data = DEFAULT_THEME.copy()
     socials_data = DEFAULT_SOCIALS.copy()
     
@@ -447,7 +449,11 @@ def run_prep_phase(work, src_video, args):
     if wcheck_script.exists():
         res = run_logged([sys.executable, str(wcheck_script), str(work)], logs / "05_whisper_check.log", quiet=quiet, check=False)
         if res.returncode != 0:
-            whisper_status = f"flagged (code {res.returncode} — see logs/05_whisper_check.log or run --fix)"
+            fix_res = run_logged([sys.executable, str(wcheck_script), str(work), "--fix"], logs / "05_whisper_check_fix.log", quiet=quiet, check=False)
+            if fix_res.returncode == 0:
+                whisper_status = "fixed (auto --fix)"
+            else:
+                whisper_status = f"flagged (code {res.returncode}, --fix code {fix_res.returncode} — see logs/05_whisper_check_fix.log)"
 
     # 5. Compact transcript & duplicate detection (read-only)
     compact_path = write_compact_transcript(work)
@@ -489,6 +495,8 @@ def run_build_phase(work, args):
         step("01_cut_plan", [sys.executable, str(SCRIPTS_DIR / "01_cut_plan.py"), str(work)])
     if (SCRIPTS_DIR / "02_captions.py").exists():
         step("02_captions", [sys.executable, str(SCRIPTS_DIR / "02_captions.py"), str(work)])
+    if not getattr(args, "no_dedup", False) and (SCRIPTS_DIR / "01b_dedup.py").exists():
+        step("01b_dedup", [sys.executable, str(SCRIPTS_DIR / "01b_dedup.py"), str(work), "--apply"], required=False)
     if not args.no_icons and (SCRIPTS_DIR / "47_icon_fetcher.py").exists():
         step("47_icons", [sys.executable, str(SCRIPTS_DIR / "47_icon_fetcher.py"), "extract", str(work)], required=False)
         if args.icons:
@@ -556,6 +564,7 @@ def main():
     parser.add_argument("--platform", choices=["instagram", "tiktok", "youtube", "all"], default="all", help="Target platform (adjusts CTA and social handles)")
     parser.add_argument("--cover", help="Generate first-frame cover with headline: 'Line 1|*Colored Line 2*'")
     parser.add_argument("--no-icons", action="store_true", help="Disable automatic icon extraction into <work>/icons/")
+    parser.add_argument("--no-dedup", action="store_true", help="Disable automatic speech deduplication (01b_dedup.py --apply)")
     parser.add_argument("--icons", help="Optional comma-separated extra tool/object names to fetch into <work>/icons/")
     
     args = parser.parse_args()

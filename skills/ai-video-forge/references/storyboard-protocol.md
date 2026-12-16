@@ -54,11 +54,11 @@
 
 ### 5. تحديد نوع الـ CTA والحسابات الرسمية (Strict CTA Splitting Rule)
 - **حسابات إسلام آي الدائمة:**
-  - **Instagram:** `Islam | Ai Educator` (`@islam.aisystem`) — تفاعل بالتعليقات وأتمتة الكلمة المفتاحية.
-  - **TikTok:** `Islam | AI Systems Strategist` (`@islam.ecomsystem`) — توجيه لرابط البايو والمتابعة.
-  - **YouTube:** `العلوي إسلام | Laloui Islam` (`islam-lal-ai`) — اشتراك وتفعيل الجرس وروابط الوصف.
+  - **Instagram:** `Islam | Ai Educator` (`@your.account`) — تفاعل بالتعليقات وأتمتة الكلمة المفتاحية.
+  - **TikTok:** `Islam | AI Systems Strategist` (`@your.account`) — توجيه لرابط البايو والمتابعة.
+  - **YouTube:** `العلوي إسلام | Laloui Islam` (`your-channel`) — اشتراك وتفعيل الجرس وروابط الوصف.
 - **قاعدة النسخ:**
-  - **Comment CTA** (طلب تعليق بكلمة مفتاحية): إنتاج **نسختين منفصلتين إجبارياً** (إنستغرام `@islam.aisystem` + تيك توك `@islam.ecomsystem`).
+  - **Comment CTA** (طلب تعليق بكلمة مفتاحية): إنتاج **نسختين منفصلتين إجبارياً** (إنستغرام `@your.account` + تيك توك `@your.account`).
   - **أي CTA آخر** (رابط مباشر، متابعة، اشتراك، بلا تعليق): **نسخة نهائية موحدة واحدة فقط**.
 
 ### 6. سؤال الاعتماد الإلزامي

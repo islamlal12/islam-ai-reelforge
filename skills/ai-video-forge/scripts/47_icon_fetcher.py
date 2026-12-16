@@ -327,7 +327,8 @@ BRAND_ICONIFY_PACKS = (
 def get_cache_dir() -> Path:
     """Return the persistent global icon cache directory outside the plugin."""
     env_home = os.environ.get("VIDEO_FORGE_HOME") or os.environ.get("VAE_HOME")
-    base = Path(env_home) if env_home else (Path.home() / ".video-ad-editor")
+    skill_dir = Path(__file__).resolve().parent.parent
+    base = Path(env_home) if env_home else (skill_dir / "user_data")
     return base / "icons"
 
 

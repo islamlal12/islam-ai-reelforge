@@ -1,9 +1,9 @@
 # Auto-updater for ai-video-forge plugin in Antigravity
-# Monitors c:\Users\PC\Downloads\ai-video-forge.plugin and automatically installs updates when the file changes.
+# Monitors $env:USERPROFILE\Downloads\ai-video-forge.plugin and automatically installs updates when the file changes.
 
 param(
     [switch]$Force,
-    [string]$SourcePath = "c:\Users\PC\Downloads\ai-video-forge.plugin"
+    [string]$SourcePath = "$env:USERPROFILE\Downloads\ai-video-forge.plugin"
 )
 
 $pluginDir = $PSScriptRoot

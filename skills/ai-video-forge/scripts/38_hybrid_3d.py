@@ -69,7 +69,7 @@ def generate_procedural_3d_explainer(out_path, duration=15.0):
     # Locate white blueprint grid asset
     bg_asset = HERE.parent / "assets" / "white_grid_bg.jpg"
     if not bg_asset.exists():
-        fallback = Path(r"E:\Content Creation\Ai-editor\assets\white_grid_bg.jpg")
+        fallback = HERE.parent / "assets" / "white_grid_bg.jpg"
         if fallback.exists():
             bg_asset = fallback
 

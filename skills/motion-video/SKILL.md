@@ -19,9 +19,8 @@ description: فيلم موشن قرافيكس ثلاثي الأبعاد بلا �
 5ب. **«اشرح لي شلون يشتغل …» (أي جهاز كآلة ترتسم وتشتغل):** `references/machine-explainer.md` + المثال الشغّال `motion/examples/machine/` (استشوار + مايكرويف). الحقائق من مصدر أول، بعدها الرسم.
 6. **أمثلة من الناس (إلهام، مو نسخ):** `references/examples.md`
 6ب. **إطار ثابت + جدار شرائح 3D — بطلب المستخدم بس** (مو افتراضي): قسم «لقطة وحدة بإطار ثابت» بـ`references/motion-mode.md`، والمثال `motion/examples/stage-wall/`. الموشن بلير (`motionBlur`) ينفع بأي فيلم فيه حركة سريعة.
+6ج. **أدوات 6.11 لأي مشهد:** مبادئ ديزني كتوقيت (`ctx.D.move/squash/lag/arc/stagger`) · عمق الميدان والفوكس يتنقّل (`ctx.FX.depth`) · فيزياء حقيقية حتمية بـRapier، كلمات تطيح وتتكوّم (`await ctx.FX.physics` بـsetup) · ستايل `hairline` (خط شعرة) — كلها بـ`references/moves.md` §3ع.
 7. **بنك الحركات — لوحة لكل فيديو (إلزامي):** `references/moves.md`. قبل أول مشهد: `python3 scripts/35_moves.py plan --title "…"` ← 3 حركات أساسية يدور حولها الفيلم + لهجات للحظات الخاصة، تناديها بـ`ctx.FX.<id>`.
-8. **أيقونات الأدوات والتطبيقات والمفاهيم (إلزامي عند الذكر):** إذا ذكر أو شرح الفيديو أي تطبيق، أداة، موقع، منصة، أو شيء/مفهوم له أيقونة، شغّل `python scripts/47_icon_fetcher.py extract <work>` (أو `fetch <name> [--kind auto|brand|icon] --work <work>` / `batch`) أثناء التجهيز. يبحث أولاً في الكاش الدائم `~/.video-ad-editor/icons/`، ويحفظ الجديد فيه للفيديو الحالي والمستقبلي، وينسخ الأيقونات إلى `<work>/icons/` مع `manifest.json`.
-   - في `motion-video`: أضفها بـ `project.json -> "images"` بصيغة `"<key>": "@icons/<slug>.png"` أو استدعها مباشرة عبر `ctx.img('<slug>')` (يحمل `engine.js` ملف `icons/manifest.json` تلقائياً، و`render.js` يخدم `/@icons/*` من `<proj>/icons` ثم `~/.video-ad-editor/icons/`). كما يدعم `ctx.MK.iconBadge` / `ctx.MK.toolLabel` / `ctx.MK.interactiveNodeFlow`.
 
 ## ⛔ أسلوبك مع المستخدم
 
@@ -36,4 +35,6 @@ description: فيلم موشن قرافيكس ثلاثي الأبعاد بلا �
 - الألوان من `theme.json` لا غير.
 - ولا رقم أو اسم على الشاشة من برّا `facts.md` ← `references/motion-rules.md`
 - لا نشر ولا جدولة — التسليم ملف بس.
+- 🖼️ **صورة الشخص بالكفر أو كرت الختام = من بنك صوره المفرغة** لو عنده (`python3 scripts/28_cover.py bank` · `bank pick "الموضوع" --work <work>`)، ولا فريم من فيديوه — 6.12.
+- 🎙️ **بعد كل مسودة:** `python3 scripts/41_review.py voice <المسودة.mp4>` بالخلفية (شاشة مراجعة بالصوت بكروم)، وقبل التعديل `41_review.py notes <المسودة> --frames` — التفاصيل `references/review-page.md` §0.
 - يشتغل على جهازه عبر Claude Code. بالشات: السكربت والخطة والثيم بس.

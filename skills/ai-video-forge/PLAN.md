@@ -56,7 +56,7 @@
 - [x] **Milestone 8: Islam AI Account Memory & Viral First-5-Seconds Text Hook Engine (Exact Big Size & Top Position)**
   - **Skill Standards & Documentation Specialist:** Created comprehensive reference guide `references/text-hook-guide.md` covering the 5 visual styles matching reference images (`card-white`, `card-orange`, `stacked-badge`, `question-sticker`, `chat-bubble`), 5.0s exact duration, semantic speech alignment, and frame-accurate Whoosh/Pop SFX.
   - **Exact Large Dimensions & Top Position Enforcement:** Locked strict visual sizing: Large prominent fonts (**88px to 102px**), ultra-wide cards (**880px to 960px**), and strict top screen placement ($Y = 175\text{px} - 535\text{px}$) directly above the speaker's head/eyes, eliminating small text and awkward lower/chest positions.
-  - **Islam AI Account Memory Standardization:** Documented and locked permanent cross-platform handles across Instagram (`Islam | Ai Educator` / `@islam.aisystem`), TikTok (`Islam | AI Systems Strategist` / `@islam.ecomsystem`), and YouTube (`العلوي إسلام | Laloui Islam` / `islam-lal-ai`) into `SKILL.md` (Step 0, Step 5, Rule 21, Rule 23).
+  - **Islam AI Account Memory Standardization:** Documented and locked permanent cross-platform handles across Instagram (`Islam | Ai Educator` / `@your.account`), TikTok (`Islam | AI Systems Strategist` / `@your.account`), and YouTube (`العلوي إسلام | Laloui Islam` / `your-channel`) into `SKILL.md` (Step 0, Step 5, Rule 21, Rule 23).
   - **Pipeline Protocol Upgrade:** Integrated Text Hook as mandatory step (Step 4.8) in `SKILL.md` with CLI commands (`suggest`, `apply`, `preview`, `render_png`), zero-latency audio sync, and seamless handover to kinetic captions after 5.0 seconds.
 
 ---

@@ -24,7 +24,7 @@ const W=1080,H=1920;
     try{ return f.call(this,s,...a); }finally{ this.direction=d0; this.textAlign=al; } }; };
   ['fillText','strokeText','measureText'].forEach(wrap); })();
 /* ── الألوان والخط تجي من theme.json — الافتراضي الهوية الرسمية والخلفية البيضاء المعتمدة ── */
-let BG='#FFFFFF',INK='#0F172A',ACC='#0C68E9',CLAY='#F97316',MUT='#64748B',FONT='Readex Pro',HANDLE='@islam.aisystem';
+let BG='#FFFFFF',INK='#0F172A',ACC='#0C68E9',CLAY='#F97316',MUT='#64748B',FONT='Readex Pro',HANDLE='@your.account';
 let CARD_TOP=null, CARD_ZOOM=1;   /* studio.json ← cardTop (23_headcrop.py) · theme.json ← cardZoom */
 let FACE_ANCH=0.30;   /* أين يقع وجه المتحدث داخل كرت الفيديو: 0 = فوق · 1 = تحت (theme.json ← faceAnchor) */
 let GRID=true;        /* شبكة خفيفة بالخلفية (theme.json ← grid:false يوقفها) */
@@ -115,7 +115,7 @@ const R_STAGE={x:190,y:470,w:700,h:620,r:44};
 const R_SIDE={x:120,y:480,w:840,h:560,r:44};
 /* الفيديو تحت والشرح فوق — للحظات المعلومات الكثيرة. يدخل حزام انستقرام عن قصد:
    ما فيه نص تحت أصلاً، والمغطّى جزء من الصورة لا من الكلام. راس المتحدث ينقص من فوق. */
-const R_LOWER={x:350,y:1370,w:380,h:520,r:32};   /* كرت صغير تحت — للبي-رول واللوحات الكبيرة */
+const R_LOWER={x:385,y:1340,w:310,h:550,r:32};   /* كرت صغير تحت 9:16 — للبي-رول واللوحات الكبيرة */
 /* ⛔ الافتراضي لأي لحظة فيها رسم (معتمد من المستخدم): الرسم فوق (y 280-520) ← الكابشن تحته مباشرة ← وجه المتحدث تحت
    بكرت 9:16 كامل بلا قصّ. عين المشاهد تمشي بخط واحد من فوق لتحت. لا تستخدم R_STAGE/R_SIDE (الفيديو بالنص + رسم فوق الراس
    + كابشن تحت = ثلاث نقاط تركيز، المشاهد يتوه). R_STAGE/R_SIDE باقيتان للتوافق فقط. */
@@ -172,7 +172,7 @@ const TR=0.42;
 const HOLD_OUT=0.4;
 /* الكرت المرن: يصغر نسبة وتناسب (9:16) حسب أسفل الرسم (gb) وعدد أسطر الكابشن بهاللحظة — فلا يتزاحم شي */
 const CAPH=l=>l*LH+PADY*2;
-function rDown(gb,lines){const top=gb+40+CAPH(lines)+50;return {x:0,y:top,w:1080,h:1920-top,r:0};}
+function rDown(gb,lines){const top=gb+40+CAPH(lines)+50;const h=Math.max(420,1920-top-30);const w=Math.round(h*1080/1920);const x=Math.round((1080-w)/2);return {x,y:top,w,h,r:36};}
 let _RES=false;
 function resolveScenes(){ if(_RES||!CAPS.length)return; _RES=true;
   SCENES.forEach(s=>{ if(s.m!==R_DOWN)return; const gb=s.gb||500; let lines=1;

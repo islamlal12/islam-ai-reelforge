@@ -117,6 +117,7 @@ const fbm = (x, y = 0, oct = 4, seed = 0) => { let s = 0, a = .5, f = 1; for (le
 
 /* ─────────────────────────── state ─────────────────────────── */
 const M = G.MOTION = G.MOTION || {};
+M.cues = M.cues || [];   // أصوات تتولّد من المشاهد بـsetup (مثل ضربات FX.physics) — render.js preview يكتبها renders/physics-sfx.json
 M.ready = false; M.error = null; M.version = '1.0';
 const defs = [];                                       // registered scene defs
 M.scene = def => { if (!def || !def.id) throw new Error('MOTION.scene needs {id}'); defs.push(def); return def; };
@@ -732,13 +733,15 @@ function makeCtx(sc) {
     // fx
     particles3D, particles2D, drawPath, pathInfo,
     // images
-    images: S.images, img: name => S.images[name] || (G.getIcon && G.getIcon(name)) || null,
+    images: S.images, img: name => S.images[name],
     // motion-kit (2D) — globals X/BG/INK/ACC/FONT are set before every draw
     get MK() { return G.MK; },
     // moves.js — مكتبة حركات المعرض المرقّم: ctx.FX.<اسم>(ctx, t, o) (references/moves.md)
     get FX() { return G.FX; },
     // styles.js — ctx.S = ستايل المشروع (null لو ما فيه) · ctx.STYLES للدمج/التبديل داخل مشهد
     get S() { return S.ST; }, get STYLES() { return G.STYLES; },
+    // مبادئ ديزني (moves.js → FX.D): ctx.D.move/squash/lag/arc/stagger/dur… — references/moves.md §3ع
+    get D() { return G.FX && G.FX.D; },
   };
   return ctx;
 }
@@ -754,6 +757,7 @@ async function boot() {
     S.W = proj.width || 1080; S.H = proj.height || 1920; S.fps = proj.fps || 60;
     S.P = Object.assign({ bg: '#F0EBE0', ink: '#1B1A17', acc: '#D97757', clay: '#C15F3C', hi: '#E8A283', mut: '#8A847A' }, proj.palette || {});
     FAMS = Object.assign(FAMS, proj.fonts || {});
+    if (G.FX && G.FX.D) for (const [k, f] of Object.entries(G.FX.D.curves)) if (!E[k]) E[k] = f;   // منحنيات ديزني بالاسم: at(t,a,b,'enter') · kf(…'settle')
     // 🎨 بنك الستايلات (styles.js): project.style = "paperCut" أو "explainer+keynote" — ألوانه وخطوطه للمحرّك كله، وctx.S للمشاهد
     S.ST = null;
     if (proj.style && G.STYLES) {
@@ -764,56 +768,9 @@ async function boot() {
     const tl = S.tl = (await jOpt(PROJ + 'timeline.json')) || {};
     S.bpm = tl.bpm || proj.bpm || 120; S.spb = 60 / S.bpm; S.bpb = tl.beatsPerBar || proj.beatsPerBar || 4;
     await loadFonts((proj.extraFonts || []).map(f => ({ fam: f.family, url: PROJ + f.file, weight: f.weight || '400' })));
-    // images: project.images {name: 'assets/x.png'}; '@logos/...' → hook-assets/logos; '@icons/...' → <proj>/icons or ~/.video-ad-editor/icons
-    // plus automatic preload of <proj>/icons/manifest.json so ctx.img(slug) and MK.drawIcon(slug) work out of the box
+    // images: project.images {name: 'assets/x.png'}; '@logo/claude_mark' → hook-assets logos
     S.images = {};
-    G.ICONS = G.ICONS || {};
-    G.ICONS_RAW = G.ICONS_RAW || {};
-    const _normIconKey = s => String(s || '').trim().toLowerCase().replace(/^icon:/, '').replace(/\.png$/i, '');
-    const _compactIconKey = s => _normIconKey(s).replace(/[\s_.-]+/g, '');
-    const _regIcon = (im, slug, name, aliases) => {
-      if (!im || !im.naturalWidth) return;
-      const keys = new Set();
-      for (const raw of [slug, name, ...(Array.isArray(aliases) ? aliases : [])]) {
-        const k = _normIconKey(raw), kc = _compactIconKey(raw);
-        if (k) keys.add(k);
-        if (kc) keys.add(kc);
-      }
-      const main = _normIconKey(slug) || _normIconKey(name);
-      if (main) G.ICONS[main] = im;
-      for (const k of keys) { G.ICONS_RAW[k] = im; if (!G.ICONS[k]) G.ICONS[k] = im; }
-    };
-    if (!G.getIcon) {
-      G.getIcon = name => {
-        if (!name) return null;
-        if (typeof name !== 'string') return name.naturalWidth > 0 ? name : null;
-        const k = _normIconKey(name), kc = _compactIconKey(name);
-        const im = G.ICONS[k] || G.ICONS_RAW[k] || G.ICONS[kc] || G.ICONS_RAW[kc] || S.images[name] || null;
-        return (im && im.naturalWidth > 0) ? im : null;
-      };
-    }
-    const iconManifest = await jOpt(PROJ + 'icons/manifest.json');
-    if (iconManifest) {
-      const srcObj = (iconManifest && typeof iconManifest === 'object' && !Array.isArray(iconManifest) && iconManifest.icons && typeof iconManifest.icons === 'object') ? iconManifest.icons : iconManifest;
-      const entries = Array.isArray(srcObj) ? srcObj.map((v, i) => [(v && v.slug) || String(i), v]) : Object.entries(srcObj || {});
-      await Promise.all(entries.map(async ([k, v]) => {
-        if (!v) return;
-        const slug = typeof v === 'string' ? k : (v.slug || k);
-        const png = typeof v === 'string' ? v : (v.png || v.src || (slug + '.png'));
-        const file = png.split('/').pop();
-        try {
-          const im = await loadImage(PROJ + 'icons/' + file);
-          if (!S.images[slug]) S.images[slug] = im;
-          _regIcon(im, slug, typeof v === 'object' ? v.name : slug, typeof v === 'object' ? v.aliases : []);
-        } catch (e) { /* optional manifest icon */ }
-      }));
-    }
-    await Promise.all(Object.entries(proj.images || {}).map(async ([k, v]) => {
-      const url = v.startsWith('@logos/') ? '/@logos/' + v.slice(7) : (v.startsWith('@icons/') ? '/@icons/' + v.slice(7) : PROJ + v);
-      const im = await loadImage(url);
-      S.images[k] = im;
-      _regIcon(im, k, k, []);
-    }));
+    await Promise.all(Object.entries(proj.images || {}).map(async ([k, v]) => { S.images[k] = await loadImage(v.startsWith('@logos/') ? '/@logos/' + v.slice(7) : PROJ + v); }));
     // scenes: import each file (scene files call MOTION.scene)
     const list = (tl.scenes && tl.scenes.length ? tl.scenes : proj.scenes) || [];
     if (proj.stage) await import(PROJ + proj.stage);   // MOTION.stage(...) — قبل المشاهد عشان ctx.win يشتغل بـsetup

@@ -162,7 +162,7 @@
 
 ```
        ┌──────────────────────────────────────────────────────────────────┐
-       │ 👤  Islam | Ai Educator  @islam.aisystem  •  الآن                 │
+       │ 👤  Islam | Ai Educator  @your.account  •  الآن                 │
        │                                                                  │
        │     "أكبر خطأ تسويه في كتابة البرومبت هو هذي الكلمة..."          │
        └──────────────────────────────────────────────────────────────────┘
@@ -171,7 +171,7 @@
   - **صورة الحساب (Avatar):** دائرة بحجم `56px` بصورة حساب إسلام آي الرسمية.
   - **اسم الحساب وتفاصيله:**
     - الاسم: `Islam | Ai Educator`
-    - اليوزر: `@islam.aisystem` مع علامة توثيق زرقاء أو رمادية.
+    - اليوزر: `@your.account` مع علامة توثيق زرقاء أو رمادية.
     - التوقيت: `الآن` أو `1m ago`.
   - **الخلفية:** زجاج داكن بلوري `rgba(30, 41, 59, 0.92)` مع `backdrop-filter: blur(16px)` أو أبيض خفيف مائل للرمادي الفاتح.
   - **النص الرئيسي:** أبيض `#FFFFFF` أو كحلي داكن بحجم `42px - 46px`.
@@ -242,9 +242,9 @@ python scripts/22_hook.py render_png <work_dir>
 
 | المنصة | الاسم الظاهر (Display Name) | اسم المستخدم (Username) | الغرض الأساسي والـ CTA |
 | :--- | :--- | :--- | :--- |
-| **Instagram** | `Islam | Ai Educator` | `@islam.aisystem` | التفاعل في التعليقات وأتمتة الكلمات المفتاحية (Keyword Automation) |
-| **TikTok** | `Islam | AI Systems Strategist` | `@islam.ecomsystem` | التوجيه لرابط البايو وحساب إنستغرام |
-| **YouTube** | `العلوي إسلام | Laloui Islam` | `islam-lal-ai` | الاشتراك في القناة وروابط المصادر في الوصف |
+| **Instagram** | `Islam | Ai Educator` | `@your.account` | التفاعل في التعليقات وأتمتة الكلمات المفتاحية (Keyword Automation) |
+| **TikTok** | `Islam | AI Systems Strategist` | `@your.account` | التوجيه لرابط البايو وحساب إنستغرام |
+| **YouTube** | `العلوي إسلام | Laloui Islam` | `your-channel` | الاشتراك في القناة وروابط المصادر في الوصف |
 
 ---
 

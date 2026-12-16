@@ -23,7 +23,6 @@ description: يمنتج البودكاست والمقابلات — كاميرت
    - وضع الكاميرات: طبّقه **قبل** `15_podcast.py plan`.
 4. **ريل من قطعة وحدة:** كمّل الخطوات 5-11 من سكل الريل:
    `${CLAUDE_SKILL_DIR}/../ai-video-forge/SKILL.md`
-   - **أيقونات الأدوات والتطبيقات والمفاهيم:** عند ذكر أي تطبيق، أداة، موقع، منصة، أو مفهوم له أيقونة في الريل أو الكاروسيل، شغّل `python scripts/47_icon_fetcher.py extract <work>` (أو `fetch <name> --work <work>`) أثناء التجهيز والستوري بورد للبحث في الكاش الدائم `~/.video-ad-editor/icons/` أولاً وحفظ الجديد فيه ونسخه إلى `<work>/icons/` مع `manifest.json` (متاحة تلقائياً عبر `window.ICONS` / `getIcon(slug)` / `drawIcon(...)` و`MK.iconBadge` / `MK.toolLabel` / `MK.interactiveNodeFlow`).
 5. **كل لحمة بين قطعتين تنفحص** (`19_seam_check.py`) — إلزامي.
 6. إضافات البودكاست ← `references/podcast-upgrades.md`
 7. **كلمة الختام + رابط الحلقة بالخاص (أوتوميشن):** غيّر `theme.json ← outro` لكرت بكلمة الحلقة ← `references/keyword-automation.md`
@@ -45,4 +44,6 @@ description: يمنتج البودكاست والمقابلات — كاميرت
 - أرقام غربية، والألوان من `theme.json` لا غير.
 - صفر تعديل لوني على الصورة إلا بطلب صريح.
 - لا تخترع كلام ما قاله، ولا نشر ولا جدولة — التسليم ملف بس.
+- 🖼️ **صورة الشخص بالكفر أو كرت الختام = من بنك صوره المفرغة** لو عنده (`python3 scripts/28_cover.py bank` · `bank pick "الموضوع" --work <work>`)، ولا فريم من فيديوه — 6.12.
+- 🎙️ **بعد كل مسودة:** `python3 scripts/41_review.py voice <المسودة.mp4>` بالخلفية (شاشة مراجعة بالصوت بكروم)، وقبل التعديل `41_review.py notes <المسودة> --frames` — التفاصيل `references/review-page.md` §0.
 - ماك بس للوجوه وقصّ الشخص (مكتبة Vision).

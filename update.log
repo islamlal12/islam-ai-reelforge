@@ -1,12 +1,12 @@
 ﻿[2026-10-15 17:36:00] No updates detected. Local plugin is up to date with source file.
-[2026-10-15 17:36:16] Update detected in c:\Users\PC\Downloads\majed-video.plugin! Applying update...
+[2026-10-15 17:36:16] Update detected in $env:USERPROFILE\Downloads\ai-video-forge.plugin! Applying update...
 [2026-10-15 17:36:17] Updated skill: video-ad-editor
 [2026-10-15 17:36:17] Updated skill: motion-video
 [2026-10-15 17:36:17] Updated skill: podcast-video
 [2026-10-15 17:36:17] Updated skill: montage-video
 [2026-10-15 17:36:17] Updated skill: thumbnail-video
 [2026-10-15 17:36:17] majed-video plugin successfully updated to version 4.6.0!
-[2026-10-15 18:00:45] Update detected in c:\Users\PC\Downloads\majed-video.plugin! Applying update...
+[2026-10-15 18:00:45] Update detected in $env:USERPROFILE\Downloads\ai-video-forge.plugin! Applying update...
 [2026-10-15 18:00:47] Updated skill: video-ad-editor
 [2026-10-15 18:00:47] Updated skill: motion-video
 [2026-10-15 18:00:48] Updated skill: podcast-video

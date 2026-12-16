@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "Signature Fast-Edu Edit DNA",
+  "referenceCount": 4,
+  "pacing": {
+    "avgShotSeconds": 2.4,
+    "hookDurationSeconds": 3.0,
+    "cutOnBreath": true,
+    "pace": "fast"
+  },
+  "visuals": {
+    "capStyle": "card",
+    "cardZone": "upper_third",
+    "rDownOnCards": true,
+    "zoomOnKeyPoints": true
+  },
+  "soundDesign": {
+    "sfxDensity": "balanced",
+    "signatureTransition": "whoosh_whip",
+    "preRevealSilenceSeconds": 0.25,
+    "voiceDuckingDb": -8
+  },
+  "notes": "بداية سريعة بهوك بصري، كروت توضيحية في النصف العلوي عند R_DOWN، وانتقالات whoosh ناعمة متزامنة مع القص."
+}

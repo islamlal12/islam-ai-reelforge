@@ -140,7 +140,10 @@ for i in sorted(drop):
     a = max(0.0, c["w"][0]["s"] - PAD_L)
     b = min(caps["total"], c["w"][-1]["e"] + PAD_R)
     if i + 1 < len(cards):                       # لا تاكل بداية الجملة اللي بعدها
-        b = min(b, cards[i + 1]["w"][0]["s"] - 0.02)
+        nxt_s = cards[i + 1]["w"][0]["s"]
+        gap_nxt = nxt_s - c["w"][-1]["e"]
+        clamp_pad = 0.005 if gap_nxt < 0.05 else 0.02
+        b = min(b, nxt_s - clamp_pad)
     if b > a: iv.append([a, b])
 iv.sort(); merged = []
 for a, b in iv:
@@ -179,21 +182,80 @@ for a, b in keep:
             if de < y: out.append([de, y])
         parts = out
     new_keep += [p for p in parts if p[1] - p[0] >= MIN_SEG]
-cut["keep"] = new_keep
-cut["total"] = round(sum(b - a for a, b in new_keep), 3)
-save("cut.json", cut)
-
 # ── 2) caps.json: شيل الجُمل وازحف الباقي ────────────────────────────────
 new_cards = []
 for i, c in enumerate(cards):
     if i in drop: continue
     ws = [{**w, "s": round(shift(w["s"]), 3), "e": round(shift(w["e"]), 3)} for w in c["w"]]
     new_cards.append({"s": round(shift(c["s"]), 3), "e": round(shift(c["e"]), 3), "w": ws})
+
+# ── قصّ سكتة البداية المتبقية بعد الحذف (مثلاً بعد drop 1) ────────────────
+LEAD_PAD = 0.07
+lead_trim = 0.0
+if new_cards and new_cards[0].get("w"):
+    first_w_s = new_cards[0]["w"][0]["s"]
+    if first_w_s > 0.15:
+        target_trim = max(0.0, first_w_s - LEAD_PAD)
+        acc_t = 0.0
+        trimmed_keep = []
+        for a, b in new_keep:
+            dur_seg = b - a
+            if acc_t + dur_seg <= target_trim + 0.02:
+                acc_t += dur_seg
+                continue
+            if not trimmed_keep and acc_t < target_trim:
+                a = a + (target_trim - acc_t)
+            trimmed_keep.append([a, b])
+            acc_t += dur_seg
+        if trimmed_keep:
+            lead_trim = sum(b - a for a, b in new_keep) - sum(b - a for a, b in trimmed_keep)
+            new_keep = trimmed_keep
+            for c in new_cards:
+                c["s"] = round(max(0.0, c["s"] - lead_trim), 3)
+                c["e"] = round(max(c["s"] + 0.05, c["e"] - lead_trim), 3)
+                for w in c["w"]:
+                    w["s"] = round(max(0.0, w["s"] - lead_trim), 3)
+                    w["e"] = round(max(w["s"] + 0.05, w["e"] - lead_trim), 3)
+            print(f"✂️ قصّ سكتة البداية بعد الحذف: أُزيل {lead_trim:.2f}s (أول كلمة الآن عند {new_cards[0]['w'][0]['s']:.2f}s)")
+
+# ── حذف المقاطع اليتيمة من new_keep (بلا كلمات محفوظة ضمن +/-0.15ث) ───────
+def _shift_by(t, ivs):
+    return t - sum(min(t, b) - a for a, b in ivs if a < t)
+
+orphan_ivs = []
+if new_keep and new_cards:
+    all_kept_words = [w for c in new_cards for w in c.get("w", [])]
+    pruned_keep = []
+    acc_k = 0.0
+    for a, b in new_keep:
+        seg_s, seg_e = acc_k, acc_k + (b - a)
+        acc_k = seg_e
+        has_word = any(w["e"] >= seg_s - 0.15 and w["s"] <= seg_e + 0.15 for w in all_kept_words)
+        if has_word:
+            pruned_keep.append([a, b])
+        else:
+            orphan_ivs.append([seg_s, seg_e])
+            print(f"🧹 حذف مقطع يتيم بعد القص: {a:.2f} -> {b:.2f} ({b-a:.2f}s)")
+    if orphan_ivs and pruned_keep:
+        new_keep = pruned_keep
+        for c in new_cards:
+            c["s"] = round(max(0.0, _shift_by(c["s"], orphan_ivs)), 3)
+            c["e"] = round(max(c["s"] + 0.05, _shift_by(c["e"], orphan_ivs)), 3)
+            for w in c["w"]:
+                w["s"] = round(max(0.0, _shift_by(w["s"], orphan_ivs)), 3)
+                w["e"] = round(max(w["s"] + 0.05, _shift_by(w["e"], orphan_ivs)), 3)
+
+orphan_gone = sum(oe - os for os, oe in orphan_ivs)
+
+cut["keep"] = new_keep
+cut["total"] = round(sum(b - a for a, b in new_keep), 3)
+save("cut.json", cut)
+
 for i in range(len(new_cards) - 1):              # لا تتداخل الكروت بعد الزحف
     if new_cards[i]["e"] > new_cards[i + 1]["s"]:
         new_cards[i]["e"] = round(new_cards[i + 1]["s"] - 0.02, 3)
 # المدة النهائية = طول الفيديو الفعلي بعد القص (لا الحساب النظري) حتى ما يطلع فريم زايد
-new_total = round(min(caps["total"] - gone, cut["total"] + float(cut.get("tail",0) or 0)), 3)
+new_total = round(min(caps["total"] - gone - lead_trim - orphan_gone, cut["total"] + float(cut.get("tail",0) or 0)), 3)
 save("caps.json", {"total": new_total, "cards": new_cards})
 
 # ── 3) sfx.json: أوقات المؤثرات ──────────────────────────────────────────
@@ -203,8 +265,19 @@ if os.path.exists(P("sfx.json")):
         if not isinstance(v, list): continue
         out = []
         for t in v:
+            if not isinstance(t, (int, float)):
+                out.append(t)
+                continue
             if inside(t): killed += 1
-            else: out.append(round(shift(t), 3)); moved += 1
+            else:
+                nt = round(shift(t) - lead_trim, 3)
+                if orphan_ivs and any(os_ - 1e-6 <= nt <= oe_ + 1e-6 for os_, oe_ in orphan_ivs):
+                    killed += 1
+                else:
+                    if orphan_ivs:
+                        nt = round(_shift_by(nt, orphan_ivs), 3)
+                    if nt >= 0.0: out.append(nt); moved += 1
+                    else: killed += 1
         sfx[k] = out
     save("sfx.json", sfx)
     print(f"المؤثرات: {moved} انزاحت · {killed} انشالت")

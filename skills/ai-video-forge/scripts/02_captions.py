@@ -180,4 +180,8 @@ for i in range(len(cards)-1):
 _tail=float(json.load(open(os.path.join(W,"cut.json"))).get("tail",0) or 0)
 json.dump({"total":round(acc+_tail,3),"cards":cards},open(os.path.join(W,"caps.json"),"w"),ensure_ascii=False,indent=1)
 print("كروت:",len(cards)," المدة:",round(acc,2))
+if cards and cards[0].get("w"):
+    _fw = cards[0]["w"][0]["s"]
+    if _fw > 0.25:
+        print(f"⚠️ تحذير: أول كلمة منطوقة تبدأ متأخرة عند {_fw:.2f}s (> 0.25s) — أعد تشغيل 01_cut_plan.py لقصّ سكتة البداية")
 for c in cards: print(f"{c['s']:6.2f}-{c['e']:6.2f}  "+" ".join(x['t'] for x in c['w']))

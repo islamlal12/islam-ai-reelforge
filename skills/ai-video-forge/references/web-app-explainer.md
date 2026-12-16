@@ -23,16 +23,6 @@
   - **التركيز:** زوم على الجزء اللي ينشرح (زر، سعر، خانة) + حلقة/سهم يرتسم عليه + الكلمة المفتاحية تطلع جنبه. خطوة = مشهد.
 - **عملية خطوة بخطوة:** رقم الخطوة كبير (1 · 2 · 3) + لقطتها + علامة ضغط تنبض مكان الزر، وانتقال يسحب الشاشة للخطوة اللي بعدها.
 
-## 2.2) أيقونات التطبيقات والأدوات والمفاهيم (`47_icon_fetcher.py`)
-عند شرح أي تطبيق، أداة، موقع، منصة، أو مفهوم/شيء له أيقونة في الفيديو، يجب تشغيل جالب الأيقونات أثناء مرحلة التجهيز والستوري بورد:
-```bash
-python scripts/47_icon_fetcher.py extract <work>
-python scripts/47_icon_fetcher.py fetch <name> [--kind auto|brand|icon] [--domain <domain>] --work <work>
-```
-- يبحث في الكاش الدائم `~/.video-ad-editor/icons/` أولاً، ويجلب الجديد ويحفظه فيه للفيديو الحالي والفيديوهات المستقبلية، وينسخه إلى `<work>/icons/` مع تحديث `manifest.json`.
-- **في `compose.html` / `motion-kit.js`:** تتوفر الأيقونات تلقائياً عبر `window.ICONS` و`getIcon(slug)` و`drawIcon(nameOrImg, x, y, w, h, opts)` ومكوّنات `MK.iconBadge` و`MK.toolLabel` و`MK.interactiveNodeFlow`.
-- **في `motion-video` (`motion/`):** أضف الأيقونة في `project.json -> "images"` بصيغة `"@icons/<slug>.png"` أو استدعها مباشرة عبر `ctx.img('<slug>')` (يحمل `engine.js` ملف `icons/manifest.json` تلقائياً، و`render.js` يخدم `/@icons/*` من `<proj>/icons` ثم `~/.video-ad-editor/icons/`).
-
 ## 2.5) ديمو سينمائي جاهز (بدون ما تبني مشاهد) — `30_demo.js`
 أسرع طريق لشرح موقع/تطبيق: الإطار والخلفية والزوم والميلان كلها جاهزة، وأنت تكتب `demo.json` بس:
 ```json

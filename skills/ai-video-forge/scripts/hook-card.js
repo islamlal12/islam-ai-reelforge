@@ -91,7 +91,7 @@
       kicker: hook.kicker ? toWestern(hook.kicker).trim() : '',
       replyText: hook.replyText ? toWestern(hook.replyText).trim() : 'الحمد لله',
       author: hook.author ? toWestern(hook.author).trim() : 'Islam | Ai Educator',
-      handle: hook.handle ? toWestern(hook.handle).trim() : '@islam.aisystem',
+      handle: hook.handle ? toWestern(hook.handle).trim() : '@your.account',
       avatar: hook.avatar || null,
       topY: (typeof hook.topY === 'number') ? hook.topY : 180 // أعلى الكارت يبدأ عند 180px
     };

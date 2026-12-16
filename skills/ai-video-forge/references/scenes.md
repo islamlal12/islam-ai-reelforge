@@ -54,14 +54,6 @@ SCENE_LIST.push(['listPanel',listPanel]);   // بدون التسجيل ما ين
 كلها تركب على `R_DOWN` و`R_LOWER` و`R_OFF`.
 الصناديق والقواعد والمثال ← `references/motion-kit.md` (اقرأه قبل التصميم).
 
-#### شارة التصحيح البصري (`MK.correctionBadge`)
-لتصحيح رقم أو إصدار أو معلومة على الشاشة بدون قص الصوت (من مخرجات `fact_check.json` عبر `python scripts/10b_fact_check_apply.py <work> badges`):
-```js
-MK.correctionBadge(t, { s: 12.4, e: 16.0, label: 'تصحيح', text: 'السعر الحالي 20 دولار شهرياً' });
-```
-- تدعم `label` (`تصحيح` بلون `CLAY` أو `تحديث` بلون `ACC`)، و`text` أو `correction_text`، و`dur` (افتراضي 3.5 ث)، و`box` أو `y`.
-- خالية تماماً من الإيموجي، تدعم العربية RTL وتلتف تلقائياً حتى سطرين، وتظهر افتراضياً في المنطقة الآمنة العليا (`y: 210`) بعيداً عن الوجه والكابشن.
-
 ---
 
 ## الفكرة — استعارة بصرية، مو زينة
@@ -111,27 +103,6 @@ MK.correctionBadge(t, { s: 12.4, e: 16.0, label: 'تصحيح', text: 'السعر
 
 نصايح مو قيود: الهوك غالباً أقوى بالوجه، والتنويع بين الأوضاع يشد.
 الثابت بس: الكابشن ما ينكتب على الوجه، والمنطقة الآمنة.
-
----
-
-## أيقونات التطبيقات والأدوات والمفاهيم (`scripts/47_icon_fetcher.py`)
-
-عند ذكر أو شرح أي تطبيق، أداة، موقع، منصة، أو عنصر/مفهوم له أيقونة ("أداة معينة أو شيء لديه أيقونة"): **لا ترسم أيقونات بدائية بالكود ولا تكرر التحميل كل مرة** — شغّل جالب الأيقونات المركزي إلزامياً أثناء مرحلة التجهيز والستوري بورد:
-
-```bash
-python scripts/47_icon_fetcher.py extract <work>
-python scripts/47_icon_fetcher.py fetch claude --domain claude.ai --work <work>
-python scripts/47_icon_fetcher.py fetch "دماغ" --kind icon --work <work>
-python scripts/47_icon_fetcher.py batch claude github n8n "صاروخ" --kind auto --work <work>
-python scripts/47_icon_fetcher.py list
-python scripts/47_icon_fetcher.py search <query>
-```
-
-- **`extract <work>`:** يمسح تلقائياً `a.json` و`caps.json` و`script.txt` و`fixes.json` و`storyboard*.md` و`storyboard*.json` (مع دعم `--text` / `--file` / `--dry-run` / `--json`) لاستخراج العلامات التجارية والأدوات والمفاهيم العربية/الإنجليزية.
-- **`--kind auto|brand|icon`:** في وضع `icon` (أو الكلمات العامة بدون `--domain`) يبحث في حزم الأيقونات الشفافة (Iconify / Wikimedia) قبل favicons، ويدعم `ARABIC_OBJECT_MAP` (مثل دماغ، صاروخ، ساعة، درع، روبوت...) مع توليد slug آمن بدون تصادم.
-- **الكاش الدائم (خارج البلقن):** يبحث أولاً في `~/.video-ad-editor/icons/` (`index.json` + `<slug>.png` شفاف عالي الدقة + `<slug>.svg` إن توفر)، وإذا كانت الأيقونة جديدة يجلبها ويدققها ويحفظها فيه للفيديو الحالي وجميع الفيديوهات المستقبلية (إلا مع `--refresh`).
-- **النسخ لمجلد العمل ومزامنة `manifest.json`:** تمرير `--work <work>` (أو `extract <work>`) ينسخ الأيقونات إلى `<work>/icons/<slug>.png` ويحدّث `<work>/icons/manifest.json`.
-- **الاستدعاء داخل `compose.html` و `motion-kit.js`:** يحمّل `04_render_frames.js` ملف `<work>/icons/manifest.json` تلقائياً ويمرّر الأيقونات إلى `window.ICONS` (و`window.ICONS_RAW`) قبل الرسم، وتستدعيها عبر `getIcon(slug)` أو `drawIcon(nameOrImg, x, y, w, h, opts)` أو مكوّنات `MK.iconBadge` و`MK.toolLabel` و`MK.interactiveNodeFlow` داخل `R_DOWN` أو `R_LOWER` أو `R_OFF`.
 
 ---
 

@@ -1,0 +1,26 @@
+{
+  "bg": "#101828",
+  "ink": "#F5F7FA",
+  "acc": "#F2B33D",
+  "clay": "#C98B18",
+  "mut": "#98A2B3",
+  "onAcc": "#101828",
+  "font": "Cairo",
+  "handle": "@your_handle",
+  "logo": "logo.png",
+  "grade": false,
+  "faceAnchor": 0.30,
+  "badgeUntil": 0,
+  "capStyle": "card",
+  "sfxLibrary": "assets/sfx",
+  "sfxDensity": "balanced",
+  "signatureTransition": "whoosh_whip",
+  "outro": {
+    "l1": "",
+    "l2": "",
+    "chips": [],
+    "cta": "علّق بكلمة",
+    "word": "فيديو",
+    "sub": ""
+  }
+}

@@ -77,7 +77,8 @@ if not FIX:
     sys.exit(3)
 
 import whisper
-MODEL = os.environ.get("WHISPER_MODEL", "medium")
+_DEFAULT_PT = os.path.expanduser("~/.cache/whisper/large-v3-turbo.pt")
+MODEL = os.environ.get("WHISPER_MODEL") or (_DEFAULT_PT if os.path.exists(_DEFAULT_PT) else "large-v3-turbo")
 print("⏳ إعادة تفريغ %.0f ث بموديل %s (بلا سياق)…" % (sum(b - a for a, b, _ in win), MODEL), flush=True)
 m = whisper.load_model(MODEL)
 

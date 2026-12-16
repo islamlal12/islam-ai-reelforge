@@ -34,16 +34,6 @@ cp scripts/motion-kit.js <work>/
 | `MK.commentBox(t,o)` | خانة تعليق تنكتب بنفسها + إرسال ينبض | `text, cps` |
 | `MK.stamp(t,o)` | ختم مزدوج ينطبع مايل + موجة | `text, cx, cy, rot` |
 | `MK.iconArray(t,o)` | شبكة أيقونات بشر «X من كل N» تتعبّى والمظلّلين يتلوّنون | `total, hot, cols, hotAt, pick` |
-| `MK.iconBadge(t,o)` | بطاقة/شارة أيقونة طافية بزنبرك (تقرأ الأيقونة من الكاش تلقائياً) | `s, e, icon, label, sub, box, cx, cy, size, bg, ink, acc` |
-| `MK.toolLabel(t,o)` | شارة أداة تفاعلية تعرض أيقونة PNG حقيقية (مع fallback نصي) | `s, e, icon, iconImg, label, sub, cx, cy` |
-| `MK.interactiveNodeFlow(t,o)` | مخطط تدفق عقد تفاعلي بنبضات مع أيقونة حقيقية لكل عقدة | `s, e, nodes:[{icon, iconImg, label, ...}], edges` |
-| `MK.resolveIcon(ref)` | يحل اسم الأيقونة (`'claude'` أو `'icon:claude'` أو `HTMLImageElement`) | `ref` ← يرجع صورة محمّلة أو `null` |
-| `MK.drawIcon(ref,cx,cy,size,opts)` | يرسم أيقونة محمّلة مع حفظ النسبة واختيارات خلفية/إطار | `cx, cy, size, {bg, radius, border, pad}` |
-
-## الأيقونات الجاهزة (`47_icon_fetcher.py` + `compose.html`)
-- قبل كتابة المشهد، شغّل `python scripts/47_icon_fetcher.py extract <work>` (أو `fetch <name> --work <work>` / `batch`) لحفظ الأيقونات في الكاش الدائم `~/.video-ad-editor/icons/` ونسخها لـ `<work>/icons/` مع `manifest.json`.
-- في `compose.html`: يتم تحميل الأيقونات تلقائياً إلى `window.ICONS` (و`window.ICONS_RAW`) قبل الرسم، مع دوال مساعدة عالمية `getIcon(slug)` و `drawIcon(nameOrImg, x, y, w, h, opts)` (تدعم `radius`, `bg`, `pad`, `shadow`, `border`).
-- داخل `MK.iconBadge` و`MK.toolLabel` و`MK.interactiveNodeFlow` مرّر `icon: '<slug>'` (مثل `'claude'` أو `'brain'`) ليتم رسم الأيقونة الحقيقية بدقة عالية تلقائياً.
 
 كل مكوّن: `o.s` بداية (اربطها بالكلمة: `wordsOf(i)[j].s`)، و`o.e` نهاية اختيارية: طلعة هادية 0.4ث تخلص عندها (6.1) — **حطها آخر كلمة + 0.45**، مو آخر كلمة حاف (`motion-rules.md` §3).
 
