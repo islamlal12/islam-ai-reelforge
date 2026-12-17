@@ -1,0 +1,193 @@
+<style>
+  .hf-tpl-hook_kinetic {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 170px 140px 440px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    direction: rtl;
+    font-family: 'Readex Pro', sans-serif;
+    color: var(--hf-text, #0F172A);
+  }
+  .hf-tpl-hook_kinetic.hf-is-alpha .hf-hook-card {
+    background: rgba(15, 23, 42, 0.84);
+    color: #F8FAFC;
+    padding: 44px 40px;
+    border-radius: 28px;
+    border: 2px solid rgba(248, 250, 252, 0.14);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+  }
+  .hf-tpl-hook_kinetic .hf-hook-card {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .hf-tpl-hook_kinetic .hf-hook-bar {
+    width: 112px;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--hf-primary, #0C68E9);
+    transform-origin: right center;
+  }
+  .hf-tpl-hook_kinetic .hf-hook-kicker {
+    display: inline-block;
+    padding: 10px 22px;
+    border-radius: 999px;
+    background: rgba(12, 104, 233, 0.12);
+    color: var(--hf-primary, #0C68E9);
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.3;
+  }
+  .hf-tpl-hook_kinetic.hf-is-alpha .hf-hook-kicker {
+    background: rgba(12, 104, 233, 0.28);
+    color: #93C5FD;
+  }
+  .hf-tpl-hook_kinetic .hf-hook-title {
+    margin: 0;
+    font-size: 84px;
+    line-height: 1.24;
+    letter-spacing: 0;
+    font-weight: 700;
+    font-variation-settings: "wght" 700;
+    transform-origin: right center;
+    will-change: transform;
+  }
+  .hf-tpl-hook_kinetic .hf-hook-accent {
+    position: relative;
+    display: inline-block;
+    color: var(--hf-accent, #F97316);
+    padding: 0 10px;
+    letter-spacing: 0;
+  }
+  .hf-tpl-hook_kinetic .hf-hook-accent-bg {
+    position: absolute;
+    inset: 62% 0 4% 0;
+    background: rgba(249, 115, 22, 0.22);
+    border-radius: 10px;
+    z-index: -1;
+    clip-path: inset(0 0 0 0);
+  }
+  .hf-tpl-hook_kinetic .hf-hook-sub {
+    margin: 0;
+    font-size: 38px;
+    line-height: 1.4;
+    letter-spacing: 0;
+    font-weight: 500;
+    opacity: 0.85;
+  }
+</style>
+
+<div class="hf-tpl hf-tpl-hook_kinetic hf-kinetic-ar" dir="rtl">
+  <div class="hf-hook-card">
+    <div class="hf-hook-bar"></div>
+    <div class="hf-hook-kicker" style="display:none;"></div>
+    <h1 class="hf-hook-title"></h1>
+    <p class="hf-hook-sub" style="display:none;"></p>
+  </div>
+</div>
+
+<script>
+(function () {
+  window.HF = window.HF || { _templates: {}, register: function (n, fn) { this._templates[n] = fn; } };
+
+  window.HF.register('hook_kinetic', function (root, data, timing, tl, ctx) {
+    var d = data || {};
+    var dur = Math.max(0.6, (timing && timing.dur) || 3.0);
+    var container = root.classList && root.classList.contains('hf-tpl-hook_kinetic')
+      ? root
+      : root.querySelector('.hf-tpl-hook_kinetic');
+    if (!container) return;
+    var sceneEl = container.closest ? container.closest('.hf-scene') : null;
+    if ((ctx && ctx.isAlpha) || (sceneEl && sceneEl.querySelector('.hf-bg-dark'))) {
+      container.classList.add('hf-is-alpha');
+    }
+
+    var bar = container.querySelector('.hf-hook-bar');
+    var kickerEl = container.querySelector('.hf-hook-kicker');
+    var titleEl = container.querySelector('.hf-hook-title');
+    var subEl = container.querySelector('.hf-hook-sub');
+
+    var titleText = String(d.title || 'ابدأ الآن بذكاء');
+    var accentText = d.accent ? String(d.accent) : '';
+
+    titleEl.textContent = '';
+    if (accentText && titleText.indexOf(accentText) !== -1) {
+      var idx = titleText.indexOf(accentText);
+      var before = titleText.slice(0, idx);
+      var after = titleText.slice(idx + accentText.length);
+      if (before) titleEl.appendChild(document.createTextNode(before));
+      var span = document.createElement('span');
+      span.className = 'hf-hook-accent';
+      var bg = document.createElement('span');
+      bg.className = 'hf-hook-accent-bg';
+      span.appendChild(bg);
+      span.appendChild(document.createTextNode(accentText));
+      titleEl.appendChild(span);
+      if (after) titleEl.appendChild(document.createTextNode(after));
+    } else {
+      titleEl.textContent = titleText;
+    }
+
+    if (d.kicker) {
+      kickerEl.textContent = String(d.kicker);
+      kickerEl.style.display = 'inline-block';
+    }
+    if (d.subtitle) {
+      subEl.textContent = String(d.subtitle);
+      subEl.style.display = 'block';
+    }
+
+    // Frame 0 (t=0) MUST be visibly rendered and kinetically active (NO opacity:0 fade-in)
+    tl.fromTo(
+      titleEl,
+      { scale: 1.18, opacity: 1, fontVariationSettings: '"wght" 400' },
+      { scale: 1.0, opacity: 1, fontVariationSettings: '"wght" 700', duration: 0.3, ease: 'power3.out' },
+      0
+    );
+
+    tl.fromTo(
+      bar,
+      { scaleX: 0.35, opacity: 1 },
+      { scaleX: 1, opacity: 1, duration: 0.35, ease: 'power2.out' },
+      0
+    );
+
+    var accentBg = container.querySelector('.hf-hook-accent-bg');
+    var accentSpan = container.querySelector('.hf-hook-accent');
+    if (accentBg) {
+      tl.fromTo(
+        accentBg,
+        { clipPath: 'inset(0 0 0 100%)' },
+        { clipPath: 'inset(0 0 0 0%)', duration: 0.38, ease: 'power3.out' },
+        0.16
+      );
+    }
+
+    if (d.subtitle) {
+      tl.fromTo(
+        subEl,
+        { y: 18, clipPath: 'inset(0 0 100% 0)' },
+        { y: 0, clipPath: 'inset(0 0 0% 0)', duration: 0.35, ease: 'power2.out' },
+        Math.min(0.45, dur * 0.25)
+      );
+    }
+
+    // Pacing Gate: guarantee at least one visual beat every <= 2.2s across timing.dur
+    for (var beat = 1.6; beat < dur - 0.25; beat += 2.0) {
+      var target = accentSpan || titleEl;
+      tl.to(target, { scale: 1.05, duration: 0.16, ease: 'power2.out' }, beat);
+      tl.to(target, { scale: 1.0, duration: 0.22, ease: 'power2.inOut' }, beat + 0.16);
+      tl.to(bar, { backgroundColor: '#F97316', duration: 0.16 }, beat);
+      tl.to(bar, { backgroundColor: '#0C68E9', duration: 0.24 }, beat + 0.16);
+    }
+  });
+})();
+</script>

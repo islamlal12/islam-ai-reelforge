@@ -1,0 +1,17 @@
+{
+  "name": "ai-video-forge-hyperframes",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local locked HyperFrames + GSAP motion engine runtime for ai-video-forge",
+  "scripts": {
+    "compile": "node hf_compile.mjs",
+    "verify": "node hf_verify.mjs",
+    "render": "node hf_render.mjs",
+    "check": "hyperframes check"
+  },
+  "dependencies": {
+    "gsap": "^3.12.7",
+    "hyperframes": "^0.10.46"
+  }
+}

@@ -1,0 +1,164 @@
+<style>
+  .hf-tpl-cta_end {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 170px 140px 440px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    direction: rtl;
+    font-family: 'Readex Pro', sans-serif;
+    color: var(--hf-text, #0F172A);
+  }
+  .hf-tpl-cta_end .hf-cta-box {
+    width: 100%;
+    padding: 60px 44px;
+    border-radius: 36px;
+    background: rgba(248, 250, 252, 0.96);
+    border: 4px solid var(--hf-primary, #0C68E9);
+    box-shadow: 0 28px 68px rgba(12, 104, 233, 0.16);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 30px;
+    box-sizing: border-box;
+  }
+  .hf-tpl-cta_end.hf-is-alpha .hf-cta-box {
+    background: rgba(15, 23, 42, 0.90);
+    color: #F8FAFC;
+    box-shadow: 0 28px 72px rgba(0, 0, 0, 0.50);
+  }
+  .hf-tpl-cta_end .hf-cta-mark {
+    width: 88px;
+    height: 88px;
+    border-radius: 24px;
+    background: var(--hf-primary, #0C68E9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hf-tpl-cta_end .hf-cta-handle {
+    padding: 12px 30px;
+    border-radius: 999px;
+    background: rgba(12, 104, 233, 0.12);
+    color: var(--hf-primary, #0C68E9);
+    direction: ltr;
+    font-family: 'Inter', sans-serif;
+    font-size: 34px;
+    font-weight: 800;
+  }
+  .hf-tpl-cta_end.hf-is-alpha .hf-cta-handle {
+    background: rgba(12, 104, 233, 0.28);
+    color: #93C5FD;
+  }
+  .hf-tpl-cta_end .hf-cta-text {
+    margin: 0;
+    font-size: 54px;
+    font-weight: 700;
+    line-height: 1.32;
+    letter-spacing: 0;
+  }
+  .hf-tpl-cta_end .hf-cta-keyword {
+    display: inline-block;
+    padding: 14px 38px;
+    border-radius: 20px;
+    background: var(--hf-accent, #F97316);
+    color: #FFFFFF;
+    font-size: 46px;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.2;
+    transform-origin: center center;
+  }
+  .hf-tpl-cta_end .hf-cta-sub {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 500;
+    letter-spacing: 0;
+    opacity: 0.78;
+  }
+</style>
+
+<div class="hf-tpl hf-tpl-cta_end hf-kinetic-ar" dir="rtl">
+  <div class="hf-cta-box">
+    <div class="hf-cta-mark" aria-hidden="true">
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+      </svg>
+    </div>
+    <div class="hf-cta-handle" dir="ltr">@your.account</div>
+    <h2 class="hf-cta-text"></h2>
+    <div class="hf-cta-keyword" style="display:none;"></div>
+    <p class="hf-cta-sub" style="display:none;"></p>
+  </div>
+</div>
+
+<script>
+(function () {
+  window.HF = window.HF || { _templates: {}, register: function (n, fn) { this._templates[n] = fn; } };
+
+  window.HF.register('cta_end', function (root, data, timing, tl, ctx) {
+    var d = data || {};
+    var dur = Math.max(0.8, (timing && timing.dur) || 3.0);
+    var container = root.classList && root.classList.contains('hf-tpl-cta_end')
+      ? root
+      : root.querySelector('.hf-tpl-cta_end');
+    if (!container) return;
+    if (ctx && ctx.isAlpha) container.classList.add('hf-is-alpha');
+
+    var box = container.querySelector('.hf-cta-box');
+    var handleEl = container.querySelector('.hf-cta-handle');
+    var textEl = container.querySelector('.hf-cta-text');
+    var kwEl = container.querySelector('.hf-cta-keyword');
+    var subEl = container.querySelector('.hf-cta-sub');
+
+    var handle = String(d.handle || '@your.account').trim();
+    if (handle.charAt(0) !== '@') handle = '@' + handle;
+    handleEl.textContent = handle;
+    textEl.textContent = String(d.cta || 'تابع الحساب للمزيد من الأنظمة العملية');
+
+    if (d.keyword) {
+      kwEl.textContent = String(d.keyword);
+      kwEl.style.display = 'inline-block';
+    }
+    if (d.sub) {
+      subEl.textContent = String(d.sub);
+      subEl.style.display = 'block';
+    }
+
+    var springEase = (window.HF && window.HF.spring) ? window.HF.spring : 'back.out(1.4)';
+
+    // Immediate entrance at t=0
+    tl.fromTo(box, { scale: 0.90, y: 18 }, { scale: 1, y: 0, duration: 0.38, ease: springEase }, 0);
+    tl.fromTo(
+      textEl,
+      { clipPath: 'inset(0 0 100% 0)' },
+      { clipPath: 'inset(0 0 0% 0)', duration: 0.4, ease: 'power2.out' },
+      0.12
+    );
+
+    var pulseTarget = d.keyword ? kwEl : handleEl;
+    if (d.keyword) {
+      tl.fromTo(
+        kwEl,
+        { scale: 0.72 },
+        { scale: 1.04, duration: 0.34, ease: springEase },
+        Math.min(0.55, dur * 0.25)
+      );
+      tl.to(kwEl, { scale: 1.0, duration: 0.2 }, Math.min(0.89, dur * 0.25 + 0.34));
+    }
+
+    // Closing frame pulse + Pacing Gate (<= 2.0s beats)
+    for (var beat = 1.4; beat < dur - 0.2; beat += 1.8) {
+      tl.to(box, { borderColor: '#F97316', scale: 1.02, duration: 0.18, ease: 'power2.out' }, beat);
+      tl.to(box, { borderColor: '#0C68E9', scale: 1.0, duration: 0.24, ease: 'power2.inOut' }, beat + 0.18);
+      tl.to(pulseTarget, { scale: 1.07, duration: 0.18, ease: 'power2.out' }, beat);
+      tl.to(pulseTarget, { scale: 1.0, duration: 0.24, ease: 'power2.inOut' }, beat + 0.18);
+    }
+  });
+})();
+</script>

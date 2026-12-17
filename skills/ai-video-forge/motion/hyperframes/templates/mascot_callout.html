@@ -1,0 +1,221 @@
+<style>
+  .hf-tpl-mascot_callout {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 170px 140px 440px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    gap: 32px;
+    direction: rtl;
+    font-family: 'Readex Pro', sans-serif;
+    color: var(--hf-text, #0F172A);
+  }
+  .hf-tpl-mascot_callout .hf-mc-hero {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 24px;
+  }
+  .hf-tpl-mascot_callout .hf-mc-bot {
+    flex: 0 0 auto;
+    width: 192px;
+    height: 168px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform-origin: center bottom;
+    filter: drop-shadow(0 16px 28px rgba(12, 104, 233, 0.24));
+  }
+  .hf-tpl-mascot_callout .hf-mc-bot svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .hf-tpl-mascot_callout .hf-mc-bubble {
+    position: relative;
+    flex: 1;
+    padding: 24px 30px;
+    border-radius: 26px;
+    background: #FFFFFF;
+    border: 3px solid var(--hf-primary, #0C68E9);
+    box-shadow: 0 18px 42px rgba(15, 23, 42, 0.12);
+    color: #0F172A;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: 0;
+    transform-origin: right center;
+  }
+  .hf-tpl-mascot_callout .hf-mc-bubble::before {
+    content: '';
+    position: absolute;
+    right: -16px;
+    top: 50%;
+    margin-top: -12px;
+    border-width: 12px 0 12px 16px;
+    border-style: solid;
+    border-color: transparent transparent transparent var(--hf-primary, #0C68E9);
+  }
+  .hf-tpl-mascot_callout .hf-mc-card {
+    width: 100%;
+    padding: 44px 38px;
+    border-radius: 30px;
+    background: rgba(248, 250, 252, 0.96);
+    border: 3px solid rgba(12, 104, 233, 0.22);
+    box-shadow: 0 24px 56px rgba(15, 23, 42, 0.10);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    box-sizing: border-box;
+  }
+  .hf-tpl-mascot_callout.hf-is-alpha .hf-mc-card {
+    background: rgba(15, 23, 42, 0.90);
+    color: #F8FAFC;
+    border-color: rgba(249, 115, 22, 0.48);
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.46);
+  }
+  .hf-tpl-mascot_callout .hf-mc-kicker {
+    display: inline-block;
+    padding: 8px 22px;
+    border-radius: 999px;
+    background: var(--hf-accent, #F97316);
+    color: #FFFFFF;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+  .hf-tpl-mascot_callout .hf-mc-title {
+    margin: 0;
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.32;
+    letter-spacing: 0;
+  }
+  .hf-tpl-mascot_callout .hf-mc-sub {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.42;
+    letter-spacing: 0;
+    opacity: 0.84;
+  }
+</style>
+
+<div class="hf-tpl hf-tpl-mascot_callout hf-kinetic-ar" dir="rtl">
+  <div class="hf-mc-hero">
+    <div class="hf-mc-bot"></div>
+    <div class="hf-mc-bubble" style="display:none;"></div>
+  </div>
+  <div class="hf-mc-card">
+    <span class="hf-mc-kicker" style="display:none;"></span>
+    <h2 class="hf-mc-title"></h2>
+    <p class="hf-mc-sub" style="display:none;"></p>
+  </div>
+</div>
+
+<script>
+(function () {
+  window.HF = window.HF || { _templates: {}, register: function (n, fn) { this._templates[n] = fn; } };
+
+  function fallbackBotSvg() {
+    var rows = [
+      '.....OO.........',
+      '.....OO.........',
+      '....OOOO........',
+      '..BBBBBBBB......',
+      '.BBBBBBBBBB.....',
+      '.BBOOBBOOBB.....',
+      '.BBOOBBOOBB.....',
+      '.BBBBBBBBBB.....',
+      '.BBBBWWBBBB.....',
+      '..BBBBBBBB......',
+      '...DDDDDD.......',
+      '..DDDDDDDD......',
+      '..DD.DD.DD......',
+      '..OO....OO......'
+    ];
+    var pal = { B: '#0C68E9', O: '#F97316', W: '#FFFFFF', D: '#0F172A' };
+    var rects = '';
+    for (var r = 0; r < rows.length; r++) {
+      for (var c = 0; c < rows[r].length; c++) {
+        var fill = pal[rows[r][c]];
+        if (fill) rects += '<rect x="' + c + '" y="' + r + '" width="1.03" height="1.03" fill="' + fill + '"/>';
+      }
+    }
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 14" shape-rendering="crispEdges">' + rects + '</svg>';
+  }
+
+  window.HF.register('mascot_callout', function (root, data, timing, tl, ctx) {
+    var d = data || {};
+    var dur = Math.max(1.0, (timing && timing.dur) || 3.5);
+    var container = root.classList && root.classList.contains('hf-tpl-mascot_callout')
+      ? root
+      : root.querySelector('.hf-tpl-mascot_callout');
+    if (!container) return;
+
+    var sceneEl = container.closest ? container.closest('.hf-scene') : null;
+    if ((ctx && ctx.isAlpha) || (sceneEl && sceneEl.querySelector('.hf-bg-dark'))) {
+      container.classList.add('hf-is-alpha');
+    }
+
+    var botEl = container.querySelector('.hf-mc-bot');
+    var bubbleEl = container.querySelector('.hf-mc-bubble');
+    var cardEl = container.querySelector('.hf-mc-card');
+    var kickerEl = container.querySelector('.hf-mc-kicker');
+    var titleEl = container.querySelector('.hf-mc-title');
+    var subEl = container.querySelector('.hf-mc-sub');
+
+    var state = String(d.state || d.mascotState || 'pop');
+    if (window.HF && typeof window.HF.renderMascot === 'function') {
+      window.HF.renderMascot(botEl, { state: state, scale: 1.06, inline: true });
+    } else if (window.IslamBot && typeof window.IslamBot.getMascotSVG === 'function') {
+      botEl.innerHTML = window.IslamBot.getMascotSVG(state, 192, 168);
+    } else {
+      botEl.innerHTML = fallbackBotSvg();
+    }
+
+    if (d.bubble) {
+      bubbleEl.textContent = String(d.bubble);
+      bubbleEl.style.display = 'block';
+    }
+    if (d.kicker) {
+      kickerEl.textContent = String(d.kicker);
+      kickerEl.style.display = 'inline-block';
+    }
+    titleEl.textContent = String(d.title || d.text || 'القاعدة الذهبية للأتمتة');
+    if (d.subtitle || d.sub) {
+      subEl.textContent = String(d.subtitle || d.sub);
+      subEl.style.display = 'block';
+    }
+
+    var springEase = (window.HF && window.HF.spring) ? window.HF.spring : 'back.out(1.4)';
+
+    // Frame 0 (t=0): visible & spring-animated
+    tl.fromTo(botEl, { scale: 0.82, y: 18 }, { scale: 1, y: 0, duration: 0.42, ease: springEase }, 0);
+    tl.fromTo(cardEl, { scale: 0.94, y: 16 }, { scale: 1, y: 0, duration: 0.38, ease: springEase }, 0.06);
+
+    if (d.bubble) {
+      tl.fromTo(
+        bubbleEl,
+        { scale: 0.78, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 0.36, ease: springEase },
+        0.16
+      );
+    }
+
+    // Pacing Gate: guarantee visual beat every <= 2.2s across timing.dur
+    for (var beat = 1.6; beat < dur - 0.25; beat += 2.0) {
+      tl.to(botEl, { y: -12, scale: 1.05, duration: 0.18, ease: 'power2.out' }, beat);
+      tl.to(botEl, { y: 0, scale: 1.0, duration: 0.26, ease: springEase }, beat + 0.18);
+      tl.to(cardEl, { borderColor: '#F97316', duration: 0.18 }, beat);
+      tl.to(cardEl, { borderColor: 'rgba(12, 104, 233, 0.28)', duration: 0.26 }, beat + 0.18);
+    }
+  });
+})();
+</script>

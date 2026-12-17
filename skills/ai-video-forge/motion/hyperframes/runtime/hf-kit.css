@@ -1,0 +1,362 @@
+/* HyperFrames Motion Kit — Islam AI Brand & Reels 9:16 RTL Runtime */
+
+@font-face {
+  font-family: 'Readex Pro';
+  src: url('/fonts/ReadexPro-VF.ttf') format('truetype');
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/Inter-VF.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --hf-primary: #0C68E9;
+  --hf-accent: #F97316;
+  --hf-bg: #F8FAFC;
+  --hf-text: #0F172A;
+  --hf-dark-bg: #0B1120;
+  --hf-dark-text: #F8FAFC;
+  --hf-muted: #64748B;
+  --hf-border: rgba(15, 23, 42, 0.10);
+  --hf-card-bg: rgba(255, 255, 255, 0.92);
+  --hf-scale: 1;
+  --hf-safe-top: 150px;
+  --hf-safe-bottom: 300px;
+  --hf-safe-right: 130px;
+  --hf-safe-left: 60px;
+  --hf-wght: 400;
+  --hf-bg-x: 0px;
+  --hf-bg-y: 0px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--hf-bg);
+  color: var(--hf-text);
+  font-family: 'Readex Pro', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+html.hf-alpha-mode,
+body.hf-alpha-mode,
+body.hf-alpha-mode #hf-stage {
+  background: transparent !important;
+}
+
+/* Fixed 1080x1920 design stage scaled cleanly for --draft (540x960 -> scale 0.5) */
+#hf-stage {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  transform: scale(var(--hf-scale, 1));
+  transform-origin: top left;
+  background: var(--hf-bg);
+}
+
+/* Scene Layer */
+.hf-scene {
+  position: absolute;
+  inset: 0;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+  filter: none;
+  will-change: transform, opacity;
+}
+
+.hf-scene.hf-active {
+  visibility: visible;
+}
+
+.hf-scene.hf-blur-active {
+  filter: url(#hf-motion-blur);
+}
+
+/* Backgrounds */
+.hf-bg-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.hf-bg-grid {
+  background-color: var(--hf-bg);
+  background-image: url('/assets/white_grid_bg.jpg');
+  background-repeat: repeat;
+  background-size: 1080px auto;
+  background-position: var(--hf-bg-x, 0px) var(--hf-bg-y, 0px);
+}
+
+.hf-bg-dark {
+  background: radial-gradient(circle at 50% 25%, #1E293B 0%, var(--hf-dark-bg) 72%);
+  color: var(--hf-dark-text);
+}
+
+.hf-bg-alpha {
+  background: transparent !important;
+}
+
+/* Transition & Camera wrappers inside each scene */
+.hf-tx-layer,
+.hf-cam-layer {
+  position: absolute;
+  inset: 0;
+  width: 1080px;
+  height: 1920px;
+  z-index: 2;
+  transform-origin: 50% 50%;
+  will-change: transform, clip-path, opacity;
+}
+
+/* Reels 9:16 Safe-Zone container (top 150px, bottom 300px, right 130px, left 60px) */
+.hf-safe-zone {
+  position: absolute;
+  top: var(--hf-safe-top);
+  right: var(--hf-safe-right);
+  bottom: var(--hf-safe-bottom);
+  left: var(--hf-safe-left);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Optional Safe-Zone debug overlay (activated via ?safe=1) */
+#hf-safe-guides {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+body.hf-show-safe #hf-safe-guides {
+  display: block;
+}
+
+#hf-safe-guides .hf-guide-top {
+  position: absolute; top: 0; left: 0; right: 0; height: var(--hf-safe-top);
+  background: rgba(239, 68, 68, 0.18); border-bottom: 2px dashed rgba(239, 68, 68, 0.8);
+}
+#hf-safe-guides .hf-guide-bottom {
+  position: absolute; bottom: 0; left: 0; right: 0; height: var(--hf-safe-bottom);
+  background: rgba(239, 68, 68, 0.18); border-top: 2px dashed rgba(239, 68, 68, 0.8);
+}
+#hf-safe-guides .hf-guide-right {
+  position: absolute; top: var(--hf-safe-top); bottom: var(--hf-safe-bottom); right: 0; width: var(--hf-safe-right);
+  background: rgba(249, 115, 22, 0.18); border-left: 2px dashed rgba(249, 115, 22, 0.8);
+}
+
+/* Arabic Kinetic Typography (Readex Pro Variable, strict letter-spacing: 0, no kashida) */
+.hf-kinetic-ar {
+  direction: rtl;
+  unicode-bidi: plaintext;
+  font-family: 'Readex Pro', sans-serif;
+  font-variation-settings: "wght" var(--hf-wght, 400);
+  letter-spacing: 0 !important;
+  line-height: 1.25;
+  text-align: center;
+  word-break: keep-all;
+}
+
+/* Western Digits (Inter, tabular-nums, strict LTR) */
+.hf-num,
+[dir="ltr"] {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: 'Inter', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Semantic Helpers */
+.hf-tpl {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  direction: rtl;
+  letter-spacing: 0;
+}
+
+.hf-primary { color: var(--hf-primary); }
+.hf-accent  { color: var(--hf-accent); }
+
+.hf-accent-pill {
+  display: inline-block;
+  padding: 4px 18px;
+  border-radius: 14px;
+  background: var(--hf-accent);
+  color: #FFFFFF;
+}
+
+.hf-card {
+  background: var(--hf-card-bg);
+  border: 2px solid var(--hf-border);
+  border-radius: 28px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+}
+
+/* Alpha-scene readability scrim when overlaid on B-Roll */
+.hf-scene[data-alpha="true"] .hf-kinetic-ar,
+.hf-scene[data-alpha="true"] .hf-num {
+  text-shadow: 0 6px 24px rgba(15, 23, 42, 0.55);
+}
+
+/* Device Frame (for ui_device template) */
+.hf-device-frame {
+  position: relative;
+  border-radius: 44px;
+  border: 10px solid #0F172A;
+  background: #0F172A;
+  box-shadow: 0 28px 70px rgba(15, 23, 42, 0.28);
+  overflow: hidden;
+}
+
+.hf-device-frame.hf-device-phone {
+  width: 540px;
+  height: 1080px;
+}
+
+.hf-device-frame.hf-device-browser {
+  width: 860px;
+  height: 580px;
+  border-radius: 24px;
+  border-width: 6px;
+}
+
+.hf-device-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Smart Captions Overlay (Fixed height = zero vertical jitter, Safe-Zone bottom: 320px) */
+.hf-captions-layer {
+  position: absolute;
+  left: var(--hf-safe-left, 60px);
+  right: var(--hf-safe-right, 130px);
+  bottom: 320px;
+  height: 120px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 60;
+  pointer-events: none;
+  direction: rtl;
+}
+
+.hf-captions-layer.is-visible {
+  display: flex;
+}
+
+.hf-caption-box {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border-radius: 18px;
+  background: rgba(15, 23, 42, 0.88);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.30);
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.hf-caption-word {
+  font-family: 'Readex Pro', sans-serif;
+  font-weight: 700;
+  font-variation-settings: "wght" 700;
+  font-size: 46px;
+  line-height: 1.25;
+  letter-spacing: 0 !important;
+  color: #F8FAFC;
+  padding: 4px 12px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.hf-caption-word.is-active {
+  background: var(--hf-accent, #F97316);
+  color: #FFFFFF;
+}
+
+/* IslamBot Mascot Overlay & Speech Bubble */
+.hf-mascot-wrap {
+  position: absolute;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  pointer-events: none;
+}
+
+.hf-mascot-bot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hf-mascot-svg {
+  display: block;
+  line-height: 0;
+}
+
+.hf-mascot-blink {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.hf-mascot-shadow {
+  width: 72%;
+  height: 16px;
+  margin-top: 6px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.16);
+}
+
+.hf-mascot-bubble {
+  padding: 14px 24px;
+  border-radius: 18px;
+  background: #FFFFFF;
+  border: 3px solid var(--hf-primary, #0C68E9);
+  color: #0F172A;
+  font-family: 'Readex Pro', sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.35;
+  letter-spacing: 0 !important;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+  max-width: 440px;
+  text-align: center;
+}

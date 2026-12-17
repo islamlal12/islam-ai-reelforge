@@ -1,0 +1,190 @@
+<style>
+  .hf-tpl-stat_counter {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 170px 140px 440px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    direction: rtl;
+    font-family: 'Readex Pro', sans-serif;
+    color: var(--hf-text, #0F172A);
+  }
+  .hf-tpl-stat_counter .hf-stat-card {
+    width: 100%;
+    padding: 56px 44px;
+    border-radius: 32px;
+    background: rgba(248, 250, 252, 0.94);
+    border: 2px solid rgba(12, 104, 233, 0.16);
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.10);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 28px;
+    box-sizing: border-box;
+  }
+  .hf-tpl-stat_counter.hf-is-alpha .hf-stat-card {
+    background: rgba(15, 23, 42, 0.86);
+    color: #F8FAFC;
+    border-color: rgba(249, 115, 22, 0.45);
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.45);
+  }
+  .hf-tpl-stat_counter .hf-stat-num-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+    justify-content: center;
+    direction: ltr;
+    font-family: 'Inter', sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-size: 156px;
+    font-weight: 800;
+    line-height: 1.0;
+    color: var(--hf-primary, #0C68E9);
+    transform-origin: center center;
+  }
+  .hf-tpl-stat_counter.hf-is-alpha .hf-stat-num-wrap {
+    color: #60A5FA;
+  }
+  .hf-tpl-stat_counter .hf-stat-suffix {
+    color: var(--hf-accent, #F97316);
+    font-size: 0.72em;
+    margin-left: 4px;
+  }
+  .hf-tpl-stat_counter .hf-stat-track {
+    width: 78%;
+    height: 12px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.10);
+    overflow: hidden;
+  }
+  .hf-tpl-stat_counter.hf-is-alpha .hf-stat-track {
+    background: rgba(248, 250, 252, 0.16);
+  }
+  .hf-tpl-stat_counter .hf-stat-fill {
+    width: 100%;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--hf-primary, #0C68E9), var(--hf-accent, #F97316));
+    transform-origin: left center;
+  }
+  .hf-tpl-stat_counter .hf-stat-label {
+    margin: 0;
+    font-size: 46px;
+    font-weight: 600;
+    line-height: 1.38;
+    letter-spacing: 0;
+    max-width: 95%;
+  }
+  .hf-tpl-stat_counter .hf-stat-caption {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0;
+    opacity: 0.75;
+  }
+</style>
+
+<div class="hf-tpl hf-tpl-stat_counter hf-kinetic-ar" dir="rtl">
+  <div class="hf-stat-card">
+    <div class="hf-stat-num-wrap" dir="ltr">
+      <span class="hf-stat-prefix"></span>
+      <span class="hf-stat-digits">0</span>
+      <span class="hf-stat-suffix"></span>
+    </div>
+    <div class="hf-stat-track" dir="ltr">
+      <div class="hf-stat-fill"></div>
+    </div>
+    <p class="hf-stat-label"></p>
+    <p class="hf-stat-caption" style="display:none;"></p>
+  </div>
+</div>
+
+<script>
+(function () {
+  window.HF = window.HF || { _templates: {}, register: function (n, fn) { this._templates[n] = fn; } };
+
+  function parseStatValue(raw, prefixOpt, suffixOpt) {
+    var str = String(raw == null ? '80%' : raw).trim();
+    var m = str.match(/^([^0-9.-]*)(-?\d+(?:\.\d+)?)(.*)$/);
+    if (!m) {
+      return { prefix: prefixOpt || '', num: 0, decimals: 0, suffix: suffixOpt || str, rawFallback: str };
+    }
+    var numStr = m[2];
+    var dec = numStr.indexOf('.') !== -1 ? numStr.split('.')[1].length : 0;
+    return {
+      prefix: prefixOpt != null ? String(prefixOpt) : (m[1] || ''),
+      num: parseFloat(numStr),
+      decimals: dec,
+      suffix: suffixOpt != null ? String(suffixOpt) : (m[3] || ''),
+      rawFallback: null
+    };
+  }
+
+  window.HF.register('stat_counter', function (root, data, timing, tl, ctx) {
+    var d = data || {};
+    var dur = Math.max(0.8, (timing && timing.dur) || 3.0);
+    var container = root.classList && root.classList.contains('hf-tpl-stat_counter')
+      ? root
+      : root.querySelector('.hf-tpl-stat_counter');
+    if (!container) return;
+    if (ctx && ctx.isAlpha) container.classList.add('hf-is-alpha');
+
+    var card = container.querySelector('.hf-stat-card');
+    var numWrap = container.querySelector('.hf-stat-num-wrap');
+    var prefixEl = container.querySelector('.hf-stat-prefix');
+    var digitsEl = container.querySelector('.hf-stat-digits');
+    var suffixEl = container.querySelector('.hf-stat-suffix');
+    var fillEl = container.querySelector('.hf-stat-fill');
+    var labelEl = container.querySelector('.hf-stat-label');
+    var captionEl = container.querySelector('.hf-stat-caption');
+
+    var parsed = parseStatValue(d.value, d.prefix, d.suffix);
+    prefixEl.textContent = parsed.prefix;
+    suffixEl.textContent = parsed.suffix;
+    labelEl.textContent = String(d.label || 'نسبة النمو المحققة');
+    if (d.caption) {
+      captionEl.textContent = String(d.caption);
+      captionEl.style.display = 'block';
+    }
+
+    var countDur = Math.min(1.35, Math.max(0.45, dur * 0.45));
+    var state = { val: 0 };
+
+    tl.fromTo(card, { scale: 0.94, y: 20 }, { scale: 1, y: 0, duration: 0.32, ease: 'power3.out' }, 0);
+    tl.fromTo(fillEl, { scaleX: 0.05 }, { scaleX: 1, duration: countDur, ease: 'power2.out' }, 0);
+
+    if (parsed.rawFallback) {
+      digitsEl.textContent = parsed.rawFallback;
+    } else {
+      digitsEl.textContent = (0).toFixed(parsed.decimals);
+      tl.to(state, {
+        val: parsed.num,
+        duration: countDur,
+        ease: 'power2.out',
+        onUpdate: function () {
+          var v = parsed.decimals > 0 ? state.val.toFixed(parsed.decimals) : String(Math.round(state.val));
+          digitsEl.textContent = v;
+        }
+      }, 0);
+    }
+
+    // Peak emphasis pulse when counter lands
+    tl.to(numWrap, { scale: 1.09, duration: 0.16, ease: 'power2.out' }, countDur);
+    tl.to(numWrap, { scale: 1.0, duration: 0.24, ease: 'power2.inOut' }, countDur + 0.16);
+
+    // Pacing Gate: guarantee visual beat every <= 2.2s
+    for (var beat = countDur + 1.8; beat < dur - 0.25; beat += 2.0) {
+      tl.to(numWrap, { scale: 1.05, duration: 0.16, ease: 'power2.out' }, beat);
+      tl.to(numWrap, { scale: 1.0, duration: 0.22, ease: 'power2.inOut' }, beat + 0.16);
+      tl.to(card, { borderColor: '#F97316', duration: 0.16 }, beat);
+      tl.to(card, { borderColor: 'rgba(12, 104, 233, 0.28)', duration: 0.24 }, beat + 0.16);
+    }
+  });
+})();
+</script>

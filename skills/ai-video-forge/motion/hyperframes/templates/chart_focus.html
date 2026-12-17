@@ -1,0 +1,257 @@
+<style>
+  .hf-tpl-chart_focus {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 170px 140px 440px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    direction: rtl;
+    font-family: 'Readex Pro', sans-serif;
+    color: var(--hf-text, #0F172A);
+  }
+  .hf-tpl-chart_focus .hf-chart-card {
+    width: 100%;
+    padding: 40px 36px 36px 36px;
+    border-radius: 30px;
+    background: rgba(248, 250, 252, 0.96);
+    border: 2px solid rgba(12, 104, 233, 0.16);
+    box-shadow: 0 22px 54px rgba(15, 23, 42, 0.10);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    box-sizing: border-box;
+  }
+  .hf-tpl-chart_focus.hf-is-alpha .hf-chart-card {
+    background: rgba(15, 23, 42, 0.88);
+    color: #F8FAFC;
+    border-color: rgba(248, 250, 252, 0.16);
+  }
+  .hf-tpl-chart_focus .hf-chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .hf-tpl-chart_focus .hf-chart-title {
+    margin: 0;
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.3;
+  }
+  .hf-tpl-chart_focus .hf-chart-peak-pill {
+    padding: 10px 22px;
+    border-radius: 999px;
+    background: var(--hf-accent, #F97316);
+    color: #FFFFFF;
+    direction: ltr;
+    font-family: 'Inter', sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-size: 32px;
+    font-weight: 800;
+    transform-origin: center center;
+  }
+  .hf-tpl-chart_focus .hf-chart-svg {
+    width: 100%;
+    height: 460px;
+    display: block;
+    overflow: visible;
+  }
+  .hf-tpl-chart_focus .hf-chart-labels {
+    display: flex;
+    justify-content: space-around;
+    direction: ltr;
+    gap: 8px;
+  }
+  .hf-tpl-chart_focus .hf-chart-xlabel {
+    flex: 1;
+    text-align: center;
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: 0;
+    opacity: 0.82;
+  }
+</style>
+
+<div class="hf-tpl hf-tpl-chart_focus hf-kinetic-ar" dir="rtl">
+  <div class="hf-chart-card">
+    <div class="hf-chart-header">
+      <h2 class="hf-chart-title"></h2>
+      <div class="hf-chart-peak-pill" dir="ltr"></div>
+    </div>
+    <svg class="hf-chart-svg" viewBox="0 0 760 440" preserveAspectRatio="xMidYMid meet"></svg>
+    <div class="hf-chart-labels" dir="ltr"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  window.HF = window.HF || { _templates: {}, register: function (n, fn) { this._templates[n] = fn; } };
+
+  window.HF.register('chart_focus', function (root, data, timing, tl, ctx) {
+    var d = data || {};
+    var dur = Math.max(1.0, (timing && timing.dur) || 3.5);
+    var container = root.classList && root.classList.contains('hf-tpl-chart_focus')
+      ? root
+      : root.querySelector('.hf-tpl-chart_focus');
+    if (!container) return;
+    if (ctx && ctx.isAlpha) container.classList.add('hf-is-alpha');
+
+    var titleEl = container.querySelector('.hf-chart-title');
+    var peakPill = container.querySelector('.hf-chart-peak-pill');
+    var svg = container.querySelector('.hf-chart-svg');
+    var labelsEl = container.querySelector('.hf-chart-labels');
+
+    titleEl.textContent = String(d.title || 'مؤشر الأداء');
+    var unit = d.unit != null ? String(d.unit) : '%';
+
+    var series = [];
+    if (Array.isArray(d.bars) && d.bars.length) {
+      series = d.bars.map(function (b) {
+        return { label: String(b.label || ''), value: Number(b.value) || 0, peak: Boolean(b.peak) };
+      });
+    } else if (Array.isArray(d.values) && d.values.length) {
+      var lbls = Array.isArray(d.labels) ? d.labels : [];
+      series = d.values.map(function (v, idx) {
+        return { label: String(lbls[idx] != null ? lbls[idx] : (idx + 1)), value: Number(v) || 0, peak: false };
+      });
+    } else {
+      series = [
+        { label: '1', value: 28, peak: false },
+        { label: '2', value: 44, peak: false },
+        { label: '3', value: 38, peak: false },
+        { label: '4', value: 92, peak: true },
+        { label: '5', value: 64, peak: false }
+      ];
+    }
+
+    var peakIdx = typeof d.peakIndex === 'number' ? d.peakIndex : series.findIndex(function (s) { return s.peak; });
+    if (peakIdx < 0 || peakIdx >= series.length) {
+      peakIdx = 0;
+      for (var i = 1; i < series.length; i++) {
+        if (series[i].value > series[peakIdx].value) peakIdx = i;
+      }
+    }
+
+    var maxVal = Math.max.apply(null, series.map(function (s) { return s.value; }).concat([1]));
+    peakPill.textContent = String(series[peakIdx].value) + unit;
+
+    var ns = 'http://www.w3.org/2000/svg';
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    labelsEl.textContent = '';
+
+    var W = 760, H = 420, padL = 24, padR = 24, padT = 56, padB = 20;
+    var plotW = W - padL - padR;
+    var plotH = H - padT - padB;
+    var colW = plotW / series.length;
+    var barW = Math.min(86, colW * 0.56);
+
+    // Subtle horizontal gridlines
+    var gridColor = (ctx && ctx.isAlpha) ? 'rgba(248,250,252,0.14)' : 'rgba(15,23,42,0.08)';
+    for (var g = 0; g <= 3; g++) {
+      var gy = padT + (plotH / 3) * g;
+      var line = document.createElementNS(ns, 'line');
+      line.setAttribute('x1', String(padL));
+      line.setAttribute('x2', String(W - padR));
+      line.setAttribute('y1', String(gy));
+      line.setAttribute('y2', String(gy));
+      line.setAttribute('stroke', gridColor);
+      line.setAttribute('stroke-width', '2');
+      svg.appendChild(line);
+    }
+
+    var barEls = [];
+    var points = [];
+    var peakBarEl = null;
+
+    for (var idx = 0; idx < series.length; idx++) {
+      var item = series[idx];
+      var bh = Math.max(18, (item.value / maxVal) * plotH);
+      var bx = padL + idx * colW + (colW - barW) / 2;
+      var by = padT + (plotH - bh);
+      var cx = bx + barW / 2;
+      points.push(cx + ',' + by);
+
+      var rect = document.createElementNS(ns, 'rect');
+      rect.setAttribute('x', String(bx));
+      rect.setAttribute('y', String(by));
+      rect.setAttribute('width', String(barW));
+      rect.setAttribute('height', String(bh));
+      rect.setAttribute('rx', '14');
+      rect.setAttribute('fill', idx === peakIdx ? '#F97316' : '#0C68E9');
+      rect.setAttribute('opacity', idx === peakIdx ? '1' : '0.82');
+      svg.appendChild(rect);
+      barEls.push(rect);
+      if (idx === peakIdx) peakBarEl = rect;
+
+      var valTxt = document.createElementNS(ns, 'text');
+      valTxt.setAttribute('x', String(cx));
+      valTxt.setAttribute('y', String(by - 14));
+      valTxt.setAttribute('text-anchor', 'middle');
+      valTxt.setAttribute('fill', idx === peakIdx ? '#F97316' : ((ctx && ctx.isAlpha) ? '#E2E8F0' : '#0F172A'));
+      valTxt.setAttribute('font-family', 'Inter, sans-serif');
+      valTxt.setAttribute('font-size', idx === peakIdx ? '28' : '22');
+      valTxt.setAttribute('font-weight', '800');
+      valTxt.textContent = String(item.value) + unit;
+      svg.appendChild(valTxt);
+
+      var lbl = document.createElement('div');
+      lbl.className = 'hf-chart-xlabel';
+      lbl.textContent = item.label;
+      labelsEl.appendChild(lbl);
+    }
+
+    var poly = document.createElementNS(ns, 'polyline');
+    poly.setAttribute('points', points.join(' '));
+    poly.setAttribute('fill', 'none');
+    poly.setAttribute('stroke', '#F97316');
+    poly.setAttribute('stroke-width', '5');
+    poly.setAttribute('stroke-linecap', 'round');
+    poly.setAttribute('stroke-linejoin', 'round');
+    svg.appendChild(poly);
+
+    var approxLen = plotW * 1.6;
+    poly.setAttribute('stroke-dasharray', String(approxLen));
+
+    // Animate bars + trendline starting at t=0
+    tl.fromTo(
+      barEls,
+      { scaleY: 0.15, transformOrigin: '50% 100%' },
+      { scaleY: 1, duration: 0.55, stagger: 0.08, ease: 'power3.out' },
+      0
+    );
+
+    var lineStart = Math.min(0.45, dur * 0.22);
+    tl.fromTo(
+      poly,
+      { strokeDashoffset: approxLen },
+      { strokeDashoffset: 0, duration: Math.min(0.85, dur * 0.35), ease: 'power2.out' },
+      lineStart
+    );
+
+    var springEase = (window.HF && window.HF.spring) ? window.HF.spring : 'back.out(1.4)';
+    var peakAt = Math.min(1.2, dur * 0.45);
+    tl.fromTo(
+      peakPill,
+      { scale: 0.72 },
+      { scale: 1.06, duration: 0.3, ease: springEase },
+      peakAt
+    );
+    tl.to(peakPill, { scale: 1.0, duration: 0.2, ease: 'power2.inOut' }, peakAt + 0.3);
+
+    // Pacing Gate: guarantee visual beat every <= 2.2s
+    for (var beat = peakAt + 1.8; beat < dur - 0.25; beat += 2.0) {
+      tl.to(peakPill, { scale: 1.08, duration: 0.16, ease: 'power2.out' }, beat);
+      tl.to(peakPill, { scale: 1.0, duration: 0.22, ease: 'power2.inOut' }, beat + 0.16);
+      if (peakBarEl) {
+        tl.to(peakBarEl, { opacity: 0.75, duration: 0.16 }, beat);
+        tl.to(peakBarEl, { opacity: 1, duration: 0.22 }, beat + 0.16);
+      }
+    }
+  });
+})();
+</script>
