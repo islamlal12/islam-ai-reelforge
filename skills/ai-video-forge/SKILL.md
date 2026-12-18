@@ -38,6 +38,8 @@ description: يمنتج فيديو كلام للكاميرا إلى ريل أو 
 | فلوغ عمل أو تصوير شاشة (صامت أو بكلام متقطع) | ريل فلوغ 9:16 | `../vlog-video/SKILL.md` |
 | وجود مجلد `audio/` بصوت خارجي أو تصفيقة | مزامنة صوت احترافي | `references/sync-and-pro-audio-rules.md` |
 | لقطات منتج + تعليق صوتي | ريل مراجعة منتج | `references/review-video.md` |
+| إعلان لعميل أو فويس فوق لقطات (6.13) | إعلان سريع | `references/ad-rhythm.md` |
+| تصوير بمكان حقيقي / كتابة على الأسطح (6.14) | منظور المكان | `references/place-text.md` (`47_surface.py`) |
 | مقاطع بلا كلام (مقهى/سفرة/منتج) | مونتاج على الإيقاع | `references/montage.md` |
 | كاميرتان أو حلقة طويلة ← ريلات | بودكاست / عرضي | `references/podcast.md` أو `references/landscape.md` |
 | فيديو بدون وجه (Faceless) أو B-Roll ذكي | فيسلس / B-Roll | `references/smart-broll-and-faceless.md` |
@@ -67,7 +69,7 @@ python reelforge.py "<مسار_الفيديو>" --work "<work>" --phase prep --q
 **ملاحظات سريعة للمرحلة 1:**
 - إذا أظهر الملخص فريمات ساقطة ← رمّمها بـ `minterpolate` قبل المرحلة 3.
 - إذا أظهر `25_scopes.py` مشكلة إضاءة ← استأذن المستخدم بجملة واحدة قبل `"grade": "auto"`.
-- اعرض السكربت المرقّم (`transcript_compact.txt`) للمستخدم واسأله إن أراد حذف جمل أو تكرارات (`10_script_edit.py drop`).
+- اعرض السكربت المرقّم (`transcript_compact.txt`) للمستخدم واسأله إن أراد حذف جمل أو تكرارات (`10_script_edit.py drop`، أو `tighten` لشد السكتات، و`retakes` للجمل المعادة؛ وفي الموشن الصامت `voice.py --own`).
 
 ---
 
@@ -100,7 +102,7 @@ python reelforge.py "<مسار_الفيديو>" --work "<work>" --phase prep --q
      --hook "<نص_الهوك>" --hook-style card-orange --platform instagram \
      --cover "سطر أول|*سطر ثاني*" [--davinci] [--capcut]
    ```
-   ينفّذ هذا الأمر الواحد بالترتيب: `02_captions.py` ← `01_cut_plan.py` ← `03_cut_zoom.py` ← `23_headcrop.py` ← `47_icon_fetcher.py` ← `22_hook.py` ← `36_motion_mapper.py` ← `05_sfx.py` ← `08_safe_check.js` ← `04_render_frames.js` ← `06_encode_master.py` (-14 LUFS) ← `19_seam_check.py` ← `09_srt.py` ← `28c_semantic_namer.py` ← `28_cover.py` (أول فريم 0.1s).
+   ينفّذ هذا الأمر الواحد بالترتيب: `02_captions.py` ← `01_cut_plan.py` ← `03_cut_zoom.py` ← `23_headcrop.py` ← `47_icon_fetcher.py` ← `22_hook.py` ← `36_motion_mapper.py` ← `05_sfx.py` (`lib:` بلا تكرار) ← `08_safe_check.js` (منطقة آمنة + فحص عدم وجود نص على الوجه) ← `04_render_frames.js` ← `06_encode_master.py` (-14 LUFS) ← `19_seam_check.py` ← `09_srt.py` ← `28c_semantic_namer.py` ← `28_cover.py` (أول فريم 0.1s بنفس FPS الفيديو).
 
 ---
 
@@ -118,4 +120,5 @@ python reelforge.py "<مسار_الفيديو>" --work "<work>" --phase prep --q
 | هندسة الصوت بالفريم الدقيق وخامات الـ SFX | `references/sound-design-guide.md` |
 | خريطة كل السكربتات (47+ سكربت) | `references/script-map.md` |
 | إضافات خاصة (تسجيل شاشة، طبقات، عمق، تتبع يد، مؤثرات نبضة، أفاتار) | `references/screen-recording.md`, `cut-styles.md`, `depth.md`, `beat-fx.md`, `word-fx.md`, `talking-avatar.md` |
+| الإعلان السريع والكتابة بمنظور المكان (`47_surface.py`، حركات `110`–`112`) | `references/ad-rhythm.md`, `references/place-text.md` |
 | التعلم المستمر والرفع العالمي لـ GitHub | `references/continuous-learning.md` |
