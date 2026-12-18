@@ -360,3 +360,139 @@ body.hf-show-safe #hf-safe-guides {
   max-width: 440px;
   text-align: center;
 }
+
+.hf-mascot-sprites {
+  position: relative;
+}
+
+.hf-mascot-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.hf-mascot-glow {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  width: 90px;
+  height: 90px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.65) 0%, rgba(249, 115, 22, 0) 72%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.hf-mascot-glow.is-alert {
+  background: radial-gradient(circle, rgba(239, 68, 68, 0.72) 0%, rgba(239, 68, 68, 0) 72%);
+}
+
+.hf-mascot-laser {
+  position: absolute;
+  inset: 0;
+  width: 1080px;
+  height: 1920px;
+  z-index: 44;
+  pointer-events: none;
+}
+
+/* FX Overlays (burst, shake, stamp, arrow) */
+.hf-fx-layer {
+  position: absolute;
+  inset: 0;
+  width: 1080px;
+  height: 1920px;
+  z-index: 55;
+  pointer-events: none;
+}
+
+.hf-fx-stamp {
+  position: absolute;
+  top: 230px;
+  left: 110px;
+  padding: 14px 36px;
+  border: 6px solid var(--hf-accent, #F97316);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--hf-accent, #F97316);
+  font-family: 'Readex Pro', sans-serif;
+  font-weight: 700;
+  font-size: 52px;
+  line-height: 1.2;
+  letter-spacing: 0 !important;
+  transform: rotate(-8deg);
+  box-shadow: 0 18px 40px rgba(249, 115, 22, 0.25);
+  direction: rtl;
+}
+
+.hf-fx-burst,
+.hf-fx-arrow {
+  position: absolute;
+  inset: 0;
+  width: 1080px;
+  height: 1920px;
+}
+
+/* Original App / Brand Icon Badges */
+.hf-icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.hf-icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.hf-icon-tile {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.hf-icon-label {
+  font-family: 'Readex Pro', sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0 !important;
+  color: inherit;
+}
+
+.hf-scene-icon-wrap {
+  position: absolute;
+  top: 170px;
+  left: 72px;
+  z-index: 46;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  pointer-events: none;
+}
+
+/* Transition Veils (flash / dip) */
+.hf-tx-veil {
+  position: absolute;
+  inset: 0;
+  width: 1080px;
+  height: 1920px;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.hf-tx-flash {
+  background: radial-gradient(circle at 50% 50%, #FFFFFF 0%, #FFF7ED 70%, #F97316 100%);
+}
+
+.hf-tx-dip {
+  background: #0F172A;
+}

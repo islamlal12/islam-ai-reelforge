@@ -113,6 +113,7 @@
     <div class="hf-mc-bubble" style="display:none;"></div>
   </div>
   <div class="hf-mc-card">
+    <div class="hf-mc-icon" style="display:none;"></div>
     <span class="hf-mc-kicker" style="display:none;"></span>
     <h2 class="hf-mc-title"></h2>
     <p class="hf-mc-sub" style="display:none;"></p>
@@ -167,9 +168,19 @@
     var botEl = container.querySelector('.hf-mc-bot');
     var bubbleEl = container.querySelector('.hf-mc-bubble');
     var cardEl = container.querySelector('.hf-mc-card');
+    var iconEl = container.querySelector('.hf-mc-icon');
     var kickerEl = container.querySelector('.hf-mc-kicker');
     var titleEl = container.querySelector('.hf-mc-title');
     var subEl = container.querySelector('.hf-mc-sub');
+
+    if (d.icon && window.HF && typeof window.HF.renderIcon === 'function') {
+      var mcBadge = window.HF.renderIcon(d.icon, { size: 60, radius: 14, pad: 8, shadow: true });
+      if (mcBadge) {
+        iconEl.textContent = '';
+        iconEl.appendChild(mcBadge);
+        iconEl.style.display = 'inline-flex';
+      }
+    }
 
     var state = String(d.state || d.mascotState || 'pop');
     if (window.HF && typeof window.HF.renderMascot === 'function') {

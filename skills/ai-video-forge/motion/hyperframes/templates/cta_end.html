@@ -81,6 +81,56 @@
     letter-spacing: 0;
     opacity: 0.78;
   }
+  .hf-tpl-cta_end .hf-cta-commentbox {
+    width: 100%;
+    padding: 16px 22px;
+    border-radius: 22px;
+    background: #FFFFFF;
+    border: 3px solid rgba(12, 104, 233, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    box-sizing: border-box;
+  }
+  .hf-tpl-cta_end.hf-is-alpha .hf-cta-commentbox {
+    background: #0F172A;
+    border-color: rgba(248, 250, 252, 0.24);
+  }
+  .hf-tpl-cta_end .hf-cta-cb-input {
+    flex: 1;
+    text-align: right;
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: 0;
+    color: var(--hf-text, #0F172A);
+  }
+  .hf-tpl-cta_end.hf-is-alpha .hf-cta-cb-input {
+    color: #F8FAFC;
+  }
+  .hf-tpl-cta_end .hf-cta-cb-send {
+    position: relative;
+    padding: 12px 26px;
+    border-radius: 14px;
+    background: var(--hf-primary, #0C68E9);
+    color: #FFFFFF;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0;
+    overflow: hidden;
+  }
+  .hf-tpl-cta_end .hf-cta-cb-ripple {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 28px;
+    height: 28px;
+    margin-left: -14px;
+    margin-top: -14px;
+    border-radius: 50%;
+    background: rgba(249, 115, 22, 0.65);
+    opacity: 0;
+  }
 </style>
 
 <div class="hf-tpl hf-tpl-cta_end hf-kinetic-ar" dir="rtl">
@@ -93,6 +143,13 @@
     <div class="hf-cta-handle" dir="ltr">@your.account</div>
     <h2 class="hf-cta-text"></h2>
     <div class="hf-cta-keyword" style="display:none;"></div>
+    <div class="hf-cta-commentbox" style="display:none;">
+      <span class="hf-cta-cb-input"></span>
+      <div class="hf-cta-cb-send">
+        <span>تعليق</span>
+        <span class="hf-cta-cb-ripple"></span>
+      </div>
+    </div>
     <p class="hf-cta-sub" style="display:none;"></p>
   </div>
 </div>
@@ -114,6 +171,10 @@
     var handleEl = container.querySelector('.hf-cta-handle');
     var textEl = container.querySelector('.hf-cta-text');
     var kwEl = container.querySelector('.hf-cta-keyword');
+    var cbEl = container.querySelector('.hf-cta-commentbox');
+    var cbInput = container.querySelector('.hf-cta-cb-input');
+    var cbSend = container.querySelector('.hf-cta-cb-send');
+    var cbRipple = container.querySelector('.hf-cta-cb-ripple');
     var subEl = container.querySelector('.hf-cta-sub');
 
     var handle = String(d.handle || '@your.account').trim();
@@ -121,9 +182,15 @@
     handleEl.textContent = handle;
     textEl.textContent = String(d.cta || 'تابع الحساب للمزيد من الأنظمة العملية');
 
+    var isTikTok = /islam\.ecomsystem/i.test(handle);
+    var showCommentBox = Boolean(!isTikTok && (d.commentBox !== false) && d.keyword);
+
     if (d.keyword) {
       kwEl.textContent = String(d.keyword);
       kwEl.style.display = 'inline-block';
+    }
+    if (showCommentBox) {
+      cbEl.style.display = 'flex';
     }
     if (d.sub) {
       subEl.textContent = String(d.sub);
@@ -150,6 +217,30 @@
         Math.min(0.55, dur * 0.25)
       );
       tl.to(kwEl, { scale: 1.0, duration: 0.2 }, Math.min(0.89, dur * 0.25 + 0.34));
+    }
+
+    if (showCommentBox) {
+      var kwStr = String(d.keyword);
+      var typeObj = { len: 0 };
+      var typeStart = Math.min(0.6, dur * 0.25);
+      var typeDur = Math.min(0.75, dur * 0.32);
+      tl.to(typeObj, {
+        len: kwStr.length,
+        duration: typeDur,
+        ease: 'none',
+        onUpdate: function () {
+          cbInput.textContent = kwStr.slice(0, Math.round(typeObj.len));
+        }
+      }, typeStart);
+      var clickAt = Math.min(dur - 0.35, typeStart + typeDur + 0.12);
+      tl.to(cbSend, { scale: 0.92, backgroundColor: '#F97316', duration: 0.12 }, clickAt);
+      tl.to(cbSend, { scale: 1.0, duration: 0.2, ease: springEase }, clickAt + 0.12);
+      tl.fromTo(
+        cbRipple,
+        { scale: 0.3, opacity: 0.9 },
+        { scale: 4.5, opacity: 0, duration: 0.4, ease: 'power2.out' },
+        clickAt + 0.04
+      );
     }
 
     // Closing frame pulse + Pacing Gate (<= 2.0s beats)

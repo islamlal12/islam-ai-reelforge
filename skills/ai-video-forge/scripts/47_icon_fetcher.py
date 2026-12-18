@@ -149,6 +149,10 @@ KNOWN_BRANDS = {
     "pinterest": {"si": "pinterest", "domain": "pinterest.com", "iconify": ["logos:pinterest", "simple-icons:pinterest"], "aliases": ["pinterest"]},
     "snapchat": {"si": "snapchat", "domain": "snapchat.com", "iconify": ["logos:snapchat-icon", "simple-icons:snapchat"], "aliases": ["snapchat"]},
     "threads": {"si": "threads", "domain": "threads.net", "iconify": ["simple-icons:threads"], "aliases": ["threads"]},
+    "windows": {"si": "windows", "domain": "microsoft.com", "iconify": ["logos:microsoft-windows-icon", "devicon:windows8", "simple-icons:windows"], "aliases": ["windows", "win", "microsoft windows"]},
+    "apple": {"si": "apple", "domain": "apple.com", "iconify": ["logos:apple", "simple-icons:apple"], "aliases": ["apple", "mac", "macos", "osx"]},
+    "linux": {"si": "linux", "domain": "kernel.org", "iconify": ["logos:linux-tux", "devicon:linux", "simple-icons:linux"], "aliases": ["linux", "ubuntu", "tux"]},
+    "nvidia": {"si": "nvidia", "domain": "nvidia.com", "github": "NVIDIA", "iconify": ["logos:nvidia", "simple-icons:nvidia"], "aliases": ["nvidia", "nemotron", "cuda"]},
 }
 
 # Arabic words/phrases for non-brand objects, concepts, and tools -> English query & canonical slug

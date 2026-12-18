@@ -1,0 +1,202 @@
+<style>
+  .hf-tpl-icon_array {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 170px 140px 440px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    gap: 28px;
+    direction: rtl;
+    font-family: 'Readex Pro', sans-serif;
+    color: var(--hf-text, #0F172A);
+  }
+  .hf-tpl-icon_array .hf-ia-title {
+    margin: 0;
+    font-size: 48px;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.3;
+    text-align: center;
+  }
+  .hf-tpl-icon_array.hf-is-alpha .hf-ia-title {
+    color: #F8FAFC;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+  }
+  .hf-tpl-icon_array .hf-ia-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+  }
+  .hf-tpl-icon_array .hf-ia-item {
+    padding: 28px 22px;
+    border-radius: 28px;
+    background: rgba(248, 250, 252, 0.96);
+    border: 3px solid rgba(12, 104, 233, 0.20);
+    box-shadow: 0 18px 44px rgba(15, 23, 42, 0.09);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    box-sizing: border-box;
+    transform-origin: center center;
+  }
+  .hf-tpl-icon_array.hf-is-alpha .hf-ia-item {
+    background: rgba(15, 23, 42, 0.90);
+    color: #F8FAFC;
+    border-color: rgba(248, 250, 252, 0.18);
+    box-shadow: 0 22px 52px rgba(0, 0, 0, 0.46);
+  }
+  .hf-tpl-icon_array .hf-ia-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 92px;
+  }
+  .hf-tpl-icon_array .hf-ia-fallback {
+    width: 84px;
+    height: 84px;
+    border-radius: 22px;
+    background: rgba(12, 104, 233, 0.12);
+    border: 2px solid rgba(12, 104, 233, 0.28);
+    color: var(--hf-primary, #0C68E9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    direction: ltr;
+    font-family: 'Inter', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+  }
+  .hf-tpl-icon_array .hf-ia-label {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.25;
+    text-align: center;
+  }
+  .hf-tpl-icon_array .hf-ia-sub {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.35;
+    text-align: center;
+    opacity: 0.82;
+  }
+  .hf-tpl-icon_array.hf-is-alpha .hf-ia-sub {
+    color: #E2E8F0;
+  }
+</style>
+
+<div class="hf-tpl hf-tpl-icon_array hf-kinetic-ar" dir="rtl">
+  <h2 class="hf-ia-title" style="display:none;"></h2>
+  <div class="hf-ia-grid"></div>
+  <p class="hf-ia-sub" style="display:none;"></p>
+</div>
+
+<script>
+(function () {
+  window.HF = window.HF || { _templates: {}, register: function (n, fn) { this._templates[n] = fn; } };
+
+  window.HF.register('icon_array', function (root, data, timing, tl, ctx) {
+    var d = data || {};
+    var dur = Math.max(1.2, (timing && timing.dur) || 3.5);
+    var container = root.classList && root.classList.contains('hf-tpl-icon_array')
+      ? root
+      : root.querySelector('.hf-tpl-icon_array');
+    if (!container) return;
+
+    var sceneEl = container.closest ? container.closest('.hf-scene') : null;
+    if ((ctx && ctx.isAlpha) || (sceneEl && sceneEl.querySelector('.hf-bg-dark'))) {
+      container.classList.add('hf-is-alpha');
+    }
+
+    var titleEl = container.querySelector('.hf-ia-title');
+    var gridEl = container.querySelector('.hf-ia-grid');
+    var subEl = container.querySelector('.hf-ia-sub');
+
+    if (d.title) {
+      titleEl.textContent = String(d.title);
+      titleEl.style.display = 'block';
+    }
+    if (d.subtitle) {
+      subEl.textContent = String(d.subtitle);
+      subEl.style.display = 'block';
+    }
+
+    var rawIcons = Array.isArray(d.icons) && d.icons.length
+      ? d.icons.slice(0, 6)
+      : ['claude', 'openai', 'gemini', 'n8n'];
+
+    var cols = Number(d.columns) || (rawIcons.length === 3 || rawIcons.length >= 5 ? 3 : 2);
+    gridEl.style.gridTemplateColumns = 'repeat(' + cols + ', minmax(0, 1fr))';
+    gridEl.textContent = '';
+
+    var cards = [];
+    for (var i = 0; i < rawIcons.length; i++) {
+      var entry = rawIcons[i];
+      var ref = typeof entry === 'string' ? entry : String((entry && (entry.icon || entry.slug || entry.label)) || '');
+      var label = typeof entry === 'object' && entry && entry.label
+        ? String(entry.label)
+        : ref.replace(/^icon:/i, '').replace(/[-_]+/g, ' ');
+
+      var card = document.createElement('div');
+      card.className = 'hf-ia-item';
+
+      var logoWrap = document.createElement('div');
+      logoWrap.className = 'hf-ia-logo';
+      var badge = (window.HF && typeof window.HF.renderIcon === 'function')
+        ? window.HF.renderIcon(ref, { size: 72, radius: 18, pad: 12, shadow: true, label: label })
+        : null;
+
+      if (badge) {
+        logoWrap.appendChild(badge);
+      } else {
+        var fb = document.createElement('div');
+        fb.className = 'hf-ia-fallback';
+        fb.setAttribute('dir', 'ltr');
+        fb.textContent = label.slice(0, 2).toUpperCase() || 'AI';
+        logoWrap.appendChild(fb);
+      }
+
+      var lbl = document.createElement('p');
+      lbl.className = 'hf-ia-label';
+      lbl.textContent = label;
+
+      card.appendChild(logoWrap);
+      card.appendChild(lbl);
+      gridEl.appendChild(card);
+      cards.push(card);
+    }
+
+    var springEase = (window.HF && window.HF.spring) ? window.HF.spring : 'back.out(1.4)';
+    var baseBorder = container.classList.contains('hf-is-alpha')
+      ? 'rgba(248, 250, 252, 0.18)'
+      : 'rgba(12, 104, 233, 0.20)';
+
+    // Frame 0: visible staggered spring entrance
+    tl.fromTo(
+      cards,
+      { scale: 0.84, y: 18 },
+      { scale: 1, y: 0, duration: 0.36, stagger: 0.10, ease: springEase },
+      0
+    );
+
+    // Pacing Gate: highlight pulse cycling every <= 2.0s
+    var step = 0;
+    for (var beat = 1.2; beat < dur - 0.25; beat += 1.6) {
+      var target = cards[step % cards.length];
+      tl.to(target, { scale: 1.07, borderColor: '#F97316', duration: 0.18, ease: 'power2.out' }, beat);
+      tl.to(target, { scale: 1.0, borderColor: baseBorder, duration: 0.24, ease: 'power2.inOut' }, beat + 0.18);
+      step++;
+    }
+  });
+})();
+</script>

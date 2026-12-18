@@ -36,6 +36,8 @@ function parseArgs(argv) {
   let skipVerify = false;
   let platform = null;
   let outDir = null;
+  let noFetch = false;
+  let allowMissingIcons = false;
 
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -44,11 +46,13 @@ function parseArgs(argv) {
     else if (a === '--no-audio') noAudio = true;
     else if (a === '--no-bed') noBed = true;
     else if (a === '--skip-verify') skipVerify = true;
+    else if (a === '--no-fetch') noFetch = true;
+    else if (a === '--allow-missing-icons') allowMissingIcons = true;
     else if (a === '--platform' && argv[i + 1]) platform = argv[++i].toLowerCase();
     else if (a === '--out-dir' && argv[i + 1]) outDir = argv[++i];
     else if (!a.startsWith('--') && !projectDir) projectDir = a;
   }
-  return { projectDir, draft, fresh, noAudio, noBed, skipVerify, platform, outDir };
+  return { projectDir, draft, fresh, noAudio, noBed, skipVerify, platform, outDir, noFetch, allowMissingIcons };
 }
 
 function findChromeExecutable() {
@@ -557,11 +561,15 @@ async function main() {
   const tStart = Date.now();
 
   // 1. Compile project
-  const { manifest } = compileProject(projDir, { draft: args.draft });
+  const { manifest } = compileProject(projDir, { draft: args.draft, fetchIcons: !args.noFetch });
 
   // 2. Pre-render verification gate
   if (!args.skipVerify) {
-    const v = runVerify(projDir, { draft: args.draft });
+    const v = runVerify(projDir, {
+      draft: args.draft,
+      allowMissingIcons: args.allowMissingIcons,
+      noFetch: args.noFetch
+    });
     if (!v.ok) {
       for (const line of v.errors) console.error(line);
       process.exit(1);
@@ -659,6 +667,9 @@ async function main() {
       for (const task of toRenderHtml) {
         if (loadedEntry !== task.htmlEntry) {
           await page.goto(`${srv.url}/${task.htmlEntry}`, { waitUntil: 'load', timeout: 60000 });
+          await page.evaluate(async () => {
+            if (window.HF && window.HF.readyPromise) await window.HF.readyPromise;
+          });
           await page.waitForFunction(() => window.HF && (window.HF.ready || window.HF.error), { timeout: 60000 });
           const bootErr = await page.evaluate(() => window.HF.error);
           if (bootErr) throw new Error(`HF boot error (${task.htmlEntry}): ${bootErr}`);

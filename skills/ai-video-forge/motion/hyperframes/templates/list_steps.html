@@ -106,17 +106,28 @@
     listEl.textContent = '';
     var nodes = [];
     for (var i = 0; i < items.length; i++) {
+      var rawItem = items[i];
+      var itemText = typeof rawItem === 'string' ? rawItem : String((rawItem && (rawItem.text || rawItem.label || rawItem.title)) || '');
+      var itemIcon = typeof rawItem === 'object' && rawItem ? rawItem.icon : null;
+
       var card = document.createElement('div');
       card.className = 'hf-step-item';
 
       var num = document.createElement('div');
       num.className = 'hf-step-num';
-      num.setAttribute('dir', 'ltr');
-      num.textContent = String(i + 1).padStart(2, '0');
+      var renderedIcon = (itemIcon && window.HF && typeof window.HF.renderIcon === 'function')
+        ? window.HF.renderIcon(itemIcon, { size: 52, radius: 14, pad: 6, shadow: false, bg: 'rgba(255,255,255,0.96)' })
+        : null;
+      if (renderedIcon) {
+        num.appendChild(renderedIcon);
+      } else {
+        num.setAttribute('dir', 'ltr');
+        num.textContent = String(i + 1).padStart(2, '0');
+      }
 
       var txt = document.createElement('p');
       txt.className = 'hf-step-text';
-      txt.textContent = String(items[i]);
+      txt.textContent = itemText;
 
       card.appendChild(num);
       card.appendChild(txt);

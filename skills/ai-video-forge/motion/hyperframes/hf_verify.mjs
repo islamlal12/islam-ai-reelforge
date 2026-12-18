@@ -17,11 +17,19 @@ const ALLOWED_TPLS = new Set([
   'ui_device',
   'cta_end',
   'mascot_callout',
+  'node_flow',
+  'prompt_demo',
+  'repo_showcase',
+  'icon_array',
   'slot-3d',
   'custom'
 ]);
 const ALLOWED_CAMS = new Set(['push', 'pull', 'pan-r', 'drift', 'none']);
-const ALLOWED_TXS = new Set(['whip', 'zoom', 'wipe', 'none']);
+const ALLOWED_TXS = new Set([
+  'none', 'cut', 'whip', 'zoom', 'wipe',
+  'push', 'crossfade', 'flash', 'dip', 'iris', 'glitch'
+]);
+const ALLOWED_FX = new Set(['burst', 'shake', 'arrow']);
 
 function readJson(p) {
   return JSON.parse(fs.readFileSync(p, 'utf8').replace(/^\uFEFF/, ''));
@@ -33,16 +41,20 @@ function parseArgs(argv) {
   let draft = false;
   let video = null;
   let platform = null;
+  let allowMissingIcons = false;
+  let noFetch = false;
 
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--post') post = true;
     else if (a === '--draft') draft = true;
+    else if (a === '--allow-missing-icons') allowMissingIcons = true;
+    else if (a === '--no-fetch') noFetch = true;
     else if (a === '--video' && argv[i + 1]) video = argv[++i];
     else if (a === '--platform' && argv[i + 1]) platform = argv[++i];
     else if (!a.startsWith('--') && !projectDir) projectDir = a;
   }
-  return { projectDir, post, draft, video, platform };
+  return { projectDir, post, draft, video, platform, allowMissingIcons, noFetch };
 }
 
 function readWavDuration(wavPath) {
@@ -278,7 +290,7 @@ function verifyPost(projDir, explicitVideo, platform) {
   return errors;
 }
 
-function verifyPre(projDir, draft) {
+function verifyPre(projDir, { draft = false, allowMissingIcons = false, noFetch = false } = {}) {
   const errors = [];
   const scenesPath = path.join(projDir, 'scenes.json');
   if (!fs.existsSync(scenesPath)) {
@@ -316,6 +328,72 @@ function verifyPre(projDir, draft) {
     if (sc.bg && sc.bg !== 'grid' && sc.bg !== 'dark' && !String(sc.bg).startsWith('broll:')) {
       errors.push(`${id}:hf-struct:invalid bg "${sc.bg}"`);
     }
+    if (sc.fx !== undefined && sc.fx !== null) {
+      const fxList = Array.isArray(sc.fx) ? sc.fx : [sc.fx];
+      for (const item of fxList) {
+        const s = String(item || '');
+        if (s.startsWith('stamp:')) {
+          const txt = s.slice(6).trim();
+          if (!txt) errors.push(`${id}:hf-struct:empty stamp fx text`);
+          if (/\p{Extended_Pictographic}/u.test(txt)) errors.push(`${id}:safe-zone-rtl:emoji forbidden in fx stamp`);
+          if (/\u0640/.test(txt)) errors.push(`${id}:dom-ban:DOM kashida (ـ) forbidden in fx stamp`);
+        } else if (!ALLOWED_FX.has(s)) {
+          errors.push(`${id}:hf-struct:invalid fx "${s}"`);
+        }
+      }
+    }
+    if (sc.mascot && typeof sc.mascot === 'object') {
+      const m = sc.mascot;
+      if (m.facing !== undefined && m.facing !== 'left' && m.facing !== 'right') {
+        errors.push(`${id}:hf-struct:invalid mascot.facing "${m.facing}"`);
+      }
+      if (m.walk !== undefined && typeof m.walk !== 'boolean' && (typeof m.walk !== 'object' || m.walk === null)) {
+        errors.push(`${id}:hf-struct:invalid mascot.walk`);
+      }
+      if (m.states !== undefined) {
+        if (!Array.isArray(m.states)) {
+          errors.push(`${id}:hf-struct:mascot.states must be an array`);
+        } else {
+          for (const st of m.states) {
+            if (!st || !Number.isFinite(Number(st.at)) || Number(st.at) < 0 || !String(st.state || '').trim()) {
+              errors.push(`${id}:hf-struct:invalid entry in mascot.states`);
+              break;
+            }
+          }
+        }
+      }
+      if (m.target !== undefined) {
+        if (!m.target || typeof m.target !== 'object' || !Number.isFinite(Number(m.target.x)) || !Number.isFinite(Number(m.target.y))) {
+          errors.push(`${id}:hf-struct:mascot.target requires numeric {x, y}`);
+        }
+      }
+    }
+    if (sc.sfx !== undefined && sc.sfx !== null) {
+      const sfxList = Array.isArray(sc.sfx) ? sc.sfx : [sc.sfx];
+      for (const entry of sfxList) {
+        const obj = typeof entry === 'string' ? { file: entry } : entry;
+        if (!obj || typeof obj !== 'object' || !String(obj.file || '').trim()) {
+          errors.push(`${id}:sfx:invalid scene.sfx entry`);
+          break;
+        }
+        const rawFile = String(obj.file).trim();
+        const fileName = rawFile.toLowerCase().endsWith('.wav') ? rawFile : `${rawFile}.wav`;
+        const wavSkill = path.join(SKILL_DIR, 'assets', 'sfx', fileName);
+        const wavProj = path.join(projDir, 'sfx', fileName);
+        if (!fs.existsSync(wavSkill) && !fs.existsSync(wavProj)) {
+          errors.push(`${id}:sfx:missing sfx wav ${fileName}`);
+          break;
+        }
+        if (obj.at !== undefined && (!Number.isFinite(Number(obj.at)) || Number(obj.at) < 0)) {
+          errors.push(`${id}:sfx:scene.sfx at must be >= 0`);
+          break;
+        }
+        if (obj.anchor !== undefined && obj.anchor !== 'start' && obj.anchor !== 'end') {
+          errors.push(`${id}:sfx:scene.sfx anchor must be start|end`);
+          break;
+        }
+      }
+    }
   }
 
   // Ensure compiled build/ exists and is up to date
@@ -329,7 +407,7 @@ function verifyPre(projDir, draft) {
       !fs.existsSync(indexPath) ||
       fs.statSync(scenesPath).mtimeMs > fs.statSync(manifestPath).mtimeMs;
     if (needsCompile) {
-      manifest = compileProject(projDir, { draft }).manifest;
+      manifest = compileProject(projDir, { draft, fetchIcons: !noFetch }).manifest;
     } else {
       manifest = readJson(manifestPath);
     }
@@ -401,6 +479,16 @@ function verifyPre(projDir, draft) {
       if (sc.tpl === 'list_steps') {
         const items = rawSc.data?.items || rawSc.data?.steps || [];
         if (Array.isArray(items) && items.length > 0 && dur / items.length <= 3.0) {
+          hasSufficientBeats = true;
+        }
+      } else if (sc.tpl === 'node_flow') {
+        const nodes = rawSc.data?.nodes || [];
+        if (Array.isArray(nodes) && nodes.length > 0 && dur / nodes.length <= 3.0) {
+          hasSufficientBeats = true;
+        }
+      } else if (sc.tpl === 'icon_array') {
+        const icons = rawSc.data?.icons || [];
+        if (Array.isArray(icons) && icons.length > 0 && dur / Math.min(icons.length, 4) <= 3.0) {
           hasSufficientBeats = true;
         }
       } else if (sc.tpl === 'chart_focus') {
@@ -537,12 +625,24 @@ function verifyPre(projDir, draft) {
     }
   }
 
+  // (4e) Missing brand/app icons check
+  if (!allowMissingIcons && Array.isArray(manifest.missingIcons) && manifest.missingIcons.length > 0) {
+    for (const mi of manifest.missingIcons) {
+      errors.push(`${mi.sceneId || 'project'}:icon:missing icon ${mi.ref}`);
+    }
+  }
+
   for (let i = 0; i < scenesJson.scenes.length; i++) {
     const rawSc = scenesJson.scenes[i];
     const id = rawSc.id || `s${String(i + 1).padStart(2, '0')}`;
 
-    // Check strings in scenes.json (data + mascot) for emojis and DOM kashida
-    const strings = collectStrings({ data: rawSc.data || {}, mascot: rawSc.mascot || {} });
+    // Check strings in scenes.json (data + mascot + icon/icons) for emojis and DOM kashida
+    const strings = collectStrings({
+      data: rawSc.data || {},
+      mascot: rawSc.mascot || {},
+      icon: rawSc.icon || null,
+      icons: rawSc.icons || null
+    });
     for (const str of strings) {
       if (/\p{Extended_Pictographic}/u.test(str)) {
         errors.push(`${id}:safe-zone-rtl:emoji forbidden in scene copy`);
@@ -609,7 +709,11 @@ export function runVerify(projDir, opts = {}) {
   const absDir = path.resolve(projDir);
   const errors = opts.post
     ? verifyPost(absDir, opts.video, opts.platform)
-    : verifyPre(absDir, Boolean(opts.draft));
+    : verifyPre(absDir, {
+        draft: Boolean(opts.draft),
+        allowMissingIcons: Boolean(opts.allowMissingIcons),
+        noFetch: Boolean(opts.noFetch)
+      });
   // Deduplicate and cap at 5 lines
   const unique = [...new Set(errors)].slice(0, 5);
   return { ok: unique.length === 0, errors: unique };

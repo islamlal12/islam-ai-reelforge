@@ -87,6 +87,7 @@
 
 <div class="hf-tpl hf-tpl-hook_kinetic hf-kinetic-ar" dir="rtl">
   <div class="hf-hook-card">
+    <div class="hf-hook-icon" style="display:none;"></div>
     <div class="hf-hook-bar"></div>
     <div class="hf-hook-kicker" style="display:none;"></div>
     <h1 class="hf-hook-title"></h1>
@@ -111,9 +112,19 @@
     }
 
     var bar = container.querySelector('.hf-hook-bar');
+    var iconEl = container.querySelector('.hf-hook-icon');
     var kickerEl = container.querySelector('.hf-hook-kicker');
     var titleEl = container.querySelector('.hf-hook-title');
     var subEl = container.querySelector('.hf-hook-sub');
+
+    if (d.icon && window.HF && typeof window.HF.renderIcon === 'function') {
+      var hBadge = window.HF.renderIcon(d.icon, { size: 76, radius: 18, pad: 10, shadow: true });
+      if (hBadge) {
+        iconEl.textContent = '';
+        iconEl.appendChild(hBadge);
+        iconEl.style.display = 'inline-flex';
+      }
+    }
 
     var titleText = String(d.title || 'ابدأ الآن بذكاء');
     var accentText = d.accent ? String(d.accent) : '';

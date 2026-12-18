@@ -157,6 +157,25 @@
     goodCard.querySelector('.hf-cmp-tag').textContent = String(d.goodTitle || 'الطريقة الذكية');
     goodCard.querySelector('.hf-cmp-text').textContent = String(d.good || 'نظام مؤتمت بالكامل');
 
+    if (window.HF && typeof window.HF.renderIcon === 'function') {
+      if (d.badIcon) {
+        var bBadge = window.HF.renderIcon(d.badIcon, { size: 52, radius: 14, pad: 6, shadow: false });
+        if (bBadge) {
+          var bSlot = badCard.querySelector('.hf-cmp-icon');
+          bSlot.textContent = '';
+          bSlot.appendChild(bBadge);
+        }
+      }
+      if (d.goodIcon) {
+        var gBadge = window.HF.renderIcon(d.goodIcon, { size: 52, radius: 14, pad: 6, shadow: false });
+        if (gBadge) {
+          var gSlot = goodCard.querySelector('.hf-cmp-icon');
+          gSlot.textContent = '';
+          gSlot.appendChild(gBadge);
+        }
+      }
+    }
+
     var revealGoodAt = Math.min(1.5, Math.max(0.55, dur * 0.38));
 
     // Beat 1 at t=0: bad card clip-path reveal

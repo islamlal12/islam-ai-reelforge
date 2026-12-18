@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import http from 'node:http';
 import crypto from 'node:crypto';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -16,6 +18,8 @@ export const RUNTIME_DIR = path.join(HYPERFRAMES_DIR, 'runtime');
 export const FONTS_DIR = path.join(MOTION_DIR, 'fonts');
 export const SKILL_ASSETS_DIR = path.join(SKILL_DIR, 'assets');
 export const GSAP_DIST_DIR = path.join(HYPERFRAMES_DIR, 'node_modules', 'gsap', 'dist');
+export const ICON_FETCHER_PATH = path.join(SKILL_DIR, 'scripts', '47_icon_fetcher.py');
+export const GLOBAL_ICON_CACHE = path.join(os.homedir(), '.video-ad-editor', 'icons');
 
 const DEFAULT_THEME = {
   primary: '#0C68E9',
@@ -221,9 +225,174 @@ function resolveSceneTiming(scenes, timeline, fps) {
   };
 }
 
+function normalizeIconSlug(raw) {
+  const s = String(raw || '')
+    .replace(/^icon:/i, '')
+    .replace(/\.(svg|png|webp|jpg|jpeg)$/i, '')
+    .trim()
+    .toLowerCase();
+  const alias = {
+    mac: 'apple',
+    macos: 'apple',
+    osx: 'apple',
+    win: 'windows',
+    gh: 'github',
+    yt: 'youtube',
+    ig: 'instagram',
+    js: 'javascript',
+    ts: 'typescript',
+    py: 'python',
+    hf: 'huggingface',
+    chatgpt: 'openai',
+    gpt: 'openai'
+  };
+  const slug = s.replace(/[^a-z0-9\u0600-\u06ff]+/g, '-').replace(/^-+|-+$/g, '');
+  return alias[slug] || alias[s] || slug;
+}
+
+function collectSceneIconRefs(sc) {
+  const refs = [];
+  const pushRef = (val) => {
+    if (!val) return;
+    if (typeof val === 'string') {
+      const t = val.trim();
+      if (t) refs.push(t);
+    } else if (typeof val === 'object' && val.icon) {
+      const t = String(val.icon).trim();
+      if (t) refs.push(t);
+    }
+  };
+  pushRef(sc.icon);
+  if (Array.isArray(sc.icons)) sc.icons.forEach(pushRef);
+  const d = sc.data || {};
+  pushRef(d.icon);
+  pushRef(d.appIcon);
+  pushRef(d.badIcon);
+  pushRef(d.goodIcon);
+  if (Array.isArray(d.icons)) d.icons.forEach(pushRef);
+  if (Array.isArray(d.platforms)) d.platforms.forEach(pushRef);
+  const pushObjIcon = (val) => {
+    if (val && typeof val === 'object' && val.icon) pushRef(val.icon);
+  };
+  if (Array.isArray(d.nodes)) d.nodes.forEach(pushObjIcon);
+  if (Array.isArray(d.items)) d.items.forEach(pushObjIcon);
+  return [...new Set(refs)];
+}
+
+function findLocalIconFile(absProj, rawRef) {
+  const projIconsDir = path.join(absProj, 'icons');
+  const slug = normalizeIconSlug(rawRef);
+  const rawBase = String(rawRef || '').replace(/^icon:/i, '').replace(/\.(svg|png)$/i, '').trim();
+  const candidates = [...new Set([slug, rawBase, rawBase.toLowerCase()].filter(Boolean))];
+
+  for (const dir of [projIconsDir, GLOBAL_ICON_CACHE]) {
+    if (!fs.existsSync(dir)) continue;
+    for (const c of candidates) {
+      const svgPath = path.join(dir, `${c}.svg`);
+      if (fs.existsSync(svgPath) && fs.statSync(svgPath).size > 20) {
+        return { slug: c, ext: '.svg', filePath: svgPath, fromGlobal: dir === GLOBAL_ICON_CACHE };
+      }
+      const pngPath = path.join(dir, `${c}.png`);
+      if (fs.existsSync(pngPath) && fs.statSync(pngPath).size > 50) {
+        return { slug: c, ext: '.png', filePath: pngPath, fromGlobal: dir === GLOBAL_ICON_CACHE };
+      }
+    }
+    const manifestFile = path.join(dir, 'manifest.json');
+    if (fs.existsSync(manifestFile)) {
+      try {
+        const mf = JSON.parse(fs.readFileSync(manifestFile, 'utf8'));
+        const entry = mf[rawRef] || mf[slug] || mf[rawBase];
+        const entrySlug = entry && (entry.slug || entry);
+        if (typeof entrySlug === 'string') {
+          for (const ext of ['.svg', '.png']) {
+            const p = path.join(dir, `${entrySlug}${ext}`);
+            if (fs.existsSync(p) && fs.statSync(p).size > 20) {
+              return { slug: entrySlug, ext, filePath: p, fromGlobal: dir === GLOBAL_ICON_CACHE };
+            }
+          }
+        }
+      } catch {
+        // ignore malformed manifest
+      }
+    }
+  }
+  return null;
+}
+
+function resolveProjectIcons(absProj, rawScenes, fetchIcons = true) {
+  const projIconsDir = path.join(absProj, 'icons');
+  const allRefs = [];
+  const sceneRefs = new Map();
+  for (const sc of rawScenes) {
+    const refs = collectSceneIconRefs(sc);
+    sceneRefs.set(sc.id, refs);
+    for (const r of refs) {
+      if (!allRefs.includes(r)) allRefs.push(r);
+    }
+  }
+
+  const iconsMap = {};
+  const iconHashes = {};
+  const toFetch = [];
+
+  const copyToProjIfGlobal = (found) => {
+    if (!found.fromGlobal) return found.filePath;
+    fs.mkdirSync(projIconsDir, { recursive: true });
+    const dest = path.join(projIconsDir, `${found.slug}${found.ext}`);
+    if (!fs.existsSync(dest)) fs.copyFileSync(found.filePath, dest);
+    return dest;
+  };
+
+  for (const ref of allRefs) {
+    const found = findLocalIconFile(absProj, ref);
+    if (found) {
+      const localPath = copyToProjIfGlobal(found);
+      const url = `/icons/${found.slug}${found.ext}`;
+      iconsMap[ref] = url;
+      iconsMap[normalizeIconSlug(ref)] = url;
+      iconHashes[ref] = crypto.createHash('sha256').update(fs.readFileSync(localPath)).digest('hex').slice(0, 12);
+    } else {
+      toFetch.push(ref);
+    }
+  }
+
+  if (toFetch.length && fetchIcons && fs.existsSync(ICON_FETCHER_PATH)) {
+    try {
+      spawnSync(
+        'python',
+        [ICON_FETCHER_PATH, 'batch', ...toFetch, '--work', absProj, '--size', '256'],
+        { stdio: 'pipe', timeout: 60000 }
+      );
+    } catch {
+      // offline-safe: never crash compilation
+    }
+  }
+
+  const missingIcons = [];
+  for (const sc of rawScenes) {
+    const refs = sceneRefs.get(sc.id) || [];
+    for (const ref of refs) {
+      if (iconsMap[ref]) continue;
+      const found = findLocalIconFile(absProj, ref);
+      if (found) {
+        const localPath = copyToProjIfGlobal(found);
+        const url = `/icons/${found.slug}${found.ext}`;
+        iconsMap[ref] = url;
+        iconsMap[normalizeIconSlug(ref)] = url;
+        iconHashes[ref] = crypto.createHash('sha256').update(fs.readFileSync(localPath)).digest('hex').slice(0, 12);
+      } else {
+        missingIcons.push({ sceneId: sc.id, ref });
+      }
+    }
+  }
+
+  return { iconsMap, iconHashes, missingIcons, sceneRefs };
+}
+
 export function compileProject(projectDir, opts = {}) {
   const absProj = path.resolve(projectDir);
   const draft = Boolean(opts.draft);
+  const fetchIcons = opts.fetchIcons !== false;
   const scenesPath = path.join(absProj, 'scenes.json');
   if (!fs.existsSync(scenesPath)) {
     throw new Error(`scenes.json not found in ${absProj}`);
@@ -250,6 +419,7 @@ export function compileProject(projectDir, opts = {}) {
   }
 
   const { totalFrames, totalDuration, quantized } = resolveSceneTiming(rawScenes, timeline, fps);
+  const { iconsMap, iconHashes, missingIcons, sceneRefs } = resolveProjectIcons(absProj, rawScenes, fetchIcons);
   const allWords = extractAllWords(timeline);
   const captionsEnabled = scenesJson.captions !== false && allWords.length > 0;
   const dualCta = Boolean(
@@ -282,6 +452,11 @@ export function compileProject(projectDir, opts = {}) {
     const bgType = isBroll ? 'broll' : bg === 'dark' ? 'dark' : 'grid';
     const bgPhaseStart = Number((q.start * Number(theme.gridSpeed || 48)).toFixed(4));
     const mascot = sc.mascot || null;
+    const fx = sc.fx || null;
+    const scIcons = {};
+    for (const ref of sceneRefs.get(sc.id) || []) {
+      if (iconHashes[ref]) scIcons[ref] = iconHashes[ref];
+    }
 
     let kind = 'html';
     let templateHash = 'none';
@@ -343,6 +518,8 @@ export function compileProject(projectDir, opts = {}) {
       bg,
       data: sc.data || {},
       mascot,
+      fx,
+      iconHashes: scIcons,
       captions: captionsEnabled,
       words: q.words,
       startFrame: q.startFrame,
@@ -397,20 +574,115 @@ export function compileProject(projectDir, opts = {}) {
       };
     }
 
-    // Auto A2 SFX cues mapped to templates, mascot, and transitions
+    // Auto A2 SFX cues mapped to templates, mascot, fx, and all transitions
+    const scData = sc.data || {};
     if (sc.tpl === 'hook_kinetic') {
       sfxCues.push({ at: q.start, file: 'sub_impact.wav', gainDb: -10, sceneId: sc.id, reason: 'tpl:hook_kinetic' });
     } else if (sc.tpl === 'stat_counter') {
       sfxCues.push({ at: Number((q.start + 0.12).toFixed(4)), file: 'pop_bubble.wav', gainDb: -12, sceneId: sc.id, reason: 'tpl:stat_counter' });
-    } else if (sc.tpl === 'mascot_callout' || mascot) {
-      sfxCues.push({ at: Number((q.start + 0.08).toFixed(4)), file: 'pop_bubble.wav', gainDb: -12, sceneId: sc.id, reason: 'mascot' });
+      if (/[$%kKmM]/.test(String(scData.value || ''))) {
+        sfxCues.push({ at: Number((q.start + Math.min(0.65, q.duration * 0.45)).toFixed(4)), file: 'coin_clink.wav', gainDb: -12, sceneId: sc.id, reason: 'tpl:stat_counter_value' });
+      }
+    } else if (sc.tpl === 'prompt_demo') {
+      sfxCues.push({ at: Number((q.start + 0.14).toFixed(4)), file: 'keystroke.wav', gainDb: -14, sceneId: sc.id, reason: 'tpl:prompt_demo_type1' });
+      if (q.duration > 1.2) {
+        sfxCues.push({ at: Number((q.start + 0.34).toFixed(4)), file: 'keystroke.wav', gainDb: -14, sceneId: sc.id, reason: 'tpl:prompt_demo_type2' });
+      }
+      sfxCues.push({ at: Number((q.start + Math.min(0.65, q.duration * 0.45)).toFixed(4)), file: 'mouse_click.wav', gainDb: -12, sceneId: sc.id, reason: 'tpl:prompt_demo_send' });
+      if (scData.toggleLabel) {
+        sfxCues.push({ at: Number((q.start + Math.min(0.95, q.duration * 0.65)).toFixed(4)), file: 'switch_flip.wav', gainDb: -12, sceneId: sc.id, reason: 'tpl:prompt_demo_toggle' });
+      }
+    } else if (sc.tpl === 'list_steps') {
+      const nItems = Math.min(3, Array.isArray(scData.items) ? scData.items.length : 3);
+      for (let k = 0; k < nItems; k++) {
+        const offset = Number((k * (q.duration / Math.max(1, nItems)) + 0.1).toFixed(4));
+        if (offset < q.duration - 0.1) {
+          sfxCues.push({
+            at: Number((q.start + offset).toFixed(4)),
+            file: k % 2 === 0 ? 'wood_tap.wav' : 'snap_finger.wav',
+            gainDb: -13,
+            sceneId: sc.id,
+            reason: `tpl:list_steps_${k}`
+          });
+        }
+      }
+    } else if (sc.tpl === 'split_compare') {
+      sfxCues.push({ at: Number((q.start + 0.15).toFixed(4)), file: 'paper_slide.wav', gainDb: -12, sceneId: sc.id, reason: 'tpl:split_compare' });
+    } else if (sc.tpl === 'chart_focus') {
+      sfxCues.push({ at: Number((q.start + 0.08).toFixed(4)), file: 'riser_subtle.wav', gainDb: -14, sceneId: sc.id, reason: 'tpl:chart_focus_rise' });
+      sfxCues.push({ at: Number((q.start + Math.min(0.75, q.duration * 0.5)).toFixed(4)), file: 'bell_chime.wav', gainDb: -13, sceneId: sc.id, reason: 'tpl:chart_focus_peak' });
+    } else if (sc.tpl === 'cta_end') {
+      if (i > 0) {
+        sfxCues.push({ at: Math.max(0, Number((q.start - 0.45).toFixed(4))), file: 'riser_0.5s.wav', gainDb: -13, sceneId: sc.id, reason: 'tpl:cta_end_riser' });
+      }
+      sfxCues.push({ at: Number((q.start + Math.min(0.6, q.duration * 0.35)).toFixed(4)), file: 'button_click.wav', gainDb: -12, sceneId: sc.id, reason: 'tpl:cta_end_click' });
+    } else if (sc.tpl === 'node_flow') {
+      sfxCues.push({ at: Number((q.start + 0.12).toFixed(4)), file: 'pop_bubble.wav', gainDb: -12, sceneId: sc.id, reason: 'tpl:node_flow' });
+    } else if (sc.tpl === 'repo_showcase') {
+      sfxCues.push({ at: Number((q.start + 0.12).toFixed(4)), file: 'metal_latch.wav', gainDb: -12, sceneId: sc.id, reason: 'tpl:repo_showcase' });
+    } else if (sc.tpl === 'icon_array') {
+      sfxCues.push({ at: Number((q.start + 0.12).toFixed(4)), file: 'glass_clink.wav', gainDb: -12, sceneId: sc.id, reason: 'tpl:icon_array' });
+    } else if (sc.tpl === 'ui_device') {
+      sfxCues.push({ at: Number((q.start + 0.15).toFixed(4)), file: 'pen_click.wav', gainDb: -13, sceneId: sc.id, reason: 'tpl:ui_device' });
     }
-    if (tx === 'whip') {
-      sfxCues.push({ at: Math.max(0, Number((q.end - 0.15).toFixed(4))), file: 'whoosh_fast.wav', gainDb: -11, sceneId: sc.id, reason: 'tx:whip' });
-    } else if (tx === 'zoom') {
-      sfxCues.push({ at: Math.max(0, Number((q.end - 0.15).toFixed(4))), file: 'whoosh_air.wav', gainDb: -11, sceneId: sc.id, reason: 'tx:zoom' });
-    } else if (tx === 'wipe') {
-      sfxCues.push({ at: Math.max(0, Number((q.end - 0.15).toFixed(4))), file: 'card_swipe.wav', gainDb: -12, sceneId: sc.id, reason: 'tx:wipe' });
+
+    if (sc.tpl === 'mascot_callout' || mascot) {
+      const mState = mascot?.state || '';
+      const mFile = mState === 'celebrate' ? 'bell_chime.wav' : 'pop_bubble.wav';
+      sfxCues.push({ at: Number((q.start + 0.08).toFixed(4)), file: mFile, gainDb: -12, sceneId: sc.id, reason: 'mascot' });
+    }
+
+    const fxArr = Array.isArray(fx) ? fx : fx ? [fx] : [];
+    for (const fItem of fxArr) {
+      const fStr = String(fItem || '');
+      if (fStr === 'burst' || fStr.startsWith('stamp:')) {
+        sfxCues.push({ at: Number((q.start + 0.12).toFixed(4)), file: 'pop_bubble.wav', gainDb: -12, sceneId: sc.id, reason: `fx:${fStr.split(':')[0]}` });
+      } else if (fStr === 'shake') {
+        sfxCues.push({ at: Number((q.start + 0.04).toFixed(4)), file: 'sub_impact.wav', gainDb: -10, sceneId: sc.id, reason: 'fx:shake' });
+      }
+    }
+
+    const TX_SFX = {
+      whip: { file: 'whoosh_fast.wav', gainDb: -11 },
+      zoom: { file: 'whoosh_air.wav', gainDb: -11 },
+      wipe: { file: 'card_swipe.wav', gainDb: -12 },
+      push: { file: 'whoosh_card.wav', gainDb: -11 },
+      crossfade: { file: 'whoosh_subtle.wav', gainDb: -13 },
+      flash: { file: 'camera_shutter.wav', gainDb: -11 },
+      dip: { file: 'sub_heavy_45.wav', gainDb: -11 },
+      iris: { file: 'glass_tap.wav', gainDb: -12 },
+      glitch: { file: 'electric_pulse.wav', gainDb: -12 }
+    };
+    if (TX_SFX[tx]) {
+      sfxCues.push({
+        at: Math.max(0, Number((q.end - 0.15).toFixed(4))),
+        file: TX_SFX[tx].file,
+        gainDb: TX_SFX[tx].gainDb,
+        sceneId: sc.id,
+        reason: `tx:${tx}`
+      });
+    }
+
+    // Optional manual scene.sfx (string or array of strings / { file, at?, gainDb?, anchor? })
+    // Intentionally excluded from computeChunkHash so audio-only edits reuse all video chunks!
+    const customSfxList = Array.isArray(sc.sfx) ? sc.sfx : sc.sfx ? [sc.sfx] : [];
+    for (const entry of customSfxList) {
+      const obj = typeof entry === 'string' ? { file: entry } : entry;
+      if (!obj || !obj.file) continue;
+      let stem = String(obj.file).trim();
+      if (!stem.toLowerCase().endsWith('.wav')) stem += '.wav';
+      const offset = Number(obj.at || 0);
+      const cueAt =
+        obj.anchor === 'end'
+          ? Math.max(0, Number((q.start - 0.45 + offset).toFixed(4)))
+          : Math.max(0, Number((q.start + offset).toFixed(4)));
+      sfxCues.push({
+        at: cueAt,
+        file: stem,
+        gainDb: obj.gainDb !== undefined ? Number(obj.gainDb) : -11,
+        sceneId: sc.id,
+        reason: 'scene:sfx'
+      });
     }
 
     if (isBroll) {
@@ -448,6 +720,9 @@ export function compileProject(projectDir, opts = {}) {
       data: variants ? variants.ig.data : (sc.data || {}),
       variants,
       mascot,
+      fx,
+      icon: sc.icon || null,
+      icons: Array.isArray(sc.icons) ? sc.icons : null,
       words: q.words,
       hash,
       hashFull,
@@ -493,6 +768,8 @@ ${markup}
     totalFrames,
     timelineFile: timelineRel,
     sfxFile: 'build/sfx.json',
+    icons: iconsMap,
+    missingIcons,
     captions: captionsEnabled,
     dualCta,
     variants: dualCta ? ['ig', 'tt'] : ['default'],
@@ -536,6 +813,9 @@ ${markup}
         isAlpha: s.isAlpha,
         bgPhaseStart: s.bgPhaseStart,
         mascot: s.mascot,
+        fx: s.fx,
+        icon: s.icon,
+        icons: s.icons,
         data: variantName && s.variants && s.variants[variantName] ? s.variants[variantName].data : s.data,
         variants: s.variants,
         words: s.words
@@ -574,6 +854,7 @@ ${sceneHtmlBlocks.join('\n')}
 
   <script src="/vendor/gsap/gsap.min.js"></script>
   <script src="/runtime/hf_mascot.js"></script>
+  <script>window.__HF_ICONS__ = ${JSON.stringify(iconsMap).replace(/<\//g, '<\\/')};</script>
   <script>window.__HF_CONFIG__ = ${safeConfigJson};</script>
   <script src="/runtime/hf_bridge.js"></script>
   <script>
@@ -622,6 +903,13 @@ export function startServer({ projectDir, buildDir, port = 0 } = {}) {
         filePath = safeResolve(GSAP_DIST_DIR, urlPath.slice(13));
       } else if (urlPath.startsWith('/fonts/')) {
         filePath = safeResolve(FONTS_DIR, urlPath.slice(7));
+      } else if (urlPath.startsWith('/icons/')) {
+        const projIcon = safeResolve(path.join(absProj, 'icons'), urlPath.slice(7));
+        if (projIcon && fs.existsSync(projIcon)) {
+          filePath = projIcon;
+        } else {
+          filePath = safeResolve(GLOBAL_ICON_CACHE, urlPath.slice(7));
+        }
       } else if (urlPath.startsWith('/assets/')) {
         const skillCandidate = safeResolve(SKILL_ASSETS_DIR, urlPath.slice(8));
         if (skillCandidate && fs.existsSync(skillCandidate)) {
@@ -672,17 +960,18 @@ if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
   const args = process.argv.slice(2);
   const draft = args.includes('--draft');
   const serve = args.includes('--serve');
+  const noFetch = args.includes('--no-fetch');
   const portIdx = args.indexOf('--port');
   const port = portIdx >= 0 && args[portIdx + 1] ? Number(args[portIdx + 1]) : 0;
   const projectDir = args.find((a, i) => !a.startsWith('--') && (portIdx < 0 || i !== portIdx + 1));
 
   if (!projectDir) {
-    console.error('Usage: node hf_compile.mjs <project_dir> [--draft] [--serve] [--port <n>]');
+    console.error('Usage: node hf_compile.mjs <project_dir> [--draft] [--serve] [--no-fetch] [--port <n>]');
     process.exit(1);
   }
 
   try {
-    const { indexPath, manifestPath, manifest } = compileProject(projectDir, { draft });
+    const { indexPath, manifestPath, manifest } = compileProject(projectDir, { draft, fetchIcons: !noFetch });
     console.log(
       `Compiled ${manifest.scenes.length} scenes | ${manifest.width}x${manifest.height} @ ${manifest.fps}fps | ${manifest.duration}s (${manifest.totalFrames}f) | draft=${manifest.draft}`
     );

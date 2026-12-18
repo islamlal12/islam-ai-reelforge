@@ -1,0 +1,280 @@
+<style>
+  .hf-tpl-repo_showcase {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 170px 140px 440px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    direction: rtl;
+    font-family: 'Readex Pro', sans-serif;
+    color: var(--hf-text, #0F172A);
+  }
+  .hf-tpl-repo_showcase .hf-rs-card {
+    position: relative;
+    width: 100%;
+    padding: 46px 40px;
+    border-radius: 32px;
+    background: rgba(248, 250, 252, 0.97);
+    border: 3px solid rgba(12, 104, 233, 0.22);
+    box-shadow: 0 26px 64px rgba(15, 23, 42, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    box-sizing: border-box;
+  }
+  .hf-tpl-repo_showcase.hf-is-alpha .hf-rs-card {
+    background: rgba(15, 23, 42, 0.92);
+    color: #F8FAFC;
+    border-color: rgba(248, 250, 252, 0.18);
+    box-shadow: 0 28px 68px rgba(0, 0, 0, 0.48);
+  }
+  .hf-tpl-repo_showcase .hf-rs-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    direction: ltr;
+  }
+  .hf-tpl-repo_showcase .hf-rs-repo-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 22px;
+    border-radius: 999px;
+    background: #0F172A;
+    color: #F8FAFC;
+    font-family: 'Inter', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+  }
+  .hf-tpl-repo_showcase.hf-is-alpha .hf-rs-repo-pill {
+    background: #1E293B;
+  }
+  .hf-tpl-repo_showcase .hf-rs-stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 22px;
+    border-radius: 999px;
+    background: rgba(249, 115, 22, 0.15);
+    color: var(--hf-accent, #F97316);
+    font-family: 'Inter', sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-size: 28px;
+    font-weight: 800;
+  }
+  .hf-tpl-repo_showcase .hf-rs-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 18px;
+    direction: ltr;
+  }
+  .hf-tpl-repo_showcase .hf-rs-name {
+    margin: 0;
+    direction: ltr;
+    text-align: right;
+    font-family: 'Inter', sans-serif;
+    font-size: 72px;
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--hf-primary, #0C68E9);
+  }
+  .hf-tpl-repo_showcase.hf-is-alpha .hf-rs-name {
+    color: #60A5FA;
+  }
+  .hf-tpl-repo_showcase .hf-rs-sub {
+    margin: 0;
+    font-size: 38px;
+    font-weight: 600;
+    line-height: 1.38;
+    letter-spacing: 0;
+  }
+  .hf-tpl-repo_showcase .hf-rs-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    direction: ltr;
+    justify-content: flex-end;
+  }
+  .hf-tpl-repo_showcase .hf-rs-plat {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 22px;
+    border-radius: 16px;
+    background: rgba(12, 104, 233, 0.10);
+    border: 2px solid rgba(12, 104, 233, 0.25);
+    color: var(--hf-primary, #0C68E9);
+    font-family: 'Inter', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+  }
+  .hf-tpl-repo_showcase.hf-is-alpha .hf-rs-plat {
+    background: rgba(12, 104, 233, 0.22);
+    color: #93C5FD;
+  }
+  .hf-tpl-repo_showcase .hf-rs-stamp {
+    position: absolute;
+    left: 36px;
+    bottom: -24px;
+    padding: 14px 30px;
+    border-radius: 16px;
+    border: 4px solid var(--hf-accent, #F97316);
+    background: #FFFFFF;
+    color: var(--hf-accent, #F97316);
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: 0;
+    transform: rotate(-7deg);
+    box-shadow: 0 14px 30px rgba(249, 115, 22, 0.24);
+  }
+</style>
+
+<div class="hf-tpl hf-tpl-repo_showcase hf-kinetic-ar" dir="rtl">
+  <div class="hf-rs-card">
+    <div class="hf-rs-top" dir="ltr">
+      <div class="hf-rs-repo-pill">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+        </svg>
+        <span class="hf-rs-license">Open Source</span>
+      </div>
+      <div class="hf-rs-stars" style="display:none;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="#F97316">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+        </svg>
+        <span class="hf-rs-stars-val"></span>
+      </div>
+    </div>
+
+    <div class="hf-rs-title-row" dir="ltr">
+      <div class="hf-rs-icon" style="display:none;"></div>
+      <h2 class="hf-rs-name" dir="ltr"></h2>
+    </div>
+    <p class="hf-rs-sub" style="display:none;"></p>
+    <div class="hf-rs-platforms" dir="ltr"></div>
+    <div class="hf-rs-stamp" style="display:none;"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  window.HF = window.HF || { _templates: {}, register: function (n, fn) { this._templates[n] = fn; } };
+
+  function platformIcon(name) {
+    var low = String(name).toLowerCase();
+    if (low.indexOf('win') !== -1) {
+      return '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="2" width="9" height="9" rx="1.5"/><rect x="13" y="2" width="9" height="9" rx="1.5"/><rect x="2" y="13" width="9" height="9" rx="1.5"/><rect x="13" y="13" width="9" height="9" rx="1.5"/></svg>';
+    }
+    if (low.indexOf('mac') !== -1) {
+      return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg>';
+    }
+    return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>';
+  }
+
+  window.HF.register('repo_showcase', function (root, data, timing, tl, ctx) {
+    var d = data || {};
+    var dur = Math.max(1.2, (timing && timing.dur) || 3.5);
+    var container = root.classList && root.classList.contains('hf-tpl-repo_showcase')
+      ? root
+      : root.querySelector('.hf-tpl-repo_showcase');
+    if (!container) return;
+
+    var sceneEl = container.closest ? container.closest('.hf-scene') : null;
+    if ((ctx && ctx.isAlpha) || (sceneEl && sceneEl.querySelector('.hf-bg-dark'))) {
+      container.classList.add('hf-is-alpha');
+    }
+
+    var cardEl = container.querySelector('.hf-rs-card');
+    var licEl = container.querySelector('.hf-rs-license');
+    var starsWrap = container.querySelector('.hf-rs-stars');
+    var starsVal = container.querySelector('.hf-rs-stars-val');
+    var iconWrap = container.querySelector('.hf-rs-icon');
+    var nameEl = container.querySelector('.hf-rs-name');
+    var subEl = container.querySelector('.hf-rs-sub');
+    var platsEl = container.querySelector('.hf-rs-platforms');
+    var stampEl = container.querySelector('.hf-rs-stamp');
+
+    nameEl.textContent = String(d.name || 'Handy');
+    if (d.icon && window.HF && typeof window.HF.renderIcon === 'function') {
+      var repoBadge = window.HF.renderIcon(d.icon, { size: 58, radius: 14, pad: 8, shadow: true });
+      if (repoBadge) {
+        iconWrap.textContent = '';
+        iconWrap.appendChild(repoBadge);
+        iconWrap.style.display = 'inline-flex';
+      }
+    }
+    if (d.license) licEl.textContent = String(d.license);
+    if (d.stars != null) {
+      starsVal.textContent = String(d.stars);
+      starsWrap.style.display = 'inline-flex';
+    }
+    if (d.subtitle) {
+      subEl.textContent = String(d.subtitle);
+      subEl.style.display = 'block';
+    }
+
+    var platforms = Array.isArray(d.platforms) && d.platforms.length
+      ? d.platforms.slice(0, 4)
+      : ['Windows', 'Mac', 'Linux'];
+
+    platsEl.textContent = '';
+    var platBadges = [];
+    for (var i = 0; i < platforms.length; i++) {
+      var badge = document.createElement('div');
+      badge.className = 'hf-rs-plat';
+      var platIcon = (window.HF && typeof window.HF.renderIcon === 'function')
+        ? window.HF.renderIcon(platforms[i], { size: 28, radius: 6, pad: 3, shadow: false, bg: 'rgba(255,255,255,0.92)' })
+        : null;
+      if (platIcon) {
+        badge.appendChild(platIcon);
+      } else {
+        badge.innerHTML = platformIcon(platforms[i]);
+      }
+      var sp = document.createElement('span');
+      sp.textContent = String(platforms[i]);
+      badge.appendChild(sp);
+      platsEl.appendChild(badge);
+      platBadges.push(badge);
+    }
+
+    if (d.stamp) {
+      stampEl.textContent = String(d.stamp);
+      stampEl.style.display = 'block';
+    }
+
+    var springEase = (window.HF && window.HF.spring) ? window.HF.spring : 'back.out(1.4)';
+
+    // Frame 0: card entrance + staggered platform badges
+    tl.fromTo(cardEl, { scale: 0.92, y: 20 }, { scale: 1, y: 0, duration: 0.36, ease: springEase }, 0);
+    tl.fromTo(
+      platBadges,
+      { scale: 0.78, y: 12 },
+      { scale: 1, y: 0, duration: 0.28, stagger: 0.12, ease: springEase },
+      0.2
+    );
+
+    if (d.stamp) {
+      var stampAt = Math.min(0.85, dur * 0.35);
+      tl.fromTo(
+        stampEl,
+        { scale: 2.0, opacity: 0, rotation: -16 },
+        { scale: 1.0, opacity: 1, rotation: -7, duration: 0.34, ease: springEase },
+        stampAt
+      );
+    }
+
+    // Pacing Gate: visual beat every <= 2.2s
+    var pulseTarget = d.stamp ? stampEl : nameEl;
+    for (var beat = 1.6; beat < dur - 0.25; beat += 2.0) {
+      tl.to(pulseTarget, { scale: 1.07, duration: 0.16, ease: 'power2.out' }, beat);
+      tl.to(pulseTarget, { scale: 1.0, duration: 0.22, ease: 'power2.inOut' }, beat + 0.16);
+    }
+  });
+})();
+</script>

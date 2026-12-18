@@ -1,0 +1,239 @@
+<style>
+  .hf-tpl-node_flow {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 170px 140px 440px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    gap: 24px;
+    direction: rtl;
+    font-family: 'Readex Pro', sans-serif;
+    color: var(--hf-text, #0F172A);
+  }
+  .hf-tpl-node_flow .hf-nf-title {
+    margin: 0 0 6px 0;
+    font-size: 46px;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.3;
+    text-align: center;
+  }
+  .hf-tpl-node_flow.hf-is-alpha .hf-nf-title {
+    color: #F8FAFC;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+  }
+  .hf-tpl-node_flow .hf-nf-pipeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .hf-tpl-node_flow .hf-nf-node {
+    position: relative;
+    padding: 28px 32px;
+    border-radius: 26px;
+    background: rgba(248, 250, 252, 0.96);
+    border: 3px solid rgba(12, 104, 233, 0.22);
+    box-shadow: 0 18px 42px rgba(15, 23, 42, 0.08);
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    box-sizing: border-box;
+    transform-origin: center center;
+  }
+  .hf-tpl-node_flow.hf-is-alpha .hf-nf-node {
+    background: rgba(15, 23, 42, 0.90);
+    color: #F8FAFC;
+    border-color: rgba(248, 250, 252, 0.18);
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.42);
+  }
+  .hf-tpl-node_flow .hf-nf-badge {
+    flex: 0 0 68px;
+    width: 68px;
+    height: 68px;
+    border-radius: 18px;
+    background: var(--hf-primary, #0C68E9);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    direction: ltr;
+    font-family: 'Inter', sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-size: 30px;
+    font-weight: 800;
+  }
+  .hf-tpl-node_flow .hf-nf-label {
+    margin: 0;
+    font-size: 38px;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.32;
+  }
+  .hf-tpl-node_flow .hf-nf-wire-wrap {
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hf-tpl-node_flow .hf-nf-wire-svg {
+    width: 64px;
+    height: 54px;
+    overflow: visible;
+    display: block;
+  }
+</style>
+
+<div class="hf-tpl hf-tpl-node_flow hf-kinetic-ar" dir="rtl">
+  <h2 class="hf-nf-title" style="display:none;"></h2>
+  <div class="hf-nf-pipeline"></div>
+</div>
+
+<script>
+(function () {
+  window.HF = window.HF || { _templates: {}, register: function (n, fn) { this._templates[n] = fn; } };
+
+  window.HF.register('node_flow', function (root, data, timing, tl, ctx) {
+    var d = data || {};
+    var dur = Math.max(1.2, (timing && timing.dur) || 4.0);
+    var container = root.classList && root.classList.contains('hf-tpl-node_flow')
+      ? root
+      : root.querySelector('.hf-tpl-node_flow');
+    if (!container) return;
+
+    var sceneEl = container.closest ? container.closest('.hf-scene') : null;
+    if ((ctx && ctx.isAlpha) || (sceneEl && sceneEl.querySelector('.hf-bg-dark'))) {
+      container.classList.add('hf-is-alpha');
+    }
+
+    var titleEl = container.querySelector('.hf-nf-title');
+    var pipeEl = container.querySelector('.hf-nf-pipeline');
+    if (d.title) {
+      titleEl.textContent = String(d.title);
+      titleEl.style.display = 'block';
+    }
+
+    var items = Array.isArray(d.nodes) && d.nodes.length
+      ? d.nodes.slice(0, 4)
+      : ['إدخال الصوت', 'معالجة محلية', 'توليد البرومت', 'تنفيذ فوري'];
+
+    var highlightIdx = typeof d.highlightIndex === 'number'
+      ? Math.max(0, Math.min(items.length - 1, d.highlightIndex))
+      : items.length - 1;
+
+    var ns = 'http://www.w3.org/2000/svg';
+    pipeEl.textContent = '';
+    var nodeEls = [];
+    var pulseEls = [];
+
+    for (var i = 0; i < items.length; i++) {
+      var rawItem = items[i];
+      var itemLabel = typeof rawItem === 'string' ? rawItem : String((rawItem && (rawItem.label || rawItem.text || rawItem.name)) || '');
+      var itemIcon = typeof rawItem === 'object' && rawItem ? rawItem.icon : null;
+
+      var node = document.createElement('div');
+      node.className = 'hf-nf-node';
+
+      var badge = document.createElement('div');
+      badge.className = 'hf-nf-badge';
+      var renderedIcon = (itemIcon && window.HF && typeof window.HF.renderIcon === 'function')
+        ? window.HF.renderIcon(itemIcon, { size: 46, radius: 12, pad: 6, shadow: false, bg: 'rgba(255,255,255,0.96)' })
+        : null;
+      if (renderedIcon) {
+        badge.appendChild(renderedIcon);
+      } else {
+        badge.setAttribute('dir', 'ltr');
+        badge.textContent = String(i + 1).padStart(2, '0');
+      }
+
+      var lbl = document.createElement('p');
+      lbl.className = 'hf-nf-label';
+      lbl.textContent = itemLabel;
+
+      node.appendChild(badge);
+      node.appendChild(lbl);
+      pipeEl.appendChild(node);
+      nodeEls.push({ card: node, badge: badge });
+
+      if (i < items.length - 1) {
+        var wireWrap = document.createElement('div');
+        wireWrap.className = 'hf-nf-wire-wrap';
+
+        var svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('class', 'hf-nf-wire-svg');
+        svg.setAttribute('viewBox', '0 0 64 54');
+
+        var track = document.createElementNS(ns, 'line');
+        track.setAttribute('x1', '32');
+        track.setAttribute('y1', '0');
+        track.setAttribute('x2', '32');
+        track.setAttribute('y2', '54');
+        track.setAttribute('stroke', 'rgba(12, 104, 233, 0.35)');
+        track.setAttribute('stroke-width', '5');
+        track.setAttribute('stroke-dasharray', '6 6');
+        svg.appendChild(track);
+
+        var glow = document.createElementNS(ns, 'circle');
+        glow.setAttribute('cx', '32');
+        glow.setAttribute('cy', '0');
+        glow.setAttribute('r', '9');
+        glow.setAttribute('fill', '#F97316');
+        glow.setAttribute('opacity', '0');
+        svg.appendChild(glow);
+
+        wireWrap.appendChild(svg);
+        pipeEl.appendChild(wireWrap);
+        pulseEls.push(glow);
+      }
+    }
+
+    var springEase = (window.HF && window.HF.spring) ? window.HF.spring : 'back.out(1.4)';
+    var stepSpan = dur / nodeEls.length;
+    var baseBorder = (container.classList.contains('hf-is-alpha'))
+      ? 'rgba(248, 250, 252, 0.18)'
+      : 'rgba(12, 104, 233, 0.22)';
+
+    // Frame 0: first node immediately active
+    for (var k = 0; k < nodeEls.length; k++) {
+      var at = k === 0 ? 0 : k * stepSpan;
+      var cur = nodeEls[k];
+      tl.fromTo(
+        cur.card,
+        { scale: k === 0 ? 0.92 : 0.96, borderColor: baseBorder },
+        { scale: 1.03, borderColor: '#F97316', duration: 0.32, ease: springEase },
+        at
+      );
+      tl.to(cur.badge, { backgroundColor: '#F97316', duration: 0.22 }, at);
+
+      if (k > 0 && k - 1 < pulseEls.length) {
+        var dot = pulseEls[k - 1];
+        var wireAt = Math.max(0.12, at - 0.36);
+        tl.fromTo(
+          dot,
+          { attr: { cy: 4 }, opacity: 1 },
+          { attr: { cy: 50 }, opacity: 1, duration: 0.34, ease: 'power2.inOut' },
+          wireAt
+        );
+        tl.to(dot, { opacity: 0, duration: 0.08 }, wireAt + 0.34);
+      }
+
+      if (k > 0 && k - 1 !== highlightIdx) {
+        tl.to(nodeEls[k - 1].card, { scale: 1.0, borderColor: baseBorder, duration: 0.26 }, at);
+        tl.to(nodeEls[k - 1].badge, { backgroundColor: '#0C68E9', duration: 0.22 }, at);
+      }
+    }
+
+    // Final highlight lock + Pacing Gate beats <= 2.2s
+    var targetNode = nodeEls[highlightIdx];
+    for (var beat = 1.8; beat < dur - 0.25; beat += 2.0) {
+      tl.to(targetNode.card, { scale: 1.04, borderColor: '#F97316', duration: 0.18, ease: 'power2.out' }, beat);
+      tl.to(targetNode.card, { scale: 1.0, borderColor: '#0C68E9', duration: 0.24, ease: 'power2.inOut' }, beat + 0.18);
+    }
+  });
+})();
+</script>

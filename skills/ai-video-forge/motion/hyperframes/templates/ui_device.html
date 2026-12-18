@@ -14,6 +14,12 @@
     font-family: 'Readex Pro', sans-serif;
     color: var(--hf-text, #0F172A);
   }
+  .hf-tpl-ui_device .hf-device-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
   .hf-tpl-ui_device .hf-device-caption {
     margin: 0;
     font-size: 40px;
@@ -160,7 +166,10 @@
 </style>
 
 <div class="hf-tpl hf-tpl-ui_device hf-kinetic-ar" dir="rtl">
-  <p class="hf-device-caption" style="display:none;"></p>
+  <div class="hf-device-header" style="display:none;">
+    <div class="hf-device-icon" style="display:none;"></div>
+    <p class="hf-device-caption" style="display:none;"></p>
+  </div>
   <div class="hf-device-frame hf-frame-phone">
     <div class="hf-phone-notch"></div>
     <div class="hf-browser-bar" style="display:none;" dir="ltr">
@@ -204,6 +213,8 @@
     var notch = container.querySelector('.hf-phone-notch');
     var browserBar = container.querySelector('.hf-browser-bar');
     var urlEl = container.querySelector('.hf-browser-url');
+    var headerEl = container.querySelector('.hf-device-header');
+    var devIconEl = container.querySelector('.hf-device-icon');
     var captionEl = container.querySelector('.hf-device-caption');
     var stage = container.querySelector('.hf-device-stage');
     var img = container.querySelector('.hf-device-img');
@@ -219,9 +230,20 @@
       if (d.url) urlEl.textContent = String(d.url);
     }
 
-    if (d.caption) {
-      captionEl.textContent = String(d.caption);
+    if (d.icon && window.HF && typeof window.HF.renderIcon === 'function') {
+      var devBadge = window.HF.renderIcon(d.icon, { size: 44, radius: 12, pad: 6, shadow: true });
+      if (devBadge) {
+        devIconEl.textContent = '';
+        devIconEl.appendChild(devBadge);
+        devIconEl.style.display = 'inline-flex';
+        headerEl.style.display = 'flex';
+      }
+    }
+    var capText = d.caption || d.appName;
+    if (capText) {
+      captionEl.textContent = String(capText);
       captionEl.style.display = 'block';
+      headerEl.style.display = 'flex';
     }
 
     if (d.media && !/\.(mp4|mov|webm|mkv)$/i.test(String(d.media))) {
