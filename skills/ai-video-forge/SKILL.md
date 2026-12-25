@@ -40,7 +40,8 @@ description: يمنتج فيديو كلام للكاميرا إلى ريل أو 
 | لقطات منتج + تعليق صوتي | ريل مراجعة منتج | `references/review-video.md` |
 | إعلان لعميل أو فويس فوق لقطات (6.13) | إعلان سريع | `references/ad-rhythm.md` |
 | تصوير بمكان حقيقي / كتابة على الأسطح (6.14) | منظور المكان | `references/place-text.md` (`47_surface.py`) |
-| مقاطع بلا كلام (مقهى/سفرة/منتج) | مونتاج على الإيقاع | `references/montage.md` |
+| «فيلم قصير»، «ماتش كت»، لقطات مولّدة واقعية، فيلم من صور قديمة (6.15) | فيلم قصير واقعي | `references/film.md` (`48_film.py`) |
+| مقاطع بلا كلام (مقهى/سفرة/منتج) | مونتاج على الإيقاع (يدعم `--fps 24`) | `references/montage.md` |
 | كاميرتان أو حلقة طويلة ← ريلات | بودكاست / عرضي | `references/podcast.md` أو `references/landscape.md` |
 | فيديو بدون وجه (Faceless) أو B-Roll ذكي | فيسلس / B-Roll | `references/smart-broll-and-faceless.md` |
 | شرح بالموشن أو جهاز 3D أو موقع/تطبيق | موشن / 3D | `references/motion-mode.md` / `references/devices-3d.md` |
